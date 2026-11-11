@@ -178,7 +178,7 @@ def apply_mobile_art(doc):
 for f in sorted((P/'sources/figma').glob('*.tsx')):
  slug=f.stem;source=C['fragment'](f.read_text());root=C['classify'](source,slug);root=C['enhance'](source,root,slug)
  doc=parse((P/'dist'/f'{slug}.html').read_text())
- doc.head.append(parse('<link rel="stylesheet" href="approved.css?v=20261111-visual-review-v3">').link)
+ doc.head.append(parse('<link rel="stylesheet" href="approved.css?v=20261111-hero-originals-v4">').link)
  # Original shell, navigation, dialogs, forms and animation runtime remain in place.
  doc.select_one('footer').replace_with(footer(root.select_one('footer')))
  for n in doc.select('.eyebrow'):
@@ -206,6 +206,8 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
   if photo and oldphoto:
    if not slug.startswith('palestra-'):
     oldphoto['src']=photo['src'];oldphoto['style']=photo.get('style','')
+   # Figma's 1024px previews soften and distort these photographs on Retina screens.
+   if slug in ('virtu','palestras'):oldphoto['src']='assets/curadoria-heroes-'+slug+'.jpg'
    pic=doc.new_tag('picture');pic['class']=['approved-hero-picture'];oldphoto.wrap(pic)
    pic.insert(0,doc.new_tag('source',media='(max-width: 700px)',srcset='assets/mobile/'+slug+'.png'))
    cls(oldhero,'approved-hero')

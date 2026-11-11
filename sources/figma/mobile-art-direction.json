@@ -15,7 +15,9 @@
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-e05e9977-e814-42e2-b0de-a285404bf921.png",
     "path": "assets/mobile/virtu-art-v2.jpg",
     "method": "built-in image_gen reference recomposition",
-    "aliases": []
+    "aliases": [
+      "assets/curadoria-heroes-virtu.jpg"
+    ]
   },
   {
     "slug": "veridiana",
@@ -42,7 +44,9 @@
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-6d5186ad-384a-4446-bedd-1b465d1bf295.png",
     "path": "assets/mobile/palestras-art-v2.jpg",
     "method": "built-in image_gen reference recomposition",
-    "aliases": []
+    "aliases": [
+      "assets/curadoria-heroes-palestras.jpg"
+    ]
   },
   {
     "slug": "gravado",
