@@ -39,6 +39,7 @@
 .internal .approved-hero .hero-portrait{position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:-2;border-radius:0}
 .internal .approved-hero{isolation:isolate;background:var(--hero-tone,#0b0b0b);color:#fafafa;min-height:800px}
 .internal .approved-hero .hero-image{left:0;width:100%;height:100%;object-fit:cover}
+.internal .talk-hero.approved-hero .hero-image{filter:none;object-position:center top}
 .internal .approved-hero .internal-hero-content{position:relative;inset:auto;width:min(calc(var(--gutter) + 620px),68%);min-height:800px;padding:160px 32px 96px var(--gutter);margin:0;justify-content:center}
 .internal .approved-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0be6,#0b0b0b66 55%,transparent);z-index:-1}
 .internal:has(.approved-hero) .site-header .brand img{filter:none}
@@ -98,11 +99,23 @@
 @media(max-width:700px){.approved-client-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.approved-client-logos img,.approved-client-logos [role="img"]{height:48px}}
 
 .approved-media img{object-position:center 20%!important}
+.theme-eu .approved-media img{object-position:85% top!important}
 .page-empresas .approved-photo img{object-position:right center!important}
+@media(min-width:901px){
+ .page-empresas .approved-section:has(.approved-photo){padding-inline:0!important;padding-bottom:0!important}
+ .page-empresas .approved-section:has(.approved-photo)>div{max-width:none!important}
+ .page-empresas .approved-section:has(.approved-photo)>div>div:first-child:not(:has(.approved-photo)){padding-inline:var(--gutter);grid-template-columns:1fr 1fr!important;gap:32px}
+ .page-empresas .approved-photo{padding:48px!important}
+ .page-empresas [data-node-id="792:1026"] .approved-art:has(img){left:auto!important;right:0;width:60%!important;mask-image:linear-gradient(90deg,transparent,#000 20%)}
+ .page-empresas [data-node-id="792:1026"] img{object-fit:cover!important;object-position:right top!important}
+ .page-empresas .approved-photo .approved-prose{width:clamp(260px,50%,440px)!important;word-break:normal!important}
+ .page-empresas .approved-photo .approved-heading{font-size:clamp(28px,2.084vw,40px)!important;line-height:1.1!important;overflow-wrap:normal}
+}
 .approved-client-logos img{filter:grayscale(1) brightness(.35)}
 
 .approved-cover>:not(.approved-art){max-width:620px!important;margin-inline:0!important}
 .approved-list-row>*{width:100%}
+.approved-number-row>:first-child{white-space:nowrap}
 @media(max-width:900px){
  .approved-list-row{grid-template-columns:24px minmax(0,1fr)!important;gap:16px!important}
  .approved-list-row>:first-child{grid-column:1;grid-row:1/3}
@@ -110,6 +123,11 @@
 }
 
 .approved-cover>.approved-art{max-width:none!important;margin:0!important}
+@media(min-width:901px){
+ .page-palestras .approved-cover>.approved-art:has(img){width:60%!important;left:auto!important;right:0;mask-image:linear-gradient(90deg,transparent,#000 25%)}
+ .page-palestras .approved-cover>.approved-art img{object-position:center top!important}
+ .page-palestras [data-node-id="792:1787"]>.approved-art:has(img){left:0!important;right:auto;mask-image:linear-gradient(90deg,#000 75%,transparent)}
+}
 .approved-row:has(>div[style*="background-color"]){align-items:stretch!important}
 @media(min-width:701px){
  .internal.theme-performance .approved-hero .internal-hero-content{margin-left:auto;width:calc(50% + var(--gutter));padding-left:48px;padding-right:var(--gutter)}
@@ -119,6 +137,21 @@
 .approved-cover>:not(.approved-art){padding-left:0!important;padding-right:0!important}
 
 .approved-side-art img{object-position:center 12%!important}
+
+@media(min-width:901px){
+ .approved-split-photo{padding-inline:0!important}
+ .approved-split-photo>.approved-row{max-width:none!important;padding-inline:0!important;gap:0!important;grid-template-columns:1fr 1fr!important}
+ .approved-split-photo .approved-media{height:auto;align-self:stretch;aspect-ratio:auto!important}
+ .approved-split-photo .approved-media img{object-position:center top!important}
+ .approved-split-photo .approved-inset-block{padding:var(--section-space) var(--gutter) var(--section-space) 64px!important}
+ .approved-split-photo .approved-inset-block:first-child{padding-left:var(--gutter)!important;padding-right:64px!important}
+}
+
+/* Keep the uncropped stage photograph in the approved right-hand column. */
+@media(min-width:901px){
+ .page-virtu [data-node-id="792:1345"]{width:60%!important}
+ .page-virtu [data-node-id="792:1345"] img{object-position:center!important}
+}
 
 
 
@@ -149,7 +182,6 @@
  .approved-section.approved-inner-spacing{padding-block:64px!important}
  .approved-section .approved-copy-row,.approved-section .approved-tight-stack{gap:16px!important}
  .approved-section .approved-number-row{grid-template-columns:24px minmax(0,1fr)!important}
- .approved-number-row>:first-child{white-space:nowrap}
  .approved-section .approved-shadow{box-shadow:var(--mobile-shadow)!important}
  .approved-section .approved-heading>span{display:inline!important}
  .approved-section .approved-heading>span::after{content:" "}

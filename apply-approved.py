@@ -142,6 +142,7 @@ def fluid(section):
   n['style']=';'.join(k+':'+v for k,v in st.items())
   n.attrs.pop('data-design-class',None)
  cls(section,'approved-section')
+ if section.get('data-node-id') in ['792:1539','792:1600','792:1608','792:2189']:cls(section,'approved-split-photo')
  return section
 def footer(source):
  groups=source.select('.footer-nav > div')
@@ -177,7 +178,7 @@ def apply_mobile_art(doc):
 for f in sorted((P/'sources/figma').glob('*.tsx')):
  slug=f.stem;source=C['fragment'](f.read_text());root=C['classify'](source,slug);root=C['enhance'](source,root,slug)
  doc=parse((P/'dist'/f'{slug}.html').read_text())
- doc.head.append(parse('<link rel="stylesheet" href="approved.css?v=20261111-internal-mobile">').link)
+ doc.head.append(parse('<link rel="stylesheet" href="approved.css?v=20261111-visual-review-v3">').link)
  # Original shell, navigation, dialogs, forms and animation runtime remain in place.
  doc.select_one('footer').replace_with(footer(root.select_one('footer')))
  for n in doc.select('.eyebrow'):

@@ -8,6 +8,8 @@ C=runpy.run_path(str(P/'sync-figma.py'))
 norm=lambda s:re.sub(r'\s+',' ',s).strip()
 pages={f.name:BeautifulSoup(f.read_text(),'html.parser') for f in (P/'dist').glob('*.html')}
 assert len(pages)==16
+assert {s['data-node-id'] for s in pages['veridiana.html'].select('.approved-split-photo')}=={'792:1539','792:1600','792:1608'}
+assert {s['data-node-id'] for s in pages['oficina.html'].select('.approved-split-photo')}=={'792:2189'}
 for name,s in pages.items():
  assert len(s.select('main h1'))==1,(name,'heading')
  assert len(s.select('.footer-v2-nav a'))==13,(name,'footer')
