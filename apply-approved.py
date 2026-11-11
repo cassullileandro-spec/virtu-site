@@ -178,7 +178,7 @@ def apply_mobile_art(doc):
 for f in sorted((P/'sources/figma').glob('*.tsx')):
  slug=f.stem;source=C['fragment'](f.read_text());root=C['classify'](source,slug);root=C['enhance'](source,root,slug)
  doc=parse((P/'dist'/f'{slug}.html').read_text())
- doc.head.append(parse('<link rel="stylesheet" href="approved.css?v=20261111-heroes-light-v1">').link)
+ doc.head.append(parse('<link rel="stylesheet" href="approved.css?v=20261111-talk-covers-v1">').link)
  # Original shell, navigation, dialogs, forms and animation runtime remain in place.
  doc.select_one('footer').replace_with(footer(root.select_one('footer')))
  for n in doc.select('.eyebrow'):
@@ -247,5 +247,7 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
  for a in doc.select('footer a[href="#duvidas"]'):
   if not doc.select_one('#duvidas'):a['href']='index.html#duvidas'
  apply_mobile_art(doc)
+ if slug=='palestras':
+  doc.select_one('[data-node-id="792:1803"] img')['src']='assets/mobile/palestra-eu-art-v2.jpg'
  (P/'dist'/f'{slug}.html').write_text(str(doc))
 print('Applied approved content to 16 original responsive pages.')

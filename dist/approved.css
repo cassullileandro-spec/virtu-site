@@ -135,9 +135,17 @@
 @media(min-width:901px){
  .page-palestras .approved-cover>:not(.approved-art){max-width:min(620px,calc(50vw - var(--gutter) - 32px))!important}
  .page-palestras .approved-cover>.approved-art:has(img){width:60%!important;left:auto!important;right:clamp(40px,8vw,160px);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 92%,transparent)}
- .page-palestras .approved-cover>.approved-art img{object-position:right top!important}
+ .page-palestras .approved-cover>.approved-art img{object-position:right top!important;filter:brightness(1.08)}
+ .page-palestras .approved-cover>[data-name="Leitura sobre fotografia"]{background-image:linear-gradient(90deg,#0b0b0bf2,#0b0b0b99 35%,transparent 62%)!important}
  .page-palestras [data-node-id="792:1787"]>.approved-art:has(img){left:clamp(40px,8vw,160px)!important;right:auto;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 75%,transparent)}
  .page-palestras [data-node-id="792:1787"]>.approved-art img{object-position:left top!important}
+ .page-palestras [data-node-id="792:1787"]>[data-name="Leitura sobre fotografia"]{background-image:linear-gradient(90deg,transparent 42%,#350b20cc 65%,#350b20f2)!important}
+ .page-palestras [data-node-id="792:1803"]>.approved-art:has(img){width:min(44vw,560px)!important;right:clamp(40px,12vw,240px);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+ .page-palestras [data-node-id="792:1803"]>.approved-art img{object-fit:cover!important;object-position:center top!important;mask-image:linear-gradient(transparent,#000 4%,#000 82%,transparent)}
+}
+@media(min-width:701px) and (max-width:900px){
+ .page-palestras [data-node-id="792:1803"]>.approved-art:has(img){width:300px!important;left:calc(50% - 150px)!important;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+ .page-palestras [data-node-id="792:1803"]>.approved-art img{object-fit:contain!important;object-position:center top!important;mask-image:linear-gradient(#000 80%,transparent)}
 }
 .approved-row:has(>div[style*="background-color"]){align-items:stretch!important}
 @media(min-width:701px){
