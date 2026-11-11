@@ -63,3 +63,12 @@ print('PASS: 15 recomposed mobile heroes, original home cutout and all 13 repeat
 for name in ['virtu.html','mentoria.html','phd.html']:
  for cover in pages[name].select('.approved-cover'):
   assert cover.select_one('picture source[srcset*="-art-v2"]'),(name,cover.get('data-node-id'))
+
+for cover,talk in zip(pages['palestras.html'].select('.approved-cover'),json.loads((P/'sources/talks.json').read_text())['talks']):
+ assert norm(cover.h2.get_text(' ',strip=True))==talk['title']
+ assert len(cover.select('[data-name="Headline da palestra"]'))==1
+ assert len(cover.select('.approved-prose p'))==1
+ actions=cover.select('a')
+ assert len(actions)==1 and actions[0]['href']==talk['slug']+'.html'
+ assert norm(actions[0].get_text(' ',strip=True))=='Conhecer a palestra ↗'
+print('PASS: four lecture names, one headline, one supporting sentence and one correct CTA per cover.')

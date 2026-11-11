@@ -280,3 +280,7 @@
  body:not(.internal) .journey-thumb.mobile-art-directed{height:auto;aspect-ratio:3/4}
  body:not(.internal) .journey-thumb.mobile-art-directed img{object-fit:contain;object-position:center;transform:none}
 }
+
+/* Lecture names lead; headlines and one supporting sentence stay secondary. */
+.page-palestras .approved-cover{justify-content:center}
+.page-palestras .approved-cover [data-name="Headline da palestra"]{font-size:clamp(20px,1.6vw,24px)!important;line-height:1.35!important;text-wrap:pretty}

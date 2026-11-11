@@ -200,19 +200,12 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
         <div className="content-stretch flex h-[760px] items-center pl-[320px] pr-[1023.256px] py-[96px] relative shrink-0 w-full" data-node-id="792:1756" data-name="Conteúdo">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-[576.744px]" data-node-id="792:1758" data-name="talk-copy">
             <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[0] not-italic relative shrink-0 text-[#fafafa] text-[56px] tracking-[-1.12px] w-[576.744px]" data-node-id="792:1760">
-              <p className="leading-[60px] mb-0">Pessoas, cultura e</p>
-              <p className="leading-[60px] mb-0">decisões que sustentam</p>
-              <p className="leading-[60px]">o crescimento.</p>
+              <p className="leading-[60px]">As cinco dimensões da liderança</p>
             </div>
+            <p className="font-['Geist:Regular'] font-normal leading-[32px] text-[#fafafa] text-[24px]" data-name="Headline da palestra">Pessoas, cultura e decisões que sustentam o crescimento.</p>
             <div className="content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[16px] items-start leading-[28px] relative shrink-0 text-[#fafafa] text-[18px] w-[576.744px]" data-node-id="979:2065" data-name="Texto · parágrafos">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1761">
                 Uma palestra que conecta cultura, governança, liderança, engajamento e inteligência comportamental à rotina de gestão.
-              </p>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1762">
-                O conteúdo aborda o papel do líder na construção da cultura, decisões orientadas por princípios, diversidade geracional e compreensão dos perfis da equipe.
-              </p>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1763">
-                Para empresários, gestores e lideranças que precisam aproximar estratégia e prática.
               </p>
             </div>
             <div className="content-stretch flex font-['Geist:Regular'] font-normal gap-[16px] items-start relative shrink-0 w-[620px]" data-node-id="792:1764" data-name="Ações">
@@ -221,14 +214,6 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
                   Conhecer a palestra
                 </p>
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1765;70:708">
-                  ↗
-                </p>
-              </div>
-              <div className="bg-[rgba(11,11,11,0.33)] border border-[rgba(250,250,250,0.53)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[213.8px]" data-node-id="792:1768" data-name="Botão · Quero esta palestra">
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1768;70:707">
-                  Quero esta palestra
-                </p>
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1768;70:708">
                   ↗
                 </p>
               </div>
@@ -244,18 +229,12 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
         <div className="content-stretch flex h-[760px] items-center pl-[320px] pr-[1023.256px] py-[96px] relative shrink-0 w-full" data-node-id="792:1772" data-name="Conteúdo">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-[576.744px]" data-node-id="792:1774" data-name="talk-copy">
             <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[0] not-italic relative shrink-0 text-[#fafafa] text-[56px] tracking-[-1.12px] w-[576.744px]" data-node-id="792:1776">
-              <p className="leading-[60px] mb-0">O magnetismo de</p>
-              <p className="leading-[60px]">quem fala e é ouvido.</p>
+              <p className="leading-[60px]">Influência real</p>
             </div>
+            <p className="font-['Geist:Regular'] font-normal leading-[32px] text-[#fafafa] text-[24px]" data-name="Headline da palestra">O magnetismo de quem fala e é ouvido.</p>
             <div className="content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[16px] items-start leading-[28px] relative shrink-0 text-[#fafafa] text-[18px] w-[576.744px]" data-node-id="979:2066" data-name="Texto · parágrafos">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1777">
                 Uma conversa sobre a relação entre emoções, comportamento e comunicação.
-              </p>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1778">
-                A palestra aborda estilos de comunicação, padrões que desgastam vínculos, escuta e formas de expressar ideias e discordâncias com respeito.
-              </p>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1779">
-                Para líderes e equipes que desejam desenvolver a qualidade das relações no trabalho.
               </p>
             </div>
             <div className="content-stretch flex font-['Geist:Regular'] font-normal gap-[16px] items-start relative shrink-0 w-[620px]" data-node-id="792:1780" data-name="Ações">
@@ -264,14 +243,6 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
                   Conhecer a palestra
                 </p>
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1781;70:708">
-                  ↗
-                </p>
-              </div>
-              <div className="bg-[rgba(11,11,11,0.33)] border border-[rgba(250,250,250,0.53)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[213.8px]" data-node-id="792:1784" data-name="Botão · Quero esta palestra">
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1784;70:707">
-                  Quero esta palestra
-                </p>
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1784;70:708">
                   ↗
                 </p>
               </div>
@@ -287,19 +258,12 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
         <div className="content-stretch flex h-[760px] items-center pl-[1023.256px] pr-[320px] py-[96px] relative shrink-0 w-full" data-node-id="792:1788" data-name="Conteúdo">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-[576.744px]" data-node-id="792:1790" data-name="talk-copy">
             <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[0] not-italic relative shrink-0 text-[#fafafa] text-[56px] tracking-[-1.12px] w-[576.744px]" data-node-id="792:1792">
-              <p className="leading-[60px] mb-0">As escolhas individuais</p>
-              <p className="leading-[60px] mb-0">que sustentam a</p>
-              <p className="leading-[60px]">força de uma equipe.</p>
+              <p className="leading-[60px]">Auto Performance para times</p>
             </div>
+            <p className="font-['Geist:Regular'] font-normal leading-[32px] text-[#fafafa] text-[24px]" data-name="Headline da palestra">As escolhas individuais que sustentam a força de uma equipe.</p>
             <div className="content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[16px] items-start leading-[28px] relative shrink-0 text-[#fafafa] text-[18px] w-[576.744px]" data-node-id="979:2067" data-name="Texto · parágrafos">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1793">
                 Uma proposta para refletir sobre autoconhecimento, responsabilidade e consistência nas entregas.
-              </p>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1794">
-                O roteiro percorre cinco atos: autoconsciência, autodireção, autodecisão, autodisciplina e autoevolução. Também aborda inteligência emocional e a participação de cada pessoa no resultado coletivo.
-              </p>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1795">
-                Para encontros que mobilizam diferentes níveis da organização em torno de um novo ciclo.
               </p>
             </div>
             <div className="content-stretch flex font-['Geist:Regular'] font-normal gap-[16px] items-start relative shrink-0 w-[620px]" data-node-id="792:1796" data-name="Ações">
@@ -308,14 +272,6 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
                   Conhecer a palestra
                 </p>
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1797;70:708">
-                  ↗
-                </p>
-              </div>
-              <div className="bg-[rgba(11,11,11,0.33)] border border-[rgba(250,250,250,0.53)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[213.8px]" data-node-id="792:1800" data-name="Botão · Quero esta palestra">
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1800;70:707">
-                  Quero esta palestra
-                </p>
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1800;70:708">
                   ↗
                 </p>
               </div>
@@ -331,18 +287,12 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
         <div className="content-stretch flex h-[760px] items-center pl-[320px] pr-[1023.256px] py-[96px] relative shrink-0 w-full" data-node-id="792:1804" data-name="Conteúdo">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-[576.744px]" data-node-id="792:1806" data-name="talk-copy">
             <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[0] not-italic relative shrink-0 text-[#fafafa] text-[56px] tracking-[-1.12px] w-[576.744px]" data-node-id="792:1808">
-              <p className="leading-[60px] mb-0">Uma palestra para mulheres,</p>
-              <p className="leading-[60px]">inspirada em Antifraca.</p>
+              <p className="leading-[60px]">EU — A força inabalável de ser</p>
             </div>
+            <p className="font-['Geist:Regular'] font-normal leading-[32px] text-[#fafafa] text-[24px]" data-name="Headline da palestra">Uma palestra para mulheres, inspirada em Antifraca.</p>
             <div className="content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[16px] items-start leading-[28px] relative shrink-0 text-[#fafafa] text-[18px] w-[576.744px]" data-node-id="979:2068" data-name="Texto · parágrafos">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1809">
                 Um convite para olhar para a própria história, reconhecer recursos pessoais e refletir sobre escolhas.
-              </p>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1810">
-                O conteúdo aborda diálogo interno, autoliderança e construção de hábitos coerentes com a mulher que cada participante deseja ser.
-              </p>
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] relative shrink-0 w-[576.744px]" data-node-id="792:1811">
-                Para eventos e iniciativas voltados ao desenvolvimento pessoal e profissional feminino.
               </p>
             </div>
             <div className="content-stretch flex font-['Geist:Regular'] font-normal gap-[16px] items-start relative shrink-0 w-[620px]" data-node-id="792:1812" data-name="Ações">
@@ -351,14 +301,6 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
                   Conhecer a palestra
                 </p>
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1813;70:708">
-                  ↗
-                </p>
-              </div>
-              <div className="bg-[rgba(11,11,11,0.33)] border border-[rgba(250,250,250,0.53)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[213.8px]" data-node-id="792:1816" data-name="Botão · Quero esta palestra">
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1816;70:707">
-                  Quero esta palestra
-                </p>
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1816;70:708">
                   ↗
                 </p>
               </div>
