@@ -139,7 +139,7 @@
  .page-palestras .approved-cover>[data-name="Leitura sobre fotografia"]{background-image:linear-gradient(90deg,#0b0b0bf2,#0b0b0b99 35%,transparent 62%)!important}
  .page-palestras [data-node-id="792:1787"]>.approved-art:has(img){left:clamp(40px,8vw,160px)!important;right:auto;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 75%,transparent)}
  .page-palestras [data-node-id="792:1787"]>.approved-art img{object-position:left top!important}
- .page-palestras [data-node-id="792:1787"]>[data-name="Leitura sobre fotografia"]{background-image:linear-gradient(90deg,transparent 42%,#350b20cc 65%,#350b20f2)!important}
+ .page-palestras [data-node-id="792:1787"]>[data-name="Leitura sobre fotografia"]{background-image:linear-gradient(90deg,transparent 42%,#3e0102cc 65%,#3e0102f2)!important}
  .page-palestras [data-node-id="792:1803"]>.approved-art:has(img){width:min(44vw,560px)!important;right:clamp(40px,12vw,240px);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
  .page-palestras [data-node-id="792:1803"]>.approved-art img{object-fit:cover!important;object-position:center top!important;mask-image:linear-gradient(transparent,#000 4%,#000 82%,transparent)}
 }
@@ -150,7 +150,7 @@
 .approved-row:has(>div[style*="background-color"]){align-items:stretch!important}
 @media(min-width:701px){
  .internal.theme-performance .approved-hero .internal-hero-content{margin-left:auto;width:calc(50% + var(--gutter));padding-left:48px;padding-right:var(--gutter)}
- .internal.theme-performance .approved-hero:before{background:linear-gradient(270deg,#350b20d9,#350b2066 55%,transparent)}
+ .internal.theme-performance .approved-hero:before{background:linear-gradient(270deg,#3e0102d9,#3e010266 55%,transparent)}
 }
 
 .approved-cover>:not(.approved-art){padding-left:0!important;padding-right:0!important}
@@ -341,7 +341,7 @@ body:not(.internal) .trust-heading h2{font-size:var(--type-title);line-height:va
 [data-name="Mentalidade e prática"] .approved-heading{font-size:var(--type-subtitle)!important;line-height:var(--line-subtitle)!important}
 @media(min-width:701px){.page-empresas .approved-photo .approved-heading{font-size:var(--type-subtitle)!important;line-height:var(--line-subtitle)!important}}
 /* Citação da Veridiana: fundo vermelho vivo, texto branco centralizado */
-body:not(.internal) .impact{background:#c8102e;color:#fafafa;text-align:center;border:0}
+body:not(.internal) .impact{background:var(--virtu-red);color:#fafafa;text-align:center;border:0}
 .impact-quote{margin:0 auto;max-width:1120px;display:flex;flex-direction:column;align-items:center}
 .impact-quote blockquote{margin:0}
 .impact-mark{font-family:var(--font-heading);font-size:160px;line-height:.6;height:72px;color:#fafafa;opacity:.9}
@@ -372,7 +372,7 @@ body:not(.internal) .contact .button.light .arrow{color:#fafafa}
 .home-talk-card h3{margin-bottom:8px}
 @media(prefers-reduced-motion:reduce) and (max-width:700px){.cover-video{background-image:url(assets/video/hero-hd-m-poster.jpg);background-position:50% 30%}}
 /* Virtù: faixa "A VIRTÙ" em vermelho vivo com headline grande */
-.page-virtu [data-name="hero-deck"]{background-color:#c8102e!important;color:#fafafa!important;border-color:transparent!important}
+.page-virtu [data-name="hero-deck"]{background-color:var(--virtu-red)!important;color:#fafafa!important;border-color:transparent!important}
 .page-virtu [data-name="hero-deck"] .approved-heading{font-size:var(--type-hero)!important;line-height:1!important;color:#fafafa!important}
 .page-virtu [data-name="hero-deck"] p{color:#fafafa!important}
 /* Virtù: três cards iguais; no hover o card cresce ~30% e ganha um véu vermelho em modo cor */
@@ -382,7 +382,7 @@ body:not(.internal) .contact .button.light .arrow{color:#fafafa}
  [data-name="Cards · três formas de trabalhar"]>*:is(:hover,:focus-within){flex-grow:1.55!important}
 }
 [data-name="Cards · três formas de trabalhar"]>*{position:relative;isolation:isolate}
-[data-name="Cards · três formas de trabalhar"]>*:after{content:"";position:absolute;inset:0;background:#c8102e;mix-blend-mode:color;opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:0}
+[data-name="Cards · três formas de trabalhar"]>*:after{content:"";position:absolute;inset:0;background:var(--virtu-red);mix-blend-mode:color;opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:0}
 [data-name="Cards · três formas de trabalhar"]>*:is(:hover,:focus-within):after{opacity:.5}
 [data-name="Cards · três formas de trabalhar"]>*>:not(.approved-art){position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){[data-name="Cards · três formas de trabalhar"]>*,[data-name="Cards · três formas de trabalhar"]>*:after{transition:none}}
@@ -396,3 +396,8 @@ body:not(.internal) .contact .button.light .arrow{color:#fafafa}
  .page-empresas #jornadas [data-name^="Jornadas"] .approved-prose{width:100%!important}
 }
 .page-empresas .hero-portrait .hero-image{object-position:60% 0%!important}
+/* Vermelho oficial: degradê da peça Antifraca (claro no alto à esquerda, escuro embaixo à direita) */
+:root{--virtu-red:#860405;--wine:#860405;--virtu-marca-vermelho:#860405;--virtu-red-gradient:radial-gradient(140% 160% at 12% 6%,#960607 0%,#860405 32%,#6c0202 68%,#560101 100%)}
+.button:not(.light):not(:hover),body:not(.internal) .contact .button.light:not(:hover),.floating-contact,.reading-progress,[style*="background-color:var(--virtu-marca-vermelho"],[style*="background-color:#860405"],
+body:not(.internal) .impact,.page-virtu [data-name="hero-deck"]{background-image:var(--virtu-red-gradient)!important}
+:is(.talk-hero,.talk-detail .closing-section,.catalog-talk,.page-gravado,.page-mentoria,.page-oficina,.page-phd,.page-vanguard) .button,:is(.page-gravado,.page-mentoria) .reading-progress{background-image:none!important}

@@ -165,7 +165,7 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] w-[558.14px]" data-node-id="792:1324">
               Sua estratégia ganha força nas pessoas que a colocam em prática.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[293.52px]" data-node-id="792:1325" data-name="Botão · CONHEÇA NOSSAS JORNADAS">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[293.52px]" data-node-id="792:1325" data-name="Botão · CONHEÇA NOSSAS JORNADAS">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1325;70:707">
                 CONHEÇA NOSSAS JORNADAS
               </p>
@@ -247,8 +247,8 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
             <p className="leading-[60px]">precisam funcionar juntas.</p>
           </div>
           <div className="h-[589px] relative shrink-0 w-[1280px]" data-node-id="792:1354" data-name="pillar-grid pillar-rows">
-            <div className="absolute border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t h-[126px] left-0 top-0 w-[1280px]" data-node-id="792:1355" data-name="feature">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1356">
+            <div className="absolute border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t h-[126px] left-0 top-0 w-[1280px]" data-node-id="792:1355" data-name="feature">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1356">
                 01
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Editor's_Note:Italic'] italic leading-[36px] left-[108.52px] text-[#262626] text-[32px] top-[24px] tracking-[-0.64px] w-[411.786px]" data-node-id="792:1357">
@@ -258,8 +258,8 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
                 Os valores da empresa precisam ajudar as pessoas a decidir como agir. Trabalhamos a conexão entre esses princípios, os comportamentos esperados e as práticas que a organização reforça no cotidiano.
               </p>
             </div>
-            <div className="absolute border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t h-[154px] left-0 top-[126px] w-[1280px]" data-node-id="792:1359" data-name="feature">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1360">
+            <div className="absolute border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t h-[154px] left-0 top-[126px] w-[1280px]" data-node-id="792:1359" data-name="feature">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1360">
                 02
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Editor's_Note:Italic'] italic leading-[36px] left-[108.52px] text-[#262626] text-[32px] top-[24px] tracking-[-0.64px] w-[411.786px]" data-node-id="792:1361">
@@ -269,8 +269,8 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
                 Liderar envolve dar direção, conversar com clareza, acompanhar entregas e preparar a equipe para assumir responsabilidades. Nossas jornadas abordam essas habilidades a partir dos desafios de quem está à frente de pessoas.
               </p>
             </div>
-            <div className="absolute border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t h-[154px] left-0 top-[280px] w-[1280px]" data-node-id="792:1363" data-name="feature">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1364">
+            <div className="absolute border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t h-[154px] left-0 top-[280px] w-[1280px]" data-node-id="792:1363" data-name="feature">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1364">
                 03
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Editor's_Note:Italic'] italic leading-[36px] left-[108.52px] text-[#262626] text-[32px] top-[24px] tracking-[-0.64px] w-[411.786px]" data-node-id="792:1365">
@@ -280,8 +280,8 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
                 Responsabilidades, expectativas, processos e rituais ajudam a equipe a compreender o que precisa fazer e como seu trabalho contribui para o negócio. Conforme a jornada, apoiamos a organização dessas práticas com as lideranças.
               </p>
             </div>
-            <div className="absolute border-[var(--virtu-marca-vermelho,#8e2323)] border-b border-solid border-t h-[155px] left-0 top-[434px] w-[1280px]" data-node-id="792:1367" data-name="feature">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1368">
+            <div className="absolute border-[var(--virtu-marca-vermelho,#860405)] border-b border-solid border-t h-[155px] left-0 top-[434px] w-[1280px]" data-node-id="792:1367" data-name="feature">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1368">
                 04
               </p>
               <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Editor's_Note:Italic'] italic leading-[0] left-[108.52px] text-[#262626] text-[32px] top-[24px] tracking-[-0.64px] w-[411.786px]" data-node-id="792:1369">
@@ -301,8 +301,8 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
             O que nos move e aonde queremos chegar.
           </p>
           <div className="content-stretch flex gap-[22.326px] h-[194px] items-start relative shrink-0 w-[1280px]" data-node-id="792:1374" data-name="pillar-grid">
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t h-[194px] relative shrink-0 w-[628.837px]" data-node-id="792:1375" data-name="feature">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] top-[29px] tracking-[0.56px] w-[606.512px]" data-node-id="792:1376">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t h-[194px] relative shrink-0 w-[628.837px]" data-node-id="792:1375" data-name="feature">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] top-[29px] tracking-[0.56px] w-[606.512px]" data-node-id="792:1376">
                 01
               </p>
               <div className="absolute content-stretch flex flex-col gap-[16px] items-start left-0 top-[89px] w-[606.512px]" data-node-id="982:2049" data-name="Título e descrição">
@@ -314,8 +314,8 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
                 </p>
               </div>
             </div>
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t h-[194px] relative shrink-0 w-[628.837px]" data-node-id="792:1379" data-name="feature">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] top-[29px] tracking-[0.56px] w-[606.512px]" data-node-id="792:1380">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t h-[194px] relative shrink-0 w-[628.837px]" data-node-id="792:1379" data-name="feature">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] top-[29px] tracking-[0.56px] w-[606.512px]" data-node-id="792:1380">
                 02
               </p>
               <div className="absolute content-stretch flex flex-col gap-[16px] items-start left-0 top-[89px] w-[606.512px]" data-node-id="982:2050" data-name="Título e descrição">
@@ -337,7 +337,7 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
             <p className="leading-[60px]">expressa aquilo em que acreditamos.</p>
           </div>
           <div className="h-[514px] relative shrink-0 w-[1280px]" data-node-id="792:1386" data-name="pillar-grid pillar-rows">
-            <div className="absolute border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t h-[126px] left-0 top-0 w-[1280px]" data-node-id="792:1387" data-name="feature">
+            <div className="absolute border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t h-[126px] left-0 top-0 w-[1280px]" data-node-id="792:1387" data-name="feature">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[#fafafa] text-[14px] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1388">
                 01
               </p>
@@ -349,7 +349,7 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
                 O propósito orienta a direção. Os resultados ajudam a avaliar quanto desse propósito se tornou prática. Por isso, olhamos para as entregas e para o que elas representam no contexto de cada trabalho.
               </p>
             </div>
-            <div className="absolute border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t h-[126px] left-0 top-[126px] w-[1280px]" data-node-id="792:1391" data-name="feature">
+            <div className="absolute border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t h-[126px] left-0 top-[126px] w-[1280px]" data-node-id="792:1391" data-name="feature">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[#fafafa] text-[14px] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1392">
                 02
               </p>
@@ -360,7 +360,7 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
                 A coerência entre discurso e atitude faz parte da nossa responsabilidade. O que defendemos sobre liderança, relações e compromisso precisa aparecer na maneira como conduzimos nosso próprio trabalho.
               </p>
             </div>
-            <div className="absolute border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t h-[126px] left-0 top-[252px] w-[1280px]" data-node-id="792:1395" data-name="feature">
+            <div className="absolute border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t h-[126px] left-0 top-[252px] w-[1280px]" data-node-id="792:1395" data-name="feature">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] absolute font-['Geist:Regular'] font-normal leading-[20px] left-0 text-[#fafafa] text-[14px] top-[29px] tracking-[0.56px] whitespace-nowrap" data-node-id="792:1396">
                 03
               </p>
@@ -394,7 +394,7 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[#262626] text-[18px] w-[544px]" data-node-id="792:1407">
               O formato acompanha a necessidade. Um evento pode abrir uma conversa importante. Uma jornada de aprendizagem permite aprofundar habilidades. Uma mentoria ou consultoria pode trabalhar decisões e processos com quem conduz a organização.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[383.69px]" data-node-id="792:1417" data-name="Botão · ENCONTRE A JORNADA PARA SUA EMPRESA">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[383.69px]" data-node-id="792:1417" data-name="Botão · ENCONTRE A JORNADA PARA SUA EMPRESA">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1417;70:707">
                 ENCONTRE A JORNADA PARA SUA EMPRESA
               </p>
@@ -470,7 +470,7 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
                 Essa conexão orienta a atuação da Virtù: compreender o contexto da empresa e trabalhar o desenvolvimento das pessoas que participam de sua construção.
               </p>
             </div>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[308.19px]" data-node-id="792:1428" data-name="Botão · CONHEÇA VERIDIANA CAVALHERI">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[308.19px]" data-node-id="792:1428" data-name="Botão · CONHEÇA VERIDIANA CAVALHERI">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1428;70:707">
                 CONHEÇA VERIDIANA CAVALHERI
               </p>
@@ -494,7 +494,7 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
               Vamos entender seu contexto e identificar uma jornada que faça sentido para a sua organização.
             </p>
           </div>
-          <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[254.41px]" data-node-id="792:1437" data-name="Botão · CONVERSE COM A VIRTÙ">
+          <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[254.41px]" data-node-id="792:1437" data-name="Botão · CONVERSE COM A VIRTÙ">
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1437;70:707">
               CONVERSE COM A VIRTÙ
             </p>

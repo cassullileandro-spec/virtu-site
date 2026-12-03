@@ -176,7 +176,7 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] w-[558.14px]" data-node-id="792:1534">
               Palestrante, mentora, consultora e fundadora da Virtù. Desde 2012, atua no desenvolvimento de pessoas e organizações, aproximando os desafios de crescimento da forma como líderes e equipes trabalham.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[256.66px]" data-node-id="792:1535" data-name="Botão · CONHEÇA AS PALESTRAS">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[256.66px]" data-node-id="792:1535" data-name="Botão · CONHEÇA AS PALESTRAS">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1535;70:707">
                 CONHEÇA AS PALESTRAS
               </p>
@@ -237,7 +237,7 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
           </div>
         </div>
       </div>
-      <div className="bg-[#8e2323] content-stretch flex flex-col items-center py-[96px] relative shrink-0 w-full" data-node-id="867:6197" data-name="bloco-03">
+      <div className="bg-[#860405] content-stretch flex flex-col items-center py-[96px] relative shrink-0 w-full" data-node-id="867:6197" data-name="bloco-03">
         <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Editor's_Note:Italic'] italic leading-[0] relative shrink-0 text-[54.503px] text-center text-white tracking-[-0.545px] w-[1165px] whitespace-pre-wrap" data-node-id="867:6204">
           <p className="leading-[61.316px] mb-0">{`“Pessoas de valor criam empresas de valor; empresas `}</p>
           <p className="leading-[61.316px]">de valor criam um mundo virtuoso e próspero.”</p>
@@ -255,7 +255,7 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
             </p>
           </div>
           <div className="content-stretch flex flex-col items-center relative shrink-0 w-[1280px]" data-node-id="792:1560" data-name="pillar-grid pillar-rows">
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1561" data-name="feature">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1561" data-name="feature">
               <div className="content-stretch flex gap-[92.521px] items-start overflow-clip relative shrink-0 text-[#fafafa] w-[520.307px]" data-node-id="971:2049" data-name="Número e título">
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] tracking-[0.56px] w-[16px]" data-node-id="792:1562">
                   01
@@ -269,7 +269,7 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
                 Observar o cenário da organização, reconhecer pontos fortes e identificar o que precisa de atenção. Essa leitura ajuda a direcionar prioridades de desenvolvimento.
               </p>
             </div>
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1565" data-name="feature">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1565" data-name="feature">
               <div className="content-stretch flex gap-[89.521px] items-start overflow-clip relative shrink-0 text-[#fafafa] w-[520.307px]" data-node-id="971:2050" data-name="Número e título">
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] tracking-[0.56px] w-[19px]" data-node-id="792:1566">
                   02
@@ -283,7 +283,7 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
                 Relacionar os princípios da organização aos processos de gestão de pessoas, buscando coerência entre o que a empresa espera e a maneira como o trabalho acontece.
               </p>
             </div>
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1569" data-name="feature">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1569" data-name="feature">
               <div className="content-stretch flex gap-[89.521px] items-start overflow-clip relative shrink-0 text-[#fafafa] w-[520.307px]" data-node-id="971:2051" data-name="Número e título">
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] tracking-[0.56px] w-[19px]" data-node-id="792:1570">
                   03
@@ -320,9 +320,9 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
             Do palco às decisões de gestão.
           </p>
           <div className="content-stretch flex flex-col items-center relative shrink-0 w-[1280px]" data-node-id="792:1580" data-name="pillar-grid pillar-rows">
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1581" data-name="feature">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1581" data-name="feature">
               <div className="content-stretch flex gap-[92.521px] items-start overflow-clip relative shrink-0 w-[520.307px]" data-node-id="971:2053" data-name="Número e título">
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] tracking-[0.56px] w-[16px]" data-node-id="792:1582">
+                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] tracking-[0.56px] w-[16px]" data-node-id="792:1582">
                   01
                 </p>
                 <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Italic'] italic leading-[0] relative shrink-0 text-[#262626] text-[32px] tracking-[-0.64px] w-[411.786px]" data-node-id="792:1583">
@@ -334,9 +334,9 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
                 Conteúdos sobre liderança, comunicação, performance e autoliderança feminina. Uma oportunidade de reunir o público em torno de temas que fazem parte de sua realidade e estimular novas reflexões.
               </p>
             </div>
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1585" data-name="feature">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1585" data-name="feature">
               <div className="content-stretch flex gap-[89.521px] items-start overflow-clip relative shrink-0 w-[520.307px]" data-node-id="971:2054" data-name="Número e título">
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] tracking-[0.56px] w-[19px]" data-node-id="792:1586">
+                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] tracking-[0.56px] w-[19px]" data-node-id="792:1586">
                   02
                 </p>
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Italic'] italic leading-[36px] relative shrink-0 text-[#262626] text-[32px] tracking-[-0.64px] w-[411.786px]" data-node-id="792:1587">
@@ -347,9 +347,9 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
                 Jornadas que trabalham cultura, gestão de equipes, inteligência comportamental e comunicação, aproximando o aprendizado das situações enfrentadas pelos gestores.
               </p>
             </div>
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1589" data-name="feature">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1589" data-name="feature">
               <div className="content-stretch flex gap-[89.521px] items-start overflow-clip relative shrink-0 w-[520.307px]" data-node-id="971:2055" data-name="Número e título">
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] tracking-[0.56px] w-[19px]" data-node-id="792:1590">
+                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] tracking-[0.56px] w-[19px]" data-node-id="792:1590">
                   03
                 </p>
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Italic'] italic leading-[36px] relative shrink-0 text-[#262626] text-[32px] tracking-[-0.64px] w-[411.786px]" data-node-id="792:1591">
@@ -360,9 +360,9 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
                 Orientação para discutir desafios, rever práticas e construir caminhos de gestão com quem participa das decisões. Um espaço de trabalho sobre pessoas, liderança e organização do negócio.
               </p>
             </div>
-            <div className="border-[var(--virtu-marca-vermelho,#8e2323)] border-b border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1593" data-name="feature">
+            <div className="border-[var(--virtu-marca-vermelho,#860405)] border-b border-solid border-t content-stretch flex gap-[130.837px] items-start pb-[32px] pt-[24px] relative shrink-0 w-[1280px]" data-node-id="792:1593" data-name="feature">
               <div className="content-stretch flex gap-[89.521px] items-start overflow-clip relative shrink-0 w-[520.307px]" data-node-id="971:2056" data-name="Número e título">
-                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#8e2323)] tracking-[0.56px] w-[19px]" data-node-id="792:1594">
+                <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[14px] text-[color:var(--virtu-marca-vermelho,#860405)] tracking-[0.56px] w-[19px]" data-node-id="792:1594">
                   04
                 </p>
                 <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Italic'] italic leading-[0] relative shrink-0 text-[#262626] text-[32px] tracking-[-0.64px] w-[411.786px]" data-node-id="792:1595">
@@ -375,7 +375,7 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
               </p>
             </div>
           </div>
-          <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[320.14px]" data-node-id="792:1597" data-name="Botão · CONHEÇA AS JORNADAS DA VIRTÙ">
+          <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[320.14px]" data-node-id="792:1597" data-name="Botão · CONHEÇA AS JORNADAS DA VIRTÙ">
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1597;70:707">
               CONHEÇA AS JORNADAS DA VIRTÙ
             </p>
@@ -438,7 +438,7 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
                 Veridiana também idealizou Woman Mato Grosso e One Day Mato Grosso, projetos que fazem parte de sua atuação com eventos, empreendedorismo e desenvolvimento.
               </p>
             </div>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[356.75px]" data-node-id="792:1618" data-name="Botão · CONHEÇA A PALESTRA PARA MULHERES">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[356.75px]" data-node-id="792:1618" data-name="Botão · CONHEÇA A PALESTRA PARA MULHERES">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1618;70:707">
                 CONHEÇA A PALESTRA PARA MULHERES
               </p>
@@ -544,7 +544,7 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] text-[rgba(250,250,250,0.84)] text-center w-[604.651px]" data-node-id="792:1642">
               Leve Veridiana ao seu evento ou conheça as possibilidades de trabalho com a Virtù. Conte sobre o público, os desafios e o momento da sua organização para identificar o formato adequado.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[320.03px]" data-node-id="792:1643" data-name="Botão · FALE COM A EQUIPE DE VERIDIANA">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[320.03px]" data-node-id="792:1643" data-name="Botão · FALE COM A EQUIPE DE VERIDIANA">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1643;70:707">
                 FALE COM A EQUIPE DE VERIDIANA
               </p>

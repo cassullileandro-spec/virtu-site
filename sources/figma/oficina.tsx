@@ -411,7 +411,7 @@ export default function Component07SuperHumanosOficinaPraticaFullHd1920Conteudo1
             </p>
           </div>
         </div>
-        <div className="[word-break:break-word] bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[250.06px]" data-node-id="792:2201" data-name="Botão · Conversar sobre a oficina">
+        <div className="[word-break:break-word] bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[250.06px]" data-node-id="792:2201" data-name="Botão · Conversar sobre a oficina">
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:2201;70:707">
             Conversar sobre a oficina
           </p>

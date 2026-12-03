@@ -38,7 +38,7 @@ h3,h4,.journey h3,.portrait-caption{font-size:var(--type-subtitle);line-height:v
 .contact-dialog h2{font-size:var(--type-title);line-height:var(--line-title)}
 .contact-dialog select,.contact-dialog textarea,.form-section input,.form-section select,.form-section textarea{font-family:var(--font-body);font-size:var(--type-body);line-height:var(--leading-body)}
 /* The deck's fine red rules separate ideas without becoming colored panels. */
-.pillar-grid article,.process-grid article,.solution-card{border-color:#8e232366}
+.pillar-grid article,.process-grid article,.solution-card{border-color:#86040566}
 .wine-section .pillar-grid article{border-color:#fafafa44}
 .journey,.topic,.faq{border-color:var(--line)}
 .editorial-photo,.talk-photo,.solution-card figure{border-radius:8px}

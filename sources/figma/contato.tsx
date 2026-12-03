@@ -160,7 +160,7 @@ export default function Component11FaleConoscoFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] w-[558.14px]" data-node-id="792:3024">
               Quer levar uma palestra ao seu evento ou desenvolver a liderança e a gestão de pessoas da sua empresa? Conte para a Virtù o que você está buscando.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[219.83px]" data-node-id="792:3025" data-name="Botão · Iniciar uma conversa">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[219.83px]" data-node-id="792:3025" data-name="Botão · Iniciar uma conversa">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3025;70:707">
                 Iniciar uma conversa
               </p>
@@ -255,7 +255,7 @@ export default function Component11FaleConoscoFullHd1920Conteudo1280() {
                 </p>
               </div>
             </div>
-            <div className="[word-break:break-word] absolute bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between left-0 px-[24px] rounded-[4px] text-[#fafafa] top-[588px] w-[240.11px]" data-node-id="792:3064" data-name="Botão · Continuar no WhatsApp">
+            <div className="[word-break:break-word] absolute bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between left-0 px-[24px] rounded-[4px] text-[#fafafa] top-[588px] w-[240.11px]" data-node-id="792:3064" data-name="Botão · Continuar no WhatsApp">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3064;70:707">
                 Continuar no WhatsApp
               </p>
@@ -279,7 +279,7 @@ export default function Component11FaleConoscoFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[#262626] text-[18px] w-[628.856px]" data-node-id="792:3072">
               Você pode começar contando o que precisa mudar na sua empresa. Vamos entender seu contexto e apresentar os caminhos disponíveis.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[322.06px]" data-node-id="792:3073" data-name="Botão · Conheça as soluções para empresas">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[322.06px]" data-node-id="792:3073" data-name="Botão · Conheça as soluções para empresas">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3073;70:707">
                 Conheça as soluções para empresas
               </p>

@@ -165,7 +165,7 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] w-[558.14px]" data-node-id="792:1740">
               Palestras com Veridiana Cavalheri sobre liderança, comunicação, performance e autoliderança feminina.
             </p>
-            <div className="bg-[#8e2323] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[232.7px]" data-node-id="792:1741" data-name="Botão · Solicitar uma proposta">
+            <div className="bg-[#860405] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[232.7px]" data-node-id="792:1741" data-name="Botão · Solicitar uma proposta">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1741;70:707">
                 Solicitar uma proposta
               </p>
@@ -316,7 +316,7 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
           </div>
           <div className="content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[12px] items-start relative shrink-0 w-[628.837px]" data-node-id="792:1832" data-name="steps">
             <div className="bg-[#eae4da] content-stretch flex gap-[16px] h-[120px] items-center p-[24px] relative shrink-0 w-[628.837px]" data-node-id="792:1833" data-name="div">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[20px] relative shrink-0 text-[#8e2323] text-[14px] w-[24px]" data-node-id="792:1834">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[20px] relative shrink-0 text-[#860405] text-[14px] w-[24px]" data-node-id="792:1834">
                 01
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[#505050] text-[18px] w-[540.837px]" data-node-id="792:1835">
@@ -324,7 +324,7 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
               </p>
             </div>
             <div className="bg-[#eae4da] content-stretch flex gap-[16px] h-[120px] items-center p-[24px] relative shrink-0 w-[628.837px]" data-node-id="792:1836" data-name="div">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[20px] relative shrink-0 text-[#8e2323] text-[14px] w-[24px]" data-node-id="792:1837">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[20px] relative shrink-0 text-[#860405] text-[14px] w-[24px]" data-node-id="792:1837">
                 02
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[#505050] text-[18px] w-[540.837px]" data-node-id="792:1838">
@@ -332,7 +332,7 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
               </p>
             </div>
             <div className="bg-[#eae4da] content-stretch flex gap-[16px] h-[120px] items-center p-[24px] relative shrink-0 w-[628.837px]" data-node-id="792:1839" data-name="div">
-              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[20px] relative shrink-0 text-[#8e2323] text-[14px] w-[24px]" data-node-id="792:1840">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[20px] relative shrink-0 text-[#860405] text-[14px] w-[24px]" data-node-id="792:1840">
                 03
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[#505050] text-[18px] w-[540.837px]" data-node-id="792:1841">
@@ -399,7 +399,7 @@ export default function Component05PalestrasFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] text-[rgba(250,250,250,0.84)] w-[604.651px]" data-node-id="792:1872">
               Fale com a equipe Virtù e solicite uma proposta.
             </p>
-            <div className="bg-[#8e2323] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[270.88px]" data-node-id="792:1873" data-name="Botão · Conversar sobre meu evento">
+            <div className="bg-[#860405] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[270.88px]" data-node-id="792:1873" data-name="Botão · Conversar sobre meu evento">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1873;70:707">
                 Conversar sobre meu evento
               </p>

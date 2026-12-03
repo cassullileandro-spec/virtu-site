@@ -199,7 +199,7 @@ export default function Component01VirtuOLadoHumanoDoNegocioFullHd1920Conteudo12
                 A Virtù conecta desenvolvimento de lideranças, cultura organizacional e gestão de pessoas aos desafios de crescimento da sua empresa.
               </p>
             </div>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex h-[57px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[315px]" data-node-id="792:3823" data-name="Botão · Quero conversar sobre minha empresa">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex h-[57px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[315px]" data-node-id="792:3823" data-name="Botão · Quero conversar sobre minha empresa">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3823;70:707">
                 Quero conversar sobre minha empresa
               </p>
@@ -276,7 +276,7 @@ export default function Component01VirtuOLadoHumanoDoNegocioFullHd1920Conteudo12
                   É nesse espaço que a Virtù trabalha. Conectamos aprendizagem corporativa aos desafios da sua empresa para desenvolver quem lidera, fortalecer o time e transformar os valores em atitudes que aparecem no trabalho.
                 </p>
               </div>
-              <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[316.59px]" data-node-id="792:3852" data-name="Botão · Quero conversar sobre esse desafio">
+              <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[316.59px]" data-node-id="792:3852" data-name="Botão · Quero conversar sobre esse desafio">
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3852;70:707">
                   Quero conversar sobre esse desafio
                 </p>
@@ -603,7 +603,7 @@ export default function Component01VirtuOLadoHumanoDoNegocioFullHd1920Conteudo12
                   Seu trabalho aproxima o que as pessoas aprendem das decisões e atitudes que o negócio exige: liderar com clareza, desenvolver equipes e construir compromisso com aquilo que a empresa quer alcançar.
                 </p>
               </div>
-              <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[305.3px]" data-node-id="792:3998" data-name="Botão · Conhecer a trajetória de Veridiana">
+              <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[305.3px]" data-node-id="792:3998" data-name="Botão · Conhecer a trajetória de Veridiana">
                 <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3998;70:707">
                   Conhecer a trajetória de Veridiana
                 </p>
@@ -622,7 +622,7 @@ export default function Component01VirtuOLadoHumanoDoNegocioFullHd1920Conteudo12
           </div>
         </div>
         <div className="[word-break:break-word] content-stretch flex gap-[22.326px] items-start pr-[0.009px] relative shrink-0 w-[1280px]" data-node-id="792:4003" data-name="quote-layout">
-          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[144px] not-italic relative shrink-0 text-[180px] text-[color:var(--virtu-marca-vermelho,#8e2323)] whitespace-nowrap" data-node-id="792:4004">
+          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[144px] not-italic relative shrink-0 text-[180px] text-[color:var(--virtu-marca-vermelho,#860405)] whitespace-nowrap" data-node-id="792:4004">
             “
           </p>
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Italic'] italic leading-[36px] relative shrink-0 text-[#262626] text-[32px] tracking-[-0.32px] w-[1062.94px]" data-node-id="792:4005">
@@ -717,7 +717,7 @@ export default function Component01VirtuOLadoHumanoDoNegocioFullHd1920Conteudo12
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] text-[rgba(250,250,250,0.75)] w-[378.177px]" data-node-id="803:1982">
             Vamos entender o que seu time precisa desenvolver e identificar por onde começar.
           </p>
-          <div className="bg-[#fafafa] border border-[#fafafa] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[color:var(--virtu-marca-vermelho,#8e2323)] w-[442.66px]" data-node-id="792:4050" data-name="Botão · Quero conversar com a Virtù">
+          <div className="bg-[#fafafa] border border-[#fafafa] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[color:var(--virtu-marca-vermelho,#860405)] w-[442.66px]" data-node-id="792:4050" data-name="Botão · Quero conversar com a Virtù">
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:4050;70:707">
               Quero conversar com a Virtù
             </p>

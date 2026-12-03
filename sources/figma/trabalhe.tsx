@@ -161,7 +161,7 @@ export default function Component12TrabalheConoscoFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] w-[558.14px]" data-node-id="792:3170">
               Conheça a Virtù e apresente seu interesse em fazer parte da nossa trajetória.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[246.27px]" data-node-id="792:3171" data-name="Botão · Consultar oportunidades">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[246.27px]" data-node-id="792:3171" data-name="Botão · Consultar oportunidades">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3171;70:707">
                 Consultar oportunidades
               </p>
@@ -279,7 +279,7 @@ export default function Component12TrabalheConoscoFullHd1920Conteudo1280() {
                 </p>
               </div>
             </div>
-            <div className="[word-break:break-word] absolute bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between left-0 px-[24px] rounded-[4px] text-[#fafafa] top-[677px] w-[240.11px]" data-node-id="792:3218" data-name="Botão · Continuar no WhatsApp">
+            <div className="[word-break:break-word] absolute bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between left-0 px-[24px] rounded-[4px] text-[#fafafa] top-[677px] w-[240.11px]" data-node-id="792:3218" data-name="Botão · Continuar no WhatsApp">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3218;70:707">
                 Continuar no WhatsApp
               </p>
@@ -302,7 +302,7 @@ export default function Component12TrabalheConoscoFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] text-[rgba(250,250,250,0.84)] w-[604.651px]" data-node-id="792:3225">
               Entenda nossa missão, nossos valores e a forma como trabalhamos com o desenvolvimento humano.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[190.36px]" data-node-id="792:3226" data-name="Botão · Conheça a Virtù">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[190.36px]" data-node-id="792:3226" data-name="Botão · Conheça a Virtù">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:3226;70:707">
                 Conheça a Virtù
               </p>

@@ -166,7 +166,7 @@ export default function Component04SolucoesParaEmpresasFullHd1920Conteudo1280() 
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] w-[558.14px]" data-node-id="792:995">
               Conheça as jornadas da Virtù para desenvolver lideranças, fortalecer a cultura e estruturar o trabalho das equipes.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[223.39px]" data-node-id="792:996" data-name="Botão · Encontre sua jornada">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[223.39px]" data-node-id="792:996" data-name="Botão · Encontre sua jornada">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:996;70:707">
                 Encontre sua jornada
               </p>
@@ -365,7 +365,7 @@ export default function Component04SolucoesParaEmpresasFullHd1920Conteudo1280() 
                 Com esse contexto, nossa equipe apresenta a jornada e as condições que fazem sentido para o projeto.
               </p>
             </div>
-            <div className="bg-[var(--virtu-marca-vermelho,#8e2323)] border border-[var(--virtu-marca-vermelho,#8e2323)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[229.94px]" data-node-id="792:1060" data-name="Botão · Conversar com a Virtù">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[229.94px]" data-node-id="792:1060" data-name="Botão · Conversar com a Virtù">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1060;70:707">
                 Conversar com a Virtù
               </p>
