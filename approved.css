@@ -407,3 +407,7 @@ html body .button:not(.button+.button):not(:hover) :is(svg,.arrow){color:#fafafa
 html body .approved-action[style*="background-color"]:not(:hover){background-color:var(--virtu-red)!important;background-image:var(--virtu-red-gradient)!important;color:#fafafa!important;border-color:transparent!important}
 html body .approved-action[style*="background-color"]:not(:hover) *{color:#fafafa!important}
 html body .approved-action[style*="background-color"]:not(:hover) svg *{stroke:#fafafa!important}
+/* Jornadas: P&B por padrão, cor original no hover/foco */
+.page-empresas #jornadas .approved-landscape-photo .approved-art img{filter:grayscale(1) contrast(1.05) brightness(.85)!important;transition:filter .5s ease}
+.page-empresas #jornadas .approved-landscape-photo:is(:hover,:focus-within) .approved-art img{filter:none!important}
+@media(prefers-reduced-motion:reduce){.page-empresas #jornadas .approved-art img{transition:none}}
