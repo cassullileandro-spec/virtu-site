@@ -284,3 +284,55 @@
 /* Lecture names lead; headlines and one supporting sentence stay secondary. */
 .page-palestras .approved-cover{justify-content:center}
 .page-palestras .approved-cover [data-name="Headline da palestra"]{font-size:clamp(20px,1.6vw,24px)!important;line-height:1.35!important;text-wrap:pretty}
+
+/* Home hero: filme P&B da Veridiana palestrando */
+body:not(.internal) .cover-hero:has(.cover-video){background:#0b0b0b;color:#fafafa}
+.cover-video .cover-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.cover-video:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0bd9 0%,#0b0b0b66 45%,#0b0b0b99 100%),linear-gradient(to top,#0b0b0b99,transparent 45%)}
+.cover-hero:has(.cover-video) h1,.cover-hero:has(.cover-video) h1 em,.cover-hero:has(.cover-video) .cover-copy p,.cover-hero:has(.cover-video) .scroll-cue{color:#fafafa}
+body:not(.internal):has(.cover-video) .site-header:not(:has(.scrolled)) .brand img{filter:none}
+body:not(.internal):has(.cover-video) .menu-toggle:not(.scrolled){color:#fafafa;border-color:#fafafa66;background:#0b0b0b33}
+@media(max-width:700px){
+ body:not(.internal) .cover-hero:has(.cover-video){background:#0b0b0b}
+ .cover-video .cover-film{object-position:50% 85%}
+ .cover-video:after{background:linear-gradient(to bottom,#0b0b0bcc 0%,#0b0b0b33 45%,#0b0b0b 100%)}
+}
+@media(prefers-reduced-motion:reduce){.cover-video .cover-film{display:none}.cover-video{background:url(assets/video/hero-pb-poster.jpg) 50% 35%/cover}}
+
+/* Varredura UI/UX 2026-12-03 — alinhamentos e espaçamentos (inline do Figma vence sem !important) */
+.approved-section [data-name="Abertura editorial"]{align-items:stretch!important}
+.approved-split-photo .approved-inset-block{align-items:flex-start!important}
+.approved-section [data-name="Título e explicação"]{gap:16px!important}
+.footer-v2-brand{gap:32px}
+.page-phd .approved-section .approved-tight-stack{justify-content:flex-start!important;gap:24px}
+.form-section select{height:59px;padding-right:44px;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23262626' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 20px center}
+@media(min-width:701px){
+ [data-name="Texto e ação"]{grid-template-columns:minmax(0,1fr) auto!important;column-gap:32px!important}
+ .page-empresas .approved-row>.approved-landscape-photo:first-child,.page-empresas .approved-tight-stack>.approved-landscape-photo{padding-left:max(32px,calc((100vw - 1280px)/2))!important;padding-right:48px!important}
+ .page-empresas .approved-row>.approved-landscape-photo:last-child{padding-left:16px!important}
+ .page-empresas .approved-photo .approved-prose{width:min(440px,100%)!important}
+ [data-name="Repertório · duas colunas"] .approved-number-row{min-height:88px;align-items:center}
+}
+@media(min-width:901px){
+ .approved-section [data-name^="Título e introdução"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:32px!important}
+}
+@media(max-width:700px){
+ .approved-section [data-name="cta-inner"]:not([style*="border-width"]){padding-inline:0!important}
+ .approved-section [data-name^="Percurso"]>div{border-right-width:0!important;border-bottom-width:1px!important;padding:24px 0!important}
+ .page-empresas #jornadas{padding-bottom:0!important}
+}
+/* Home: cabeçalho e hero na mesma margem de conteúdo das outras páginas (80 em 1440, 320 em 1920) */
+@media(min-width:701px){
+ body:not(.internal) .site-header:not(:has(.scrolled)){padding-inline:max(32px,calc((100vw - 1280px)/2))}
+ body:not(.internal) .menu-toggle:not(.scrolled){right:max(32px,calc((100vw - 1280px)/2))}
+ .cover-heading,.cover-hero .scroll-cue{left:max(32px,calc((100vw - 1280px)/2))}
+ .cover-copy{right:max(32px,calc((100vw - 1280px)/2))}
+ .home-talk-card:nth-child(odd){padding-inline:max(32px,calc((100vw - 1280px)/2)) 48px}
+ .home-talk-card:nth-child(even){padding-inline:48px max(32px,calc((100vw - 1280px)/2))}
+ .internal.theme-performance .approved-hero .internal-hero-content{width:50%!important}
+ .approved-row>[data-name="Abertura editorial"]{margin-inline:0!important}
+ .approved-section [style*="text-align:center"][style*="align-items:flex-start"]{align-items:center!important}
+}
+.approved-section p+p{margin-top:12px}
+.page-virtu [data-name="hero-deck"]{border-width:0 0 1px!important}
+@media(max-width:700px){.home-talk-card.mobile-art-directed .home-talk-card-copy{gap:16px}}
