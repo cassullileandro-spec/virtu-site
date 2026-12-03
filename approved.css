@@ -501,3 +501,72 @@ html body.page-palestras .approved-cover [data-name="Headline da palestra"]{font
 html body.page-empresas .approved-photo .approved-heading{font-size:var(--type-subtitle)!important;line-height:var(--line-subtitle)!important}
 html body.page-mentoria [data-name="feature"]>p:nth-child(-n+2){font-family:var(--font-body)!important;font-size:var(--type-small)!important;line-height:var(--line-small)!important;letter-spacing:.04em!important;text-transform:uppercase!important;font-style:normal!important}
 html body.page-virtu [data-name="hero-deck"] h2.approved-heading{font-size:var(--type-hero)!important;line-height:var(--line-hero)!important;letter-spacing:-.02em!important}
+/* ===== Bento (mosaico) padrão: palestras + PHD =====
+   5 itens: foto grande à esquerda (item 01 sobre ela) + 2x2 à direita
+   4 itens: 2 cards | foto/livro | 2 cards */
+html body .bento:not(#_){display:grid!important;gap:24px!important;grid-template-columns:1.25fr 1fr 1fr!important;grid-template-rows:minmax(280px,auto) minmax(280px,auto)!important;grid-template-areas:"m a b" "m c d"!important;align-items:stretch!important;width:100%!important;max-width:1280px!important;margin-inline:auto!important;padding:0!important;flex-direction:initial!important}
+html body .bento.bento-4:not(#_){grid-template-columns:1fr 1.15fr 1fr!important;grid-template-areas:"a m c" "b m d"!important}
+html body .bento.bento-section:not(#_){max-width:none!important;padding:var(--section-space) max(32px,calc((100vw - 1280px)/2))!important;grid-template-rows:auto minmax(280px,auto) minmax(280px,auto)!important;grid-template-areas:"h h h" "m a b" "m c d"!important;row-gap:24px!important}
+html body .bento.bento-section>.bento-head:not(#_){grid-area:h!important;margin-bottom:24px!important}
+html body .bento .bento-flat:not(#_){display:contents!important}
+html body .bento .bento-a:not(#_){grid-area:a!important}html body .bento .bento-b:not(#_){grid-area:b!important}html body .bento .bento-c:not(#_){grid-area:c!important}html body .bento .bento-d:not(#_){grid-area:d!important}
+html body .bento .bento-media:not(#_),html body .bento .bento-photo:not(#_){grid-area:m!important;position:relative!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;overflow:hidden!important;align-self:stretch!important}
+html body .bento .bento-media .approved-art:not(img),html body .bento .bento-media>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;mask:none!important;-webkit-mask:none!important}
+html body .bento .bento-media img{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover!important;transform:none!important}
+html body .bento .bento-book img{object-position:50% 60%!important}
+/* cards de texto */
+html body .bento .bento-card:not(#_){display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:12px!important;padding:32px!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;align-self:stretch!important;border-radius:0!important;box-sizing:border-box}
+html body .bento .bento-card :is(h2,h3,p,div):not(#_){margin:0!important;max-width:none!important;width:auto!important}
+html body .bento .bento-card>p:first-child:not(#_){margin-bottom:8px!important}
+html body .bento .bento-card [data-name="Título e descrição"]{display:flex!important;flex-direction:column!important;gap:12px!important}
+html body .bento .bento-nophoto .approved-art{display:none!important}
+html body .bento .bento-nophoto:not(#_){background-color:var(--bento-card-bg,rgba(255,255,255,.06))!important}
+/* item 01 sobre a foto */
+html body .bento .bento-feature:not(#_){grid-area:m!important;align-self:end!important;position:relative!important;z-index:2;display:flex!important;flex-direction:column!important;gap:12px!important;padding:96px 32px 32px!important;margin:0!important;width:auto!important;height:auto!important;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.72) 55%,rgba(0,0,0,.85) 100%)!important;color:#fafafa!important}
+html body .bento .bento-feature *:not(#_){color:#fafafa!important;margin:0!important;max-width:none!important;width:auto!important}
+html body .bento .bento-feature>p:first-child:not(#_){margin-bottom:8px!important;opacity:.8}
+html body .bento .bento-photo:not(#_){display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:12px!important;padding:32px!important}
+@media(max-width:900px){
+ html body .bento:not(#_),html body .bento.bento-5:not(#_){grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:auto!important;grid-template-areas:"m" "a" "b" "c" "d"!important;gap:16px!important}
+ html body .bento.bento-4:not(#_){grid-template-columns:1fr!important;grid-template-areas:"a" "b" "m" "c" "d"!important}
+ html body .bento.bento-section:not(#_){grid-template-columns:1fr!important;grid-template-areas:"h" "m" "a" "b" "c" "d"!important;padding:72px 24px!important}
+ html body .bento .bento-media:not(#_),html body .bento .bento-photo:not(#_){min-height:440px!important}
+ html body .bento .bento-book:not(#_){min-height:520px!important}
+ html body .bento .bento-card:not(#_){padding:24px!important}
+ html body .bento .bento-feature:not(#_){padding:80px 24px 24px!important}
+}
+html body .bento .bento-media:not(#_),html body .bento .bento-photo:not(#_){aspect-ratio:auto!important;min-width:0!important;max-width:100%!important}
+html body .bento :is(.bento-card,.bento-photo)>p:not(#_){position:relative!important;inset:auto!important;left:auto!important;top:auto!important;z-index:2;margin-bottom:8px!important}
+html body .bento .bento-photo>.approved-art:not(#_){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;z-index:0}
+html body .bento .bento-photo>.approved-art img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+html body .bento .bento-photo>[data-name]:not(.approved-art){position:relative!important;z-index:2}
+@media(max-width:900px){html body .bento .bento-photo:not(#_){padding:24px!important}}
+/* ===== Listas numeradas padrão ===== */
+/* A) Lista editorial: nº | título | texto, texto sempre começa no meio do container */
+html body [data-name~="pillar-rows"]:not(#_){gap:0!important}
+html body .approved-list-row:not(#_){grid-template-columns:40px calc(50% - 76px) minmax(0,1fr)!important;gap:24px!important;padding:32px 0!important;border-top:1px solid var(--virtu-red)!important;align-items:start!important}
+html body .approved-list-row:last-child:not(#_){border-bottom:1px solid var(--virtu-red)!important}
+html body .approved-stack:has(>.approved-number-row):not(#_){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px!important;padding:32px 0!important;border-width:1px 0 0!important;border-style:solid!important;border-color:var(--virtu-red)!important;align-items:start!important}
+html body .approved-stack:has(>.approved-number-row):last-child:not(#_){border-bottom-width:1px!important}
+html body .approved-stack>.approved-number-row:not(#_){grid-template-columns:40px minmax(0,1fr)!important;gap:24px!important}
+html body :is(.approved-list-row,.approved-stack>.approved-number-row)>h2:not(#_){max-width:none!important}
+/* B) Cartões numerados: nº | texto */
+html body .approved-number-row:not(.approved-wide-gap):not(#_){grid-template-columns:40px minmax(0,1fr)!important;gap:24px!important;align-items:baseline!important}
+html body :is([data-name="steps"],[data-name="check-list"],[data-name^="Temas "],[data-name^="Processos "],[data-name^="Seis entregas"])>.approved-number-row:not(#_){padding:24px 32px!important}
+html body :is([data-name="steps"],[data-name="check-list"],[data-name^="Temas "],[data-name^="Processos "],[data-name^="Seis entregas"]):not(#_){gap:16px!important}
+html body [data-name^="Objectivos"]>.approved-number-row:not(#_){padding:24px 0!important}
+html body [data-name^="Objectivos"]>.approved-number-row>p:first-child:not(#_){font-size:var(--type-small)!important;line-height:var(--line-small)!important}
+@media(max-width:900px){
+ html body .approved-list-row:not(#_){grid-template-columns:40px minmax(0,1fr)!important;row-gap:12px!important}
+ html body .approved-list-row>:nth-child(3):not(#_){grid-column:2!important}
+ html body .approved-stack:has(>.approved-number-row):not(#_){grid-template-columns:minmax(0,1fr)!important;row-gap:12px!important}
+ html body .approved-stack:has(>.approved-number-row)>:not(.approved-number-row):not(#_){padding-left:64px!important}
+ html body :is([data-name="steps"],[data-name="check-list"],[data-name^="Temas "],[data-name^="Processos "],[data-name^="Seis entregas"])>.approved-number-row:not(#_){padding:20px 24px!important}
+}
+@media(max-width:900px){
+ html body .approved-list-row:not(#_),html body .approved-stack>.approved-number-row:not(#_),html body .approved-number-row:not(.approved-wide-gap):not(#_){grid-template-columns:32px minmax(0,1fr)!important;column-gap:16px!important}
+ html body .approved-list-row:not(#_),html body .approved-stack:has(>.approved-number-row):not(#_){row-gap:16px!important;padding:28px 0!important}
+ html body .approved-stack:has(>.approved-number-row)>:not(.approved-number-row):not(#_){padding-left:48px!important}
+}
+html body [data-name="Repertório · duas colunas"]:not(#_){gap:32px!important}
+@media(max-width:900px){html body [data-name="Repertório · duas colunas"]:not(#_),html body :has(>[data-name="Processos 1 a 4"]):not(#_){gap:16px!important}}
