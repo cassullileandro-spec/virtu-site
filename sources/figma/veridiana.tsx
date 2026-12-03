@@ -176,9 +176,9 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] w-[558.14px]" data-node-id="792:1534">
               Palestrante, mentora, consultora e fundadora da Virtù. Desde 2012, atua no desenvolvimento de pessoas e organizações, aproximando os desafios de crescimento da forma como líderes e equipes trabalham.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[256.66px]" data-node-id="792:1535" data-name="Botão · CONHEÇA AS PALESTRAS">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[256.66px]" data-node-id="792:1535" data-name="Botão · Conheça as palestras">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1535;70:707">
-                CONHEÇA AS PALESTRAS
+                Conheça as palestras
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1535;70:708">
                 ↗
@@ -375,9 +375,9 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
               </p>
             </div>
           </div>
-          <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[320.14px]" data-node-id="792:1597" data-name="Botão · CONHEÇA AS JORNADAS DA VIRTÙ">
+          <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[320.14px]" data-node-id="792:1597" data-name="Botão · Conheça as jornadas da Virtù">
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1597;70:707">
-              CONHEÇA AS JORNADAS DA VIRTÙ
+              Conheça as jornadas da Virtù
             </p>
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1597;70:708">
               ↗
@@ -438,9 +438,9 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
                 Veridiana também idealizou Woman Mato Grosso e One Day Mato Grosso, projetos que fazem parte de sua atuação com eventos, empreendedorismo e desenvolvimento.
               </p>
             </div>
-            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[356.75px]" data-node-id="792:1618" data-name="Botão · CONHEÇA A PALESTRA PARA MULHERES">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[356.75px]" data-node-id="792:1618" data-name="Botão · Conheça a palestra para mulheres">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1618;70:707">
-                CONHEÇA A PALESTRA PARA MULHERES
+                Conheça a palestra para mulheres
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1618;70:708">
                 ↗
@@ -544,9 +544,9 @@ export default function Component03VeridianaCavalheriFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] text-[rgba(250,250,250,0.84)] text-center w-[604.651px]" data-node-id="792:1642">
               Leve Veridiana ao seu evento ou conheça as possibilidades de trabalho com a Virtù. Conte sobre o público, os desafios e o momento da sua organização para identificar o formato adequado.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[320.03px]" data-node-id="792:1643" data-name="Botão · FALE COM A EQUIPE DE VERIDIANA">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[320.03px]" data-node-id="792:1643" data-name="Botão · Fale com a equipe de Veridiana">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1643;70:707">
-                FALE COM A EQUIPE DE VERIDIANA
+                Fale com a equipe de Veridiana
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1643;70:708">
                 ↗

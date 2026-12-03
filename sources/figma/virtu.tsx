@@ -165,9 +165,9 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[18px] w-[558.14px]" data-node-id="792:1324">
               Sua estratégia ganha força nas pessoas que a colocam em prática.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[293.52px]" data-node-id="792:1325" data-name="Botão · CONHEÇA NOSSAS JORNADAS">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[293.52px]" data-node-id="792:1325" data-name="Botão · Conheça nossas jornadas">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1325;70:707">
-                CONHEÇA NOSSAS JORNADAS
+                Conheça nossas jornadas
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1325;70:708">
                 ↗
@@ -394,9 +394,9 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[28px] relative shrink-0 text-[#262626] text-[18px] w-[544px]" data-node-id="792:1407">
               O formato acompanha a necessidade. Um evento pode abrir uma conversa importante. Uma jornada de aprendizagem permite aprofundar habilidades. Uma mentoria ou consultoria pode trabalhar decisões e processos com quem conduz a organização.
             </p>
-            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[383.69px]" data-node-id="792:1417" data-name="Botão · ENCONTRE A JORNADA PARA SUA EMPRESA">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[383.69px]" data-node-id="792:1417" data-name="Botão · Encontre a jornada para sua empresa">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1417;70:707">
-                ENCONTRE A JORNADA PARA SUA EMPRESA
+                Encontre a jornada para sua empresa
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1417;70:708">
                 ↗
@@ -470,9 +470,9 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
                 Essa conexão orienta a atuação da Virtù: compreender o contexto da empresa e trabalhar o desenvolvimento das pessoas que participam de sua construção.
               </p>
             </div>
-            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[308.19px]" data-node-id="792:1428" data-name="Botão · CONHEÇA VERIDIANA CAVALHERI">
+            <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[var(--virtu-marca-vermelho,#860405)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 w-[308.19px]" data-node-id="792:1428" data-name="Botão · Conheça Veridiana Cavalheri">
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1428;70:707">
-                CONHEÇA VERIDIANA CAVALHERI
+                Conheça Veridiana Cavalheri
               </p>
               <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1428;70:708">
                 ↗
@@ -494,9 +494,9 @@ export default function Component02AVirtuFullHd1920Conteudo1280() {
               Vamos entender seu contexto e identificar uma jornada que faça sentido para a sua organização.
             </p>
           </div>
-          <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[254.41px]" data-node-id="792:1437" data-name="Botão · CONVERSE COM A VIRTÙ">
+          <div className="bg-[var(--virtu-marca-vermelho,#860405)] border border-[rgba(0,0,0,0)] border-solid content-stretch flex font-['Geist:Regular'] font-normal h-[59px] items-center justify-between px-[24px] relative rounded-[4px] shrink-0 text-[#fafafa] w-[254.41px]" data-node-id="792:1437" data-name="Botão · Converse com a Virtù">
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] flex-[1_0_0] leading-[20px] min-w-px relative text-[14px]" data-node-id="I792:1437;70:707">
-              CONVERSE COM A VIRTÙ
+              Converse com a Virtù
             </p>
             <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[23px] relative shrink-0 text-[23px] whitespace-nowrap" data-node-id="I792:1437;70:708">
               ↗

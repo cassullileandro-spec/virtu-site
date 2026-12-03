@@ -50,57 +50,57 @@
   },
   {
     "slug": "gravado",
-    "reference": "assets/figma/50e8d146-470a-4279-9f8c-a82a8d174f42.png",
+    "reference": "assets/figma/50e8d146-470a-4279-9f8c-a82a8d174f42.jpg",
     "prompt": "Use case: identity-preserve. Re-create this desktop artwork as a NEW mobile vertical 3:4 studio photographic composition. Keep exact woman identity, facial features, age, hairstyle, outfit, expression, hand gesture and pose. Recompose portrait centrally from waist up with both shoulders comfortably inside frame, 10 percent headroom. Match reference lighting, fabric and skin texture. Restage background's subtle curved shapes for narrow mobile canvas; keep a subtle oversize muted gold V behind subject. Upper 70% portrait, lower 25% smooth dark atmospheric fade into #0b0b0b, empty negative space for HTML copy. Background palette harmonizes reference with #0b0b0b. No cropped head, no feet, no additional people, no UI, no borders. Not simply a crop: adapt scale, surrounding background and breathing room specifically to mobile.",
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-1222062d-6e87-40fd-b3f0-704f116439a2.png",
     "path": "assets/mobile/gravado-art-v2.jpg",
     "method": "built-in image_gen reference recomposition",
     "aliases": [
-      "assets/figma/16eeae5c-da66-40c7-9f92-e6ceb833a6b1.png"
+      "assets/figma/16eeae5c-da66-40c7-9f92-e6ceb833a6b1.jpg"
     ]
   },
   {
     "slug": "oficina",
-    "reference": "assets/figma/fc0feee1-41da-46af-9090-3b16e0d6e9da.png",
+    "reference": "assets/figma/fc0feee1-41da-46af-9090-3b16e0d6e9da.jpg",
     "prompt": "Use case: identity-preserve. Re-create this desktop artwork as a NEW mobile vertical 3:4 studio photographic composition. Keep exact woman identity, facial features, age, hairstyle, outfit, expression, hand gesture and pose. Recompose portrait centrally from waist up with both shoulders comfortably inside frame, 10 percent headroom. Match reference lighting, fabric and skin texture. Restage background's subtle curved shapes for narrow mobile canvas; no lettering or logo. Upper 70% portrait, lower 25% smooth dark atmospheric fade into #163c33, empty negative space for HTML copy. Background palette harmonizes reference with #163c33. No cropped head, no feet, no additional people, no UI, no borders. Not simply a crop: adapt scale, surrounding background and breathing room specifically to mobile.",
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-b3ed791b-3bda-426b-8d92-8ef31f7c03ef.png",
     "path": "assets/mobile/oficina-art-v2.jpg",
     "method": "built-in image_gen reference recomposition",
     "aliases": [
-      "assets/figma/c0236f6e-0bd5-4943-a78f-f831e662f221.png"
+      "assets/figma/c0236f6e-0bd5-4943-a78f-f831e662f221.jpg"
     ]
   },
   {
     "slug": "mentoria",
-    "reference": "assets/figma/4437ffbf-1283-4a51-b22a-424bff612a52.png",
+    "reference": "assets/figma/4437ffbf-1283-4a51-b22a-424bff612a52.jpg",
     "prompt": "Use case: identity-preserve. Re-create this desktop artwork as a NEW mobile vertical 3:4 studio photographic composition. Keep exact woman identity, facial features, age, hairstyle, outfit, expression, hand gesture and pose. Recompose portrait centrally from waist up with both shoulders comfortably inside frame, 10 percent headroom. Match reference lighting, fabric and skin texture. Restage background's subtle curved shapes for narrow mobile canvas; keep a subtle oversize muted gold V behind subject. Upper 70% portrait, lower 25% smooth dark atmospheric fade into #0b0b0b, empty negative space for HTML copy. Background palette harmonizes reference with #0b0b0b. No cropped head, no feet, no additional people, no UI, no borders. Not simply a crop: adapt scale, surrounding background and breathing room specifically to mobile.",
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-ad125a8e-5b20-4eac-b676-ebd7384c8228.png",
     "path": "assets/mobile/mentoria-art-v2.jpg",
     "method": "built-in image_gen reference recomposition",
     "aliases": [
-      "assets/figma/d3ee4c6b-aecc-437c-8398-73750df4776b.png"
+      "assets/figma/d3ee4c6b-aecc-437c-8398-73750df4776b.jpg"
     ]
   },
   {
     "slug": "phd",
-    "reference": "assets/figma/f91985e7-e9ff-47d4-9bcb-6eb69fb1e2ca.png",
+    "reference": "assets/figma/f91985e7-e9ff-47d4-9bcb-6eb69fb1e2ca.jpg",
     "prompt": "Use case: identity-preserve. Re-create this desktop artwork as a NEW mobile vertical 3:4 studio photographic composition. Keep exact woman identity, facial features, age, hairstyle, outfit, expression, hand gesture and pose. Recompose portrait centrally from waist up with both shoulders comfortably inside frame, 10 percent headroom. Match reference lighting, fabric and skin texture. Restage background's subtle curved shapes for narrow mobile canvas; no lettering or logo. Upper 70% portrait, lower 25% smooth dark atmospheric fade into #182e45, empty negative space for HTML copy. Background palette harmonizes reference with #182e45. No cropped head, no feet, no additional people, no UI, no borders. Not simply a crop: adapt scale, surrounding background and breathing room specifically to mobile.",
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-b8800a75-05e1-4597-90be-c0dbb063a106.png",
     "path": "assets/mobile/phd-art-v2.jpg",
     "method": "built-in image_gen reference recomposition",
     "aliases": [
-      "assets/figma/d1e73635-e1db-47a1-b02f-948008aeff7f.png"
+      "assets/figma/d1e73635-e1db-47a1-b02f-948008aeff7f.jpg"
     ]
   },
   {
     "slug": "vanguard",
-    "reference": "assets/figma/d7e25054-8216-44a7-8329-4f0d11f41700.png",
+    "reference": "assets/figma/d7e25054-8216-44a7-8329-4f0d11f41700.jpg",
     "prompt": "Use case: identity-preserve. Re-create this desktop artwork as a NEW mobile vertical 3:4 studio photographic composition. Keep exact woman identity, facial features, age, hairstyle, outfit, expression, hand gesture and pose. Recompose portrait centrally from waist up with both shoulders comfortably inside frame, 10 percent headroom. Match reference lighting, fabric and skin texture. Restage background's subtle curved shapes for narrow mobile canvas; no lettering or logo. Upper 70% portrait, lower 25% smooth dark atmospheric fade into #35243e, empty negative space for HTML copy. Background palette harmonizes reference with #35243e. No cropped head, no feet, no additional people, no UI, no borders. Not simply a crop: adapt scale, surrounding background and breathing room specifically to mobile.",
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-c64dec40-947a-4cc0-8550-36a369beffc7.png",
     "path": "assets/mobile/vanguard-art-v2.jpg",
     "method": "built-in image_gen reference recomposition",
     "aliases": [
-      "assets/figma/e0233b17-80c1-4b16-ac31-7cfd36810432.png"
+      "assets/figma/e0233b17-80c1-4b16-ac31-7cfd36810432.jpg"
     ]
   },
   {
