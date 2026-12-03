@@ -184,7 +184,7 @@ export default function Component14InfluenciaRealFullHd1920Conteudo1280() {
       <div className="bg-[#fffbf3] content-stretch flex flex-col items-center py-[96px] relative shrink-0 w-full" data-node-id="792:3331" data-name="01 · Manifesto · contexto">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 text-[#4b392a] text-center w-[960px]" data-node-id="936:2280" data-name="Abertura editorial">
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[63px] not-italic relative shrink-0 text-[56px] w-[960px]" data-node-id="936:2282">
-            O que você vai encontrar
+            O que você<br />vai encontrar
           </p>
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[30px] relative shrink-0 text-[20px] w-[960px]" data-node-id="936:2283">
             A comunicação como o espelho mais preciso da nossa qualidade comportamental: como o vínculo se constrói ou se desfaz na conversa e o que faz algumas pessoas serem ouvidas sem precisar se impor.

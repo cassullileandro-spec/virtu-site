@@ -184,7 +184,7 @@ export default function Component13AsCincoDimensoesDaLiderancaFullHd1920Conteudo
       </div>
       <div className="bg-[#f0f1ed] content-stretch flex flex-col items-center py-[96px] relative shrink-0 w-full" data-node-id="792:1165" data-name="01 · Manifesto · contexto">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 text-[#354046] text-center w-[960px]" data-node-id="936:2231" data-name="Abertura editorial">
-          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[63px] not-italic relative shrink-0 text-[56px] w-[960px]" data-node-id="936:2233">{`Cultura & engajamento.`}</p>
+          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[63px] not-italic relative shrink-0 text-[56px] w-[960px]" data-node-id="936:2233">{`Cultura`}<br />{`& engajamento.`}</p>
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[30px] relative shrink-0 text-[20px] w-[960px]" data-node-id="936:2234">
             Como culturas fortes criam times comprometidos. Referências de empresas com resultados notáveis. O papel do líder como guardião dos valores.
           </p>

@@ -184,7 +184,7 @@ export default function Component15AutoPerformanceParaTimesFullHd1920Conteudo128
       <div className="bg-[#f4ecef] content-stretch flex flex-col items-center py-[96px] relative shrink-0 w-full" data-node-id="792:3498" data-name="01 · Manifesto · contexto">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 text-[#4f2738] text-center w-[960px]" data-node-id="936:2326" data-name="Abertura editorial">
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[63px] not-italic relative shrink-0 text-[56px] w-[960px]" data-node-id="936:2328">
-            O desafio da consistência
+            O desafio<br />da consistência
           </p>
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[30px] relative shrink-0 text-[20px] w-[960px]" data-node-id="936:2329">
             Existe uma diferença silenciosa entre pessoas com o mesmo cargo, o mesmo treinamento e as mesmas ferramentas: umas sustentam resultados ao longo do tempo; outras brilham na estreia e desaparecem quando o holofote se apaga.

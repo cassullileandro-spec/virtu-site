@@ -184,7 +184,7 @@ export default function Component16EuAForcaInabalavelDeSerFullHd1920Conteudo1280
       <div className="bg-[#f3f0e9] content-stretch flex flex-col items-center py-[96px] relative shrink-0 w-full" data-node-id="792:3665" data-name="01 · Manifesto · contexto">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 text-[#403d38] text-center w-[960px]" data-node-id="936:2374" data-name="Abertura editorial">
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Editor's_Note:Regular'] leading-[63px] not-italic relative shrink-0 text-[56px] w-[960px]" data-node-id="936:2376">
-            A proposta da palestra
+            A proposta<br />da palestra
           </p>
           <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Geist:Regular'] font-normal leading-[30px] relative shrink-0 text-[20px] w-[960px]" data-node-id="936:2377">{`Fundamentada na obra "Antifraca", de Veridiana Cavalheri, a palestra conduz mulheres a uma jornada para resgatar a coragem, acessar a força interior e repensar a própria história. O conceito de "antifragilidade" aplicado ao ser orienta essa transformação de desafios em oportunidades de crescimento.`}</p>
         </div>
