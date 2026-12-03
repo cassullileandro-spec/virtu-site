@@ -1,7 +1,7 @@
 {
   "contato": [
-    "assets/figma/99e5d00e-01eb-4a79-a25e-f0170812e087.png",
-    "assets/figma/85c24c1d-099c-4f8b-8bb2-9b96f8d1a3f4.png"
+    "assets/fotos/contato-hero.jpg",
+    "assets/fotos/mentoria-lideranca.jpg"
   ],
   "palestra-eu": [
     "assets/figma/03c0c6da-472d-46fb-bf9f-794f0a0e21ed.png",
@@ -9,8 +9,8 @@
     "assets/figma/67e852a9-e0c7-46b5-9361-d0ff03c56ce6.png"
   ],
   "empresas": [
-    "assets/figma/d4280506-d542-4e68-9c25-88149fb5e251.png",
-    "assets/figma/4e6b612d-ad54-45fa-b0f4-564577bb831a.png"
+    "assets/fotos/empresas-hero.jpg",
+    "assets/fotos/mentoria-plano.jpg"
   ],
   "index": [
     "assets/figma/608bc896-5655-4890-b54d-9e0f3fd71518.png"
@@ -47,7 +47,7 @@
     "assets/figma/0e31dbfd-dae5-4c95-ac43-3cb3b1474c6c.png"
   ],
   "trabalhe": [
-    "assets/figma/82b948ed-0253-4504-a7ba-1e89a199acfc.png"
+    "assets/fotos/trabalhe-hero.jpg"
   ],
   "veridiana": [
     "assets/figma/d2a0e510-f7e0-4df4-b73f-072647f3323e.png"

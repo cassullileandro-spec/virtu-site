@@ -30,7 +30,7 @@
   },
   {
     "slug": "empresas",
-    "reference": "assets/figma/d4280506-d542-4e68-9c25-88149fb5e251.png",
+    "reference": "assets/fotos/empresas-hero.jpg",
     "prompt": "Use case: identity-preserve. Use this desktop image as reference to create a NEW art-directed mobile background, vertical 3:4 ratio. Preserve the three colleagues discussing together. Recompose them as a compact triangular group in upper 70%, complete faces, hands and shoulders comfortably visible. Monochrome candid professional meeting, same office, shallow depth of field. Adapt camera framing and reconstruct background to fit a narrow portrait canvas, NOT a simple crop. Bottom 25% a natural soft fade into #0b0b0b creating quiet negative space for HTML text. Preserve the reference identity, age, facial proportions, realistic skin texture, outfits and lighting. Natural premium photography. No feet, no full body, no overlays, no text, no logos, no border or interface.",
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-899afaad-13b8-4cfe-bea2-5a076cd6626d.png",
     "path": "assets/mobile/empresas-art-v2.jpg",
@@ -105,7 +105,7 @@
   },
   {
     "slug": "contato",
-    "reference": "assets/figma/99e5d00e-01eb-4a79-a25e-f0170812e087.png",
+    "reference": "assets/fotos/contato-hero.jpg",
     "prompt": "Use case: identity-preserve. Use this desktop image as reference to create a NEW art-directed mobile background, vertical 3:4 ratio. Preserve the two colleagues in attentive conversation, facial features, wardrobe and expressions. Recompose as a compact conversational pair centered in upper 70%, complete heads and hands. Monochrome editorial office photography. Adapt camera framing and reconstruct background to fit a narrow portrait canvas, NOT a simple crop. Bottom 25% a natural soft fade into #0b0b0b creating quiet negative space for HTML text. Preserve the reference identity, age, facial proportions, realistic skin texture, outfits and lighting. Natural premium photography. No feet, no full body, no overlays, no text, no logos, no border or interface.",
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-4d76a8ec-0e73-4cde-bb41-6c4ad03e1b9a.png",
     "path": "assets/mobile/contato-art-v2.jpg",
@@ -114,7 +114,7 @@
   },
   {
     "slug": "trabalhe",
-    "reference": "assets/figma/82b948ed-0253-4504-a7ba-1e89a199acfc.png",
+    "reference": "assets/fotos/trabalhe-hero.jpg",
     "prompt": "Use case: identity-preserve. Use this desktop image as reference to create a NEW art-directed mobile background, vertical 3:4 ratio. Preserve all three colleagues working together and their faces, attire, laptop and conversational gesture. Recompose into a compact triangular group in upper 70%, complete heads and hands. Monochrome editorial office photography with soft window light. Adapt camera framing and reconstruct background to fit a narrow portrait canvas, NOT a simple crop. Bottom 25% a natural soft fade into #0b0b0b creating quiet negative space for HTML text. Preserve the reference identity, age, facial proportions, realistic skin texture, outfits and lighting. Natural premium photography. No feet, no full body, no overlays, no text, no logos, no border or interface.",
     "generated_path": "/Users/leandrocassulli/.codex/generated_images/01a1c566-0104-70d2-b81a-6ad84420d725/exec-3c3106f4-6a49-4c1a-b47d-b73b4310381d.png",
     "path": "assets/mobile/trabalhe-art-v2.jpg",
