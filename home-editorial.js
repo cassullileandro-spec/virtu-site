@@ -27,14 +27,21 @@
 
   const signature = home.querySelector('.ed-signature');
   const signatureToggle = home.querySelector('.ed-signature-pause');
+  let syncSignature = () => {};
   signatureToggle.addEventListener('click', () => {
     const paused = signature.classList.toggle('is-paused');
     signatureToggle.setAttribute('aria-pressed', String(paused));
     signatureToggle.textContent = paused ? 'Reproduzir movimento' : 'Pausar movimento';
+    syncSignature();
   });
   new IntersectionObserver(([entry]) => {
     signature.classList.toggle('is-visible', entry.isIntersecting);
+    syncSignature();
   }).observe(signature);
+  document.addEventListener('visibilitychange', () => {
+    signature.classList.toggle('is-hidden', document.hidden);
+    syncSignature();
+  });
 
   const film = home.querySelector('.ed-film-frame video');
   const play = home.querySelector('.ed-play');
@@ -107,12 +114,89 @@
       .from('.ed-hero .ed-talk, .ed-hero .ed-chamada', {y:20, opacity:0, duration:.9, stagger:.12}, .65)
       .from('.ed-hero .ed-rest', {y:24, opacity:0, duration:1}, .9);
     document.addEventListener('virtu:intro-complete', () => entrance.play(), {once:true});
-    home.querySelectorAll('.ed-wrap h2:not([data-word-reveal]), .home-clients-heading, .ed-fcard').forEach(el => {
+    home.querySelectorAll('.home-clients-heading, .ed-fcard').forEach(el => {
       gsap.from(el, {y:40, opacity:0, duration:1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
     });
     home.querySelectorAll('.ed-dv, .ed-pcard, .ed-mv, .ed-journeys summary').forEach(frame => {
       gsap.from(frame, {y:50, opacity:0, duration:1.1, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
     });
+  });
+  const counted = new WeakSet();
+  mm.add('(min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+    const bands = [];
+    home.querySelectorAll('.ed-journeys summary').forEach(row => {
+      const band = document.createElement('span');
+      band.className = 'ed-journey-flow';
+      band.setAttribute('aria-hidden', 'true');
+      const track = document.createElement('span');
+      track.className = 'ed-journey-flow-track';
+      const group = document.createElement('span');
+      for (let i = 0; i < 2; i++) {
+        const image = row.querySelector('.journey-thumb img').cloneNode();
+        image.alt = '';
+        const title = document.createElement('span');
+        title.textContent = row.querySelector('h3').textContent;
+        group.append(image, title);
+      }
+      track.append(group, group.cloneNode(true));
+      band.append(track);
+      row.append(band);
+      bands.push(band);
+    });
+    return () => bands.forEach(band => band.remove());
+  });
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const originals = [];
+    home.querySelectorAll('.home-numbers dt').forEach(label => {
+      if (counted.has(label)) return;
+      const original = label.textContent;
+      const [, digits, suffix] = original.match(/^([\d.]+)(.*)$/);
+      const amount = Number(digits.replaceAll('.', ''));
+      const value = {number:0};
+      const measure = document.createElement('span');
+      const display = document.createElement('span');
+      measure.className = 'ed-count-measure';
+      measure.textContent = original;
+      display.className = 'ed-count-display';
+      display.textContent = original;
+      measure.setAttribute('aria-hidden', 'true');
+      display.setAttribute('aria-hidden', 'true');
+      label.setAttribute('aria-label', original);
+      label.replaceChildren(measure, display);
+      originals.push([label, original]);
+      gsap.to(value, {number:amount, duration:1.35, ease:'power2.out',
+        scrollTrigger:{trigger:label, start:'top 94%', once:true},
+        onStart:() => counted.add(label),
+        onUpdate:() => { display.textContent = Math.round(value.number).toLocaleString('pt-BR') + suffix; }
+      });
+    });
+    return () => originals.forEach(([label, original]) => {
+      label.textContent = original;
+      label.removeAttribute('aria-label');
+    });
+  });
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const track = signature.querySelector('.ed-signature-marquee');
+    signature.classList.add('is-scroll-driven');
+    const drift = gsap.to(track, {xPercent:-50, duration:40, ease:'none', repeat:-1, paused:true});
+    const scroll = ScrollTrigger.create({trigger:signature, start:'top bottom', end:'bottom top'});
+    const followScroll = (_, delta) => {
+      const target = 1 + Math.min(Math.abs(scroll.getVelocity()) / 1800, 1.8);
+      drift.timeScale(drift.timeScale() + (target - drift.timeScale()) * (1 - Math.exp(-delta / 220)));
+    };
+    syncSignature = () => {
+      const active = signature.classList.contains('is-visible') && !signature.classList.contains('is-paused') && !document.hidden;
+      drift.paused(!active);
+      gsap.ticker.remove(followScroll);
+      if (active) gsap.ticker.add(followScroll);
+      else drift.timeScale(1);
+    };
+    syncSignature();
+    return () => {
+      gsap.ticker.remove(followScroll);
+      signature.classList.remove('is-scroll-driven');
+      syncSignature = () => {};
+    };
   });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({scrollTrigger:{trigger:'.ed-opening', start:'top top', end:'bottom bottom', scrub:1}})
@@ -122,20 +206,24 @@
   });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const originals = [];
-    home.querySelectorAll('[data-word-reveal]').forEach(heading => {
+    home.querySelectorAll('.ed-wrap h2, .ed-journeys > h2').forEach(heading => {
       originals.push([heading, heading.innerHTML]);
       const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
       const texts = [];
       while (walker.nextNode()) texts.push(walker.currentNode);
       texts.forEach(node => {
         const fragment = document.createDocumentFragment();
-        node.textContent.split(/(\s+)/).forEach(word => {
+        // Keep nonbreaking phrases together when creating word entrances.
+        node.textContent.split(/([ \t\r\n]+)/).forEach(word => {
           if (!word.trim()) fragment.append(document.createTextNode(word));
           else { const span = document.createElement('span'); span.className = 'ed-word'; span.textContent = word; fragment.append(span); }
         });
         node.replaceWith(fragment);
       });
-      gsap.from(heading.querySelectorAll('.ed-word'), {opacity:.15, y:16, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 88%', end:'bottom 45%', scrub:1}});
+      const reveal = heading.hasAttribute('data-word-reveal');
+      gsap.from(heading.querySelectorAll('.ed-word'), reveal
+        ? {opacity:.45, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 90%', end:'bottom 70%', scrub:.5}}
+        : {opacity:0, y:18, duration:.7, stagger:{amount:.25}, ease:'power3.out', scrollTrigger:{trigger:heading, start:'top 92%', once:true}});
     });
     let played = false;
     const opening = gsap.timeline({scrollTrigger:{trigger:'.ed-laptop', start:'top 90%', end:'center 55%', scrub:1, onLeaveBack:() => film.pause()}, onUpdate:() => {
