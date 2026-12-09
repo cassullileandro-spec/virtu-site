@@ -5,9 +5,9 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const heroFilm = home.querySelector('.ed-hero-film');
   const heroToggle = home.querySelector('.ed-video-toggle');
-  let userPaused = false;
+  let userPaused = false, heroVisible = true, reducedPlayback = false;
   const syncHero = () => {
-    const paused = motion.matches || userPaused || document.hidden;
+    const paused = (motion.matches && !reducedPlayback) || userPaused || document.hidden || !heroVisible;
     if (paused) heroFilm.pause();
     else heroFilm.play().catch(() => {});
     heroToggle.textContent = paused ? 'Reproduzir vídeo' : 'Pausar vídeo';
@@ -15,14 +15,12 @@
   };
   heroToggle.addEventListener('click', () => {
     userPaused = !heroFilm.paused;
-    if (heroFilm.paused && motion.matches) {
-      heroFilm.play().catch(() => {});
-      heroToggle.textContent = 'Pausar vídeo';
-      heroToggle.setAttribute('aria-pressed', 'false');
-    } else syncHero();
+    reducedPlayback = !userPaused;
+    syncHero();
   });
-  motion.addEventListener('change', syncHero);
+  motion.addEventListener('change', () => { reducedPlayback = false; syncHero(); });
   document.addEventListener('visibilitychange', syncHero);
+  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncHero(); }).observe(home.querySelector('.ed-opening'));
   syncHero();
 
   const signature = home.querySelector('.ed-signature');
@@ -45,9 +43,22 @@
 
   const film = home.querySelector('.ed-film-frame video');
   const play = home.querySelector('.ed-play');
-  play.addEventListener('click', () => { film.muted = false; film.play().catch(() => { film.focus(); }); });
-  film.addEventListener('play', () => { play.hidden = true; });
-  film.addEventListener('ended', () => { play.hidden = false; });
+  let manualFilm = false;
+  const syncFilmButton = () => {
+    play.hidden = !film.paused && !film.muted;
+    play.textContent = film.ended ? 'Assistir novamente ↗' : 'Assistir com som ↗';
+  };
+  play.addEventListener('click', () => {
+    manualFilm = true;
+    film.muted = false;
+    film.play().catch(() => { syncFilmButton(); film.focus(); });
+  });
+  ['play', 'pause', 'ended', 'volumechange'].forEach(type => film.addEventListener(type, syncFilmButton));
+  film.addEventListener('volumechange', () => { if (!film.muted && !film.paused) manualFilm = true; });
+  film.addEventListener('play', () => { if (!film.muted) manualFilm = true; });
+  const filmVisibility = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) film.pause(); });
+  filmVisibility.observe(film);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) film.pause(); });
   const videos = [...home.querySelectorAll('video:not(.ed-hero-film)')];
   videos.forEach(video => video.addEventListener('play', () => {
     videos.forEach(other => { if (other !== video) other.pause(); });
@@ -87,6 +98,27 @@
     }
   });
 
+  home.querySelectorAll('[data-format]').forEach(link => link.addEventListener('click', () => {
+    home.querySelector('#formato').value = link.dataset.format;
+  }));
+  const moreEvents = home.querySelector('.ed-more-events');
+  const eventsGrid = home.querySelector('.ed-gal');
+  moreEvents.hidden = false;
+  eventsGrid.classList.add('is-collapsed');
+  moreEvents.addEventListener('click', () => {
+    const expanded = moreEvents.getAttribute('aria-expanded') !== 'true';
+    moreEvents.setAttribute('aria-expanded', String(expanded));
+    eventsGrid.classList.toggle('is-collapsed', !expanded);
+    moreEvents.textContent = expanded ? 'Mostrar menos álbuns' : 'Ver todos os 11 álbuns';
+    if (!expanded) home.querySelector('#eventos').scrollIntoView({behavior:'instant'});
+    window.ScrollTrigger?.refresh();
+  });
+  const photoLoop = home.querySelector('.ed-photo-loop');
+  let loopVisible = false;
+  const syncLoop = () => photoLoop.classList.toggle('is-visible', loopVisible && !document.hidden);
+  new IntersectionObserver(([entry]) => { loopVisible = entry.isIntersecting; syncLoop(); }).observe(photoLoop);
+  document.addEventListener('visibilitychange', syncLoop);
+
   home.querySelector('#proposal-form').addEventListener('submit', event => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -97,7 +129,7 @@
     link.href = 'https://wa.me/5566996982504?text=' + encodeURIComponent(message);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = 'Abrir proposta no WhatsApp ↗';
+    link.textContent = 'Mensagem preparada — continuar no WhatsApp ↗';
     const status = home.querySelector('#ok');
     status.hidden = false;
     status.replaceChildren(link);
@@ -110,15 +142,15 @@
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const entrance = gsap.timeline({paused:document.documentElement.classList.contains('intro-pending'), defaults:{ease:'power3.out'}})
       .from('.ed-hero .ed-label', {opacity:0, y:12, duration:.7}, .1)
-      .from('.ed-hero h1 span', {y:70, opacity:0, duration:1.3, stagger:.14}, .2)
+      .from('.ed-hero h1 span', {y:24, opacity:0, duration:.85, stagger:.1}, .2)
       .from('.ed-hero .ed-talk, .ed-hero .ed-chamada', {y:20, opacity:0, duration:.9, stagger:.12}, .65)
-      .from('.ed-hero .ed-rest', {y:24, opacity:0, duration:1}, .9);
+      .from('.ed-hero .ed-rest', {y:24, opacity:0, duration:.7}, .7);
     document.addEventListener('virtu:intro-complete', () => entrance.play(), {once:true});
     home.querySelectorAll('.home-clients-heading, .ed-fcard').forEach(el => {
-      gsap.from(el, {y:40, opacity:0, duration:1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
+      gsap.from(el, {y:24, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
     });
     home.querySelectorAll('.ed-dv, .ed-pcard, .ed-mv, .ed-journeys summary').forEach(frame => {
-      gsap.from(frame, {y:50, opacity:0, duration:1.1, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
+      gsap.from(frame, {y:20, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
     });
   });
   const counted = new WeakSet();
@@ -202,7 +234,7 @@
     gsap.timeline({scrollTrigger:{trigger:'.ed-opening', start:'top top', end:'bottom bottom', scrub:1}})
       .fromTo('.ed-hero-film', {scale:1}, {scale:1.12, ease:'none', duration:1})
       .to('.ed-opening-shade', {opacity:.35, ease:'none', duration:.5}, .15)
-      .to('.ed-passage-light', {opacity:1, ease:'none', duration:.3}, .7);
+      .to('.ed-passage-light', {opacity:1, ease:'none', duration:.18}, .82);
   });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const originals = [];
@@ -228,17 +260,15 @@
     let played = false;
     const opening = gsap.timeline({scrollTrigger:{trigger:'.ed-laptop', start:'top 90%', end:'center 55%', scrub:1, onLeaveBack:() => film.pause()}, onUpdate:() => {
       const bounds = film.getBoundingClientRect();
-      if (!played && opening.progress() > .92 && bounds.bottom > 0 && bounds.top < innerHeight) {
+      if (!played && !manualFilm && opening.progress() > .92 && bounds.bottom > 0 && bounds.top < innerHeight) {
         played = true;
         film.muted = true;
         film.play().catch(() => { play.hidden = false; });
       }
     }})
-      .fromTo('.ed-film-frame', {rotationX:72, '--screen-dark':1}, {rotationX:0, '--screen-dark':0, ease:'none', duration:1})
+      .fromTo('.ed-film-frame', {rotationX:60, '--screen-dark':.55}, {rotationX:0, '--screen-dark':0, ease:'none', duration:1})
       .fromTo('.ed-laptop-base', {scaleX:.94}, {scaleX:1, ease:'none', duration:1}, 0);
-    const filmVisibility = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) film.pause(); });
-    filmVisibility.observe(film);
-    return () => { filmVisibility.disconnect(); originals.forEach(([heading, html]) => { heading.innerHTML = html; }); film.pause(); };
+    return () => { originals.forEach(([heading, html]) => { heading.innerHTML = html; }); film.pause(); };
   });
   const initialHash = location.hash;
   let navigated = false;

@@ -9,6 +9,7 @@
   const finish = () => {
     if (finished) return;
     finished = true;
+    try { sessionStorage.setItem('virtu:intro-seen', '1'); } catch {}
     clearTimeout(wait);
     clearTimeout(window.virtuIntroTimeout);
     timeline?.kill();

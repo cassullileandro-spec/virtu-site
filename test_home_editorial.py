@@ -49,8 +49,16 @@ assert len(doc.select('.ed-journeys .journey')) >= 4
 
 assert doc.select_one('.ed-viver-portrait > img'), 'Keep the transparent portrait on mobile too'
 
-assert len(doc.select('.ed-quotes blockquote')) == 7
+assert len(doc.select('.ed-quotes blockquote')) == 5
 assert len(doc.select('.ed-dep-2 video')) == 2
 assert len(doc.select('.ed-vdepo video')) == 3
 assert not doc.select('.ed-browser-bar span, .ed-card-index')
 assert doc.select_one('.ed-viver-reading > .ed-vhead')
+
+# Every format CTA must map to a real form option, not silently fall back to Presencial.
+formats = {option.get_text(strip=True) for option in doc.select('#formato option')}
+assert {link['data-format'] for link in doc.select('.ed-fcard a')} == formats
+assert doc.select_one('.ed-more-events')['aria-controls'] == doc.select_one('.ed-gal')['id']
+assert len(doc.select('.ed-photo-track > div')) == 2
+assert len(doc.select('.ed-photo-track > div:first-child img')) == 3
+assert doc.select_one('.ed-photo-loop')['aria-hidden'] == 'true'
