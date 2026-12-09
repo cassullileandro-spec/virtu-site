@@ -1,0 +1,478 @@
+[
+  {
+    "source": "https://veridiana.virtueducacao.com.br/assets/media/img/depoimento-sicredi-poster.webp",
+    "path": "assets/reference/assets/media/img/depoimento-sicredi-poster.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/assets/media/img/depoimento-zmp-poster.webp",
+    "path": "assets/reference/assets/media/img/depoimento-zmp-poster.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/assets/media/video/depoimento-sicredi.mp4",
+    "path": "assets/reference/assets/media/video/depoimento-sicredi.mp4"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/assets/media/video/depoimento-zmp.mp4",
+    "path": "assets/reference/assets/media/video/depoimento-zmp.mp4"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/assets/media/video/teaser-lideranca.mp4",
+    "path": "assets/reference/assets/media/video/teaser-lideranca.mp4"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/agronitro/01.webp",
+    "path": "assets/reference/palestra/albuns/agronitro/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/agronitro/02.webp",
+    "path": "assets/reference/palestra/albuns/agronitro/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/agronitro/03.webp",
+    "path": "assets/reference/palestra/albuns/agronitro/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/agronitro/04.webp",
+    "path": "assets/reference/palestra/albuns/agronitro/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/agronitro/05.webp",
+    "path": "assets/reference/palestra/albuns/agronitro/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/bomfuturo/01.webp",
+    "path": "assets/reference/palestra/albuns/bomfuturo/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/bomfuturo/02.webp",
+    "path": "assets/reference/palestra/albuns/bomfuturo/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/bomfuturo/03.webp",
+    "path": "assets/reference/palestra/albuns/bomfuturo/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/bomfuturo/04.webp",
+    "path": "assets/reference/palestra/albuns/bomfuturo/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/copercampos/01.webp",
+    "path": "assets/reference/palestra/albuns/copercampos/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/copercampos/02.webp",
+    "path": "assets/reference/palestra/albuns/copercampos/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/copercampos/03.webp",
+    "path": "assets/reference/palestra/albuns/copercampos/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/copercampos/04.webp",
+    "path": "assets/reference/palestra/albuns/copercampos/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/copercampos/05.webp",
+    "path": "assets/reference/palestra/albuns/copercampos/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/copercampos/06.webp",
+    "path": "assets/reference/palestra/albuns/copercampos/06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/copercampos/07.webp",
+    "path": "assets/reference/palestra/albuns/copercampos/07.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/felice/01.webp",
+    "path": "assets/reference/palestra/albuns/felice/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/felice/02.webp",
+    "path": "assets/reference/palestra/albuns/felice/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/felice/03.webp",
+    "path": "assets/reference/palestra/albuns/felice/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/felice/04.webp",
+    "path": "assets/reference/palestra/albuns/felice/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/felice/05.webp",
+    "path": "assets/reference/palestra/albuns/felice/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/felice/06.webp",
+    "path": "assets/reference/palestra/albuns/felice/06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/felice/07.webp",
+    "path": "assets/reference/palestra/albuns/felice/07.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/felice/08.webp",
+    "path": "assets/reference/palestra/albuns/felice/08.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/grazziotin/01.webp",
+    "path": "assets/reference/palestra/albuns/grazziotin/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/grazziotin/02.webp",
+    "path": "assets/reference/palestra/albuns/grazziotin/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/grazziotin/03.webp",
+    "path": "assets/reference/palestra/albuns/grazziotin/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/grazziotin/04.webp",
+    "path": "assets/reference/palestra/albuns/grazziotin/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/grazziotin/05.webp",
+    "path": "assets/reference/palestra/albuns/grazziotin/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/grazziotin/06.webp",
+    "path": "assets/reference/palestra/albuns/grazziotin/06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/sicredi/01.webp",
+    "path": "assets/reference/palestra/albuns/sicredi/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/sicredi/02.webp",
+    "path": "assets/reference/palestra/albuns/sicredi/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/sicredi/03.webp",
+    "path": "assets/reference/palestra/albuns/sicredi/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/sicredi/04.webp",
+    "path": "assets/reference/palestra/albuns/sicredi/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/sicredi/05.webp",
+    "path": "assets/reference/palestra/albuns/sicredi/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/sicredi/06.webp",
+    "path": "assets/reference/palestra/albuns/sicredi/06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/solito/01.webp",
+    "path": "assets/reference/palestra/albuns/solito/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/solito/02.webp",
+    "path": "assets/reference/palestra/albuns/solito/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/solito/03.webp",
+    "path": "assets/reference/palestra/albuns/solito/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/solito/04.webp",
+    "path": "assets/reference/palestra/albuns/solito/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/solito/05.webp",
+    "path": "assets/reference/palestra/albuns/solito/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/solito/06.webp",
+    "path": "assets/reference/palestra/albuns/solito/06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tjac/01.webp",
+    "path": "assets/reference/palestra/albuns/tjac/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tjac/02.webp",
+    "path": "assets/reference/palestra/albuns/tjac/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tjac/03.webp",
+    "path": "assets/reference/palestra/albuns/tjac/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tjac/04.webp",
+    "path": "assets/reference/palestra/albuns/tjac/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tjac/05.webp",
+    "path": "assets/reference/palestra/albuns/tjac/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tjac/06.webp",
+    "path": "assets/reference/palestra/albuns/tjac/06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tjac/07.webp",
+    "path": "assets/reference/palestra/albuns/tjac/07.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tributo/01.webp",
+    "path": "assets/reference/palestra/albuns/tributo/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tributo/02.webp",
+    "path": "assets/reference/palestra/albuns/tributo/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tributo/03.webp",
+    "path": "assets/reference/palestra/albuns/tributo/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tributo/04.webp",
+    "path": "assets/reference/palestra/albuns/tributo/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tributo/05.webp",
+    "path": "assets/reference/palestra/albuns/tributo/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tributo/06.webp",
+    "path": "assets/reference/palestra/albuns/tributo/06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tributo/07.webp",
+    "path": "assets/reference/palestra/albuns/tributo/07.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/tributo/08.webp",
+    "path": "assets/reference/palestra/albuns/tributo/08.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/unimed/01.webp",
+    "path": "assets/reference/palestra/albuns/unimed/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/zmp/01.webp",
+    "path": "assets/reference/palestra/albuns/zmp/01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/zmp/02.webp",
+    "path": "assets/reference/palestra/albuns/zmp/02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/zmp/03.webp",
+    "path": "assets/reference/palestra/albuns/zmp/03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/zmp/04.webp",
+    "path": "assets/reference/palestra/albuns/zmp/04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/zmp/05.webp",
+    "path": "assets/reference/palestra/albuns/zmp/05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/zmp/06.webp",
+    "path": "assets/reference/palestra/albuns/zmp/06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/albuns/zmp/07.webp",
+    "path": "assets/reference/palestra/albuns/zmp/07.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/depoimentos/diego-recife.jpg",
+    "path": "assets/reference/palestra/depoimentos/diego-recife.jpg"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/depoimentos/diego-recife.mp4",
+    "path": "assets/reference/palestra/depoimentos/diego-recife.mp4"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/depoimentos/franqueadora-2.jpg",
+    "path": "assets/reference/palestra/depoimentos/franqueadora-2.jpg"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/depoimentos/franqueadora-2.mp4",
+    "path": "assets/reference/palestra/depoimentos/franqueadora-2.mp4"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/depoimentos/maxwell-grupo-mult.jpg",
+    "path": "assets/reference/palestra/depoimentos/maxwell-grupo-mult.jpg"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/depoimentos/maxwell-grupo-mult.mp4",
+    "path": "assets/reference/palestra/depoimentos/maxwell-grupo-mult.mp4"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/evento-3.webp",
+    "path": "assets/reference/palestra/evento-3.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/evento-4.webp",
+    "path": "assets/reference/palestra/evento-4.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/evento-5.webp",
+    "path": "assets/reference/palestra/evento-5.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e01.webp",
+    "path": "assets/reference/palestra/galeria/e01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e02.webp",
+    "path": "assets/reference/palestra/galeria/e02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e03.webp",
+    "path": "assets/reference/palestra/galeria/e03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e04.webp",
+    "path": "assets/reference/palestra/galeria/e04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e06.webp",
+    "path": "assets/reference/palestra/galeria/e06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e08.webp",
+    "path": "assets/reference/palestra/galeria/e08.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e11.webp",
+    "path": "assets/reference/palestra/galeria/e11.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e12.webp",
+    "path": "assets/reference/palestra/galeria/e12.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e13.webp",
+    "path": "assets/reference/palestra/galeria/e13.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e14.webp",
+    "path": "assets/reference/palestra/galeria/e14.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/e15.webp",
+    "path": "assets/reference/palestra/galeria/e15.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t01.webp",
+    "path": "assets/reference/palestra/galeria/t01.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t02.webp",
+    "path": "assets/reference/palestra/galeria/t02.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t03.webp",
+    "path": "assets/reference/palestra/galeria/t03.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t04.webp",
+    "path": "assets/reference/palestra/galeria/t04.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t05.webp",
+    "path": "assets/reference/palestra/galeria/t05.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t06.webp",
+    "path": "assets/reference/palestra/galeria/t06.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t07.webp",
+    "path": "assets/reference/palestra/galeria/t07.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t08.webp",
+    "path": "assets/reference/palestra/galeria/t08.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t09.webp",
+    "path": "assets/reference/palestra/galeria/t09.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t10.webp",
+    "path": "assets/reference/palestra/galeria/t10.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t11.webp",
+    "path": "assets/reference/palestra/galeria/t11.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t12.webp",
+    "path": "assets/reference/palestra/galeria/t12.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t13.webp",
+    "path": "assets/reference/palestra/galeria/t13.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t14.webp",
+    "path": "assets/reference/palestra/galeria/t14.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t15.webp",
+    "path": "assets/reference/palestra/galeria/t15.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t16.webp",
+    "path": "assets/reference/palestra/galeria/t16.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t17.webp",
+    "path": "assets/reference/palestra/galeria/t17.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t18.webp",
+    "path": "assets/reference/palestra/galeria/t18.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t19.webp",
+    "path": "assets/reference/palestra/galeria/t19.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t20.webp",
+    "path": "assets/reference/palestra/galeria/t20.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t21.webp",
+    "path": "assets/reference/palestra/galeria/t21.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t22.webp",
+    "path": "assets/reference/palestra/galeria/t22.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t23.webp",
+    "path": "assets/reference/palestra/galeria/t23.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t24.webp",
+    "path": "assets/reference/palestra/galeria/t24.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t25.webp",
+    "path": "assets/reference/palestra/galeria/t25.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t26.webp",
+    "path": "assets/reference/palestra/galeria/t26.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/galeria/t27.webp",
+    "path": "assets/reference/palestra/galeria/t27.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/recorte-sobre-1000.webp",
+    "path": "assets/reference/palestra/recorte-sobre-1000.webp"
+  },
+  {
+    "source": "https://veridiana.virtueducacao.com.br/palestra/teaser-poster.webp",
+    "path": "assets/reference/palestra/teaser-poster.webp"
+  }
+]

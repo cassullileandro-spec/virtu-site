@@ -17,6 +17,6 @@ assert all(im['alt'] == '' for im in groups[1].select('img'))
 for im in doc.select('.home-clients img'):
     assert (P / 'dist' / im['src']).stat().st_size > 0, im['src']
 assert doc.select_one('.home-clients-pause')['aria-pressed'] == 'false'
-assert doc.select_one('.cover-film source')['src'] == 'assets/video/hero-hd-m.mp4'
-assert doc.select_one('.cover-film')['poster'] == 'assets/video/hero-hd-poster.jpg'
+assert doc.select_one('.ed-hero-film source')['src'] == 'assets/video/hero-hd-m.mp4'
+assert doc.select_one('.ed-hero-film')['poster'] == 'assets/video/hero-hd-poster.jpg'
 print('PASS: video preserved, hero → indicators → clients, 38 logos, accessible duplicate and local files.')

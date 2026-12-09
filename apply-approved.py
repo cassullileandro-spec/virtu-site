@@ -242,7 +242,18 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
    a['href']='contato.html?interesse='+quote(labels.get(route,route))
   for a in doc.select('a[href="#inquiry-form"]'):a['href']='#'+('candidatura' if slug=='trabalhe' else 'formulario')
  for a in doc.select('footer a[href="#duvidas"]'):
-  if not doc.select_one('#duvidas'):a['href']='index.html#duvidas'
+  if not doc.select_one('#duvidas'):
+    a['href']='contato.html';a.string='Dúvidas e contato'
+ if slug=='index':
+  doc.select_one('main').replace_with(parse((P/'sources/home-editorial.html').read_text()).main)
+  cls(doc.body,'home-editorial')
+  for preload in doc.select('link[rel="preload"][as="image"]'):preload.decompose()
+  doc.head.append(parse('<link rel="stylesheet" href="home-editorial.css?v=20261209-1">').link)
+  doc.head.append(parse('<script defer src="home-editorial.js?v=20261209-1"></script>').script)
+  doc.title.string='Veridiana Cavalheri — A Próxima Década · Virtù'
+  doc.select_one('meta[name="description"]')['content']='Cultura, governança e liderança para empresas que decidem hoje quem serão na próxima década. Conheça a palestra de Veridiana Cavalheri.'
+  for link in doc.select('a[href="#duvidas"]'):
+   link['href']='contato.html';link.string='Dúvidas e contato'
  apply_mobile_art(doc)
  if slug=='palestras':
   doc.select_one('[data-node-id="792:1803"] img')['src']='assets/mobile/palestra-eu-art-v2.jpg'

@@ -1,0 +1,89 @@
+{
+  "felice": [
+    "assets/reference/palestra/albuns/felice/01.webp",
+    "assets/reference/palestra/albuns/felice/02.webp",
+    "assets/reference/palestra/albuns/felice/03.webp",
+    "assets/reference/palestra/albuns/felice/04.webp",
+    "assets/reference/palestra/albuns/felice/05.webp",
+    "assets/reference/palestra/albuns/felice/06.webp",
+    "assets/reference/palestra/albuns/felice/07.webp",
+    "assets/reference/palestra/albuns/felice/08.webp"
+  ],
+  "copercampos": [
+    "assets/reference/palestra/albuns/copercampos/01.webp",
+    "assets/reference/palestra/albuns/copercampos/02.webp",
+    "assets/reference/palestra/albuns/copercampos/03.webp",
+    "assets/reference/palestra/albuns/copercampos/04.webp",
+    "assets/reference/palestra/albuns/copercampos/05.webp",
+    "assets/reference/palestra/albuns/copercampos/06.webp",
+    "assets/reference/palestra/albuns/copercampos/07.webp"
+  ],
+  "tributo": [
+    "assets/reference/palestra/albuns/tributo/01.webp",
+    "assets/reference/palestra/albuns/tributo/02.webp",
+    "assets/reference/palestra/albuns/tributo/03.webp",
+    "assets/reference/palestra/albuns/tributo/04.webp",
+    "assets/reference/palestra/albuns/tributo/05.webp",
+    "assets/reference/palestra/albuns/tributo/06.webp",
+    "assets/reference/palestra/albuns/tributo/07.webp",
+    "assets/reference/palestra/albuns/tributo/08.webp"
+  ],
+  "solito": [
+    "assets/reference/palestra/albuns/solito/01.webp",
+    "assets/reference/palestra/albuns/solito/02.webp",
+    "assets/reference/palestra/albuns/solito/03.webp",
+    "assets/reference/palestra/albuns/solito/04.webp",
+    "assets/reference/palestra/albuns/solito/05.webp",
+    "assets/reference/palestra/albuns/solito/06.webp"
+  ],
+  "agronitro": [
+    "assets/reference/palestra/albuns/agronitro/01.webp",
+    "assets/reference/palestra/albuns/agronitro/02.webp",
+    "assets/reference/palestra/albuns/agronitro/03.webp",
+    "assets/reference/palestra/albuns/agronitro/04.webp",
+    "assets/reference/palestra/albuns/agronitro/05.webp"
+  ],
+  "zmp": [
+    "assets/reference/palestra/albuns/zmp/01.webp",
+    "assets/reference/palestra/albuns/zmp/02.webp",
+    "assets/reference/palestra/albuns/zmp/03.webp",
+    "assets/reference/palestra/albuns/zmp/04.webp",
+    "assets/reference/palestra/albuns/zmp/05.webp",
+    "assets/reference/palestra/albuns/zmp/06.webp",
+    "assets/reference/palestra/albuns/zmp/07.webp"
+  ],
+  "grazziotin": [
+    "assets/reference/palestra/albuns/grazziotin/01.webp",
+    "assets/reference/palestra/albuns/grazziotin/02.webp",
+    "assets/reference/palestra/albuns/grazziotin/03.webp",
+    "assets/reference/palestra/albuns/grazziotin/04.webp",
+    "assets/reference/palestra/albuns/grazziotin/05.webp",
+    "assets/reference/palestra/albuns/grazziotin/06.webp"
+  ],
+  "unimed": [
+    "assets/reference/palestra/albuns/unimed/01.webp"
+  ],
+  "sicredi": [
+    "assets/reference/palestra/albuns/sicredi/01.webp",
+    "assets/reference/palestra/albuns/sicredi/02.webp",
+    "assets/reference/palestra/albuns/sicredi/03.webp",
+    "assets/reference/palestra/albuns/sicredi/04.webp",
+    "assets/reference/palestra/albuns/sicredi/05.webp",
+    "assets/reference/palestra/albuns/sicredi/06.webp"
+  ],
+  "bomfuturo": [
+    "assets/reference/palestra/albuns/bomfuturo/01.webp",
+    "assets/reference/palestra/albuns/bomfuturo/02.webp",
+    "assets/reference/palestra/albuns/bomfuturo/03.webp",
+    "assets/reference/palestra/albuns/bomfuturo/04.webp"
+  ],
+  "tjac": [
+    "assets/reference/palestra/albuns/tjac/01.webp",
+    "assets/reference/palestra/albuns/tjac/02.webp",
+    "assets/reference/palestra/albuns/tjac/03.webp",
+    "assets/reference/palestra/albuns/tjac/04.webp",
+    "assets/reference/palestra/albuns/tjac/05.webp",
+    "assets/reference/palestra/albuns/tjac/06.webp",
+    "assets/reference/palestra/albuns/tjac/07.webp"
+  ]
+}

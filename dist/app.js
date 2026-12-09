@@ -102,7 +102,7 @@ if(window.gsap && window.ScrollTrigger && !gridReview) {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    if(!document.body.classList.contains('internal')) {
+    if(!document.body.classList.contains('internal') && !document.body.classList.contains('home-editorial')) {
     const intro = gsap.timeline({defaults: {ease: 'power3.out'}});
     intro.from('.cover-portrait', {scale: 1.035, duration: 1.8})
       .from('.cover-heading h1 > *', {yPercent: 110, duration: 1.15, stagger: .12}, .2)
