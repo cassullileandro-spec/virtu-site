@@ -1,10 +1,7 @@
-.virtu-intro{display:none}
+.virtu-intro{display:none;outline:none}
 html.intro-pending{overflow:hidden}
 .intro-pending .site-header,.intro-pending .reading-progress,.intro-pending .ed-hero>.ed-wrap,.intro-pending .ed-hero-bottom{visibility:hidden}
 .intro-pending .virtu-intro{display:block;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#fff;overflow:hidden;z-index:10000}
 .virtu-intro::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .virtu-intro-art{display:block;width:100%;height:100%}
-.virtu-intro-skip{position:absolute;right:clamp(24px,4vw,64px);bottom:28px;display:flex;gap:24px;align-items:center;min-height:44px;padding:10px 0;background:none;border:0;color:white;font:400 12px/1.4 var(--font-body);letter-spacing:.04em;cursor:pointer}
-.virtu-intro-skip span{font-size:20px}
-.virtu-intro-skip:focus-visible{outline:2px solid white;outline-offset:8px}
-@media(prefers-reduced-motion:reduce){html.intro-pending{overflow:auto}.intro-pending .virtu-intro{display:none}.intro-pending .site-header,.intro-pending .reading-progress,.intro-pending .ed-hero>.ed-wrap,.intro-pending .ed-hero-bottom{visibility:visible}}
+@media(prefers-reduced-motion:reduce){html.intro-pending{overflow:auto}.intro-pending .virtu-intro{display:none;outline:none}.intro-pending .site-header,.intro-pending .reading-progress,.intro-pending .ed-hero>.ed-wrap,.intro-pending .ed-hero-bottom{visibility:visible}}
