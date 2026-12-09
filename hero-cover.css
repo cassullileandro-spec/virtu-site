@@ -1,7 +1,7 @@
 /* The presentation cover owns only the home opening. */
 body:not(.internal) .cover-hero{display:block;position:relative;min-height:max(720px,100svh);height:56.25vw;max-height:none;padding:0;background:#9c9c9c;color:var(--ink);isolation:isolate}
 .cover-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.cover-wordmark{position:absolute;left:50%;bottom:-.4em;transform:translateX(-50%);font:400 31.5vw/1.1 'Editors Note',Georgia,serif;letter-spacing:.059em;white-space:nowrap;color:var(--ink)}
+.cover-wordmark{position:absolute;left:50%;bottom:-.4em;transform:translateX(-50%);font:400 31.5vw/1.1 var(--font-heading);letter-spacing:.059em;white-space:nowrap;color:var(--ink)}
 .cover-portrait{position:absolute;top:-3.6vw;left:16.93%;width:58.33%;height:auto;max-width:none;filter:grayscale(1) contrast(1.08);z-index:1}
 .cover-signature{position:absolute;left:39.3%;bottom:4%;font-family:var(--font-heading);font-style:italic;font-size:var(--type-subtitle);line-height:var(--line-subtitle);color:#fafafa;z-index:0}
 .cover-heading{position:absolute;top:18.33%;left:4.17%;width:29%;z-index:2}

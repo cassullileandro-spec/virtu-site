@@ -221,7 +221,7 @@ body.home-editorial .ed-fcard h3{font-size:36px!important;margin:0 0 20px}
  .ed-hero-bottom{left:24px;right:24px;font-size:10px;bottom:20px}
  .home-editorial .home-numbers{padding-inline:24px}
  .home-editorial .home-numbers dl>div{padding:32px 10px}
- .home-editorial .home-numbers dt{font-size:36px}
+ .home-editorial .home-numbers dt{font-size:clamp(24px,8vw,32px)}
  .home-editorial .home-numbers dd{font-size:12px}
  .home-editorial .home-clients{padding-block:56px 32px}
  .ed-video .ed-wrap>div:first-child{display:block}
