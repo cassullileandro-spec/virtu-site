@@ -25,10 +25,6 @@
   document.addEventListener('visibilitychange', syncHero);
   syncHero();
 
-  const gallerySection = home.querySelector('.ed-gallery');
-  new IntersectionObserver(([entry]) => {
-    gallerySection.classList.toggle('is-visible', entry.isIntersecting);
-  }).observe(gallerySection);
   const signature = home.querySelector('.ed-signature');
   const signatureToggle = home.querySelector('.ed-signature-pause');
   signatureToggle.addEventListener('click', () => {
@@ -111,12 +107,17 @@
       .from('.ed-hero .ed-talk, .ed-hero .ed-chamada', {y:20, opacity:0, duration:.9, stagger:.12}, .65)
       .from('.ed-hero .ed-rest', {y:24, opacity:0, duration:1}, .9);
     document.addEventListener('virtu:intro-complete', () => entrance.play(), {once:true});
-    home.querySelectorAll('.ed-wrap h2:not([data-word-reveal]), .home-clients-heading, .home-numbers dl>div, .ed-manchetes blockquote, .ed-esc, .ed-fcard').forEach(el => {
+    home.querySelectorAll('.ed-wrap h2:not([data-word-reveal]), .home-clients-heading, .ed-fcard').forEach(el => {
       gsap.from(el, {y:40, opacity:0, duration:1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
     });
     home.querySelectorAll('.ed-dv, .ed-pcard, .ed-mv, .ed-journeys summary').forEach(frame => {
       gsap.from(frame, {y:50, opacity:0, duration:1.1, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
     });
+  });
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.timeline({scrollTrigger:{trigger:'.ed-passage', start:'top top', end:'bottom bottom', scrub:1}})
+      .fromTo('.ed-passage-photo', {scale:.9}, {scale:1.04, ease:'none', duration:1})
+      .to('.ed-passage-light', {opacity:1, ease:'none', duration:.4}, .6);
   });
   mm.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
     gsap.to('.ed-hero-film', {yPercent:12, ease:'none', scrollTrigger:{trigger:'.ed-hero', start:'top top', end:'bottom top', scrub:1}});
