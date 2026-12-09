@@ -100,11 +100,12 @@
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.timeline({defaults:{ease:'power3.out'}})
+    const entrance = gsap.timeline({paused:document.documentElement.classList.contains('intro-pending'), defaults:{ease:'power3.out'}})
       .from('.ed-hero .ed-label', {opacity:0, y:12, duration:.7}, .1)
       .from('.ed-hero h1 span', {y:70, opacity:0, duration:1.3, stagger:.14}, .2)
       .from('.ed-hero .ed-talk, .ed-hero .ed-chamada', {y:20, opacity:0, duration:.9, stagger:.12}, .65)
       .from('.ed-hero .ed-rest', {y:24, opacity:0, duration:1}, .9);
+    document.addEventListener('virtu:intro-complete', () => entrance.play(), {once:true});
     home.querySelectorAll('.ed-wrap h2, .home-clients-heading, .home-numbers dl>div, .ed-manchetes blockquote, .ed-esc, .ed-fcard').forEach(el => {
       gsap.from(el, {y:40, opacity:0, duration:1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
     });
