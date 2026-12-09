@@ -43,8 +43,7 @@ const normal = setup();
 assert.equal(normal.intro.open,true);
 assert.equal(normal.calls.find(c=>c.target==='.virtu-intro-zoom').props.scale,120);
 normal.timeline.options.onComplete();unlocked(normal);
-normal.button.emit('click');unlocked(normal); // Cleanup is idempotent.
-const skipped=setup();skipped.button.emit('click');unlocked(skipped);assert.equal(skipped.timeline.killed,true);
+normal.intro.emit('close');unlocked(normal); // Cleanup is idempotent.
 const escape=setup();let cancelled=false;escape.intro.emit('cancel',{preventDefault(){cancelled=true;}});unlocked(escape);assert.ok(cancelled);
 const slow=setup({ready:0});assert.equal(slow.timeline,undefined);
 [...slow.timers.values()].find(t=>t.ms===1400).fn();assert.ok(slow.timeline);slow.timeline.options.onComplete();unlocked(slow);
@@ -57,4 +56,4 @@ assert.ok(failure.events.includes('virtu:intro-complete'));
 for (const options of [{reduce:true},{hash:'#palestra'},{back:true}]) {
   const skipped=setup(options);assert.equal(skipped.intro.open,false);assert.equal(skipped.timers.size,0);
 }
-console.log('PASS: intro completion, skip, Escape, slow/video-ready paths, motion change, missing bundles, deep links and history.');
+console.log('PASS: intro completion, Escape, slow/video-ready paths, motion change, missing bundles, deep links and history.');

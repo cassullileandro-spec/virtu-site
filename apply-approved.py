@@ -159,7 +159,7 @@ MOBILE_ART=json.loads((P/'sources/figma/mobile-art-direction.json').read_text())
 ART_SOURCES={ref:x for x in MOBILE_ART for ref in [x['reference'],*x.get('aliases',[])]}
 def apply_mobile_art(doc):
  for im in list(doc.select('main img')):
-  if 'cover-portrait' in im.get('class',[]):continue
+  if 'cover-portrait' in im.get('class',[]) or im.find_parent(class_='ed-viver-portrait'):continue
   entry=ART_SOURCES.get(im.get('src'))
   if not entry and im.find_parent(class_=['journey-panel','journey-thumb']):
    route=im.find_parent('details').select_one('.journey-content a')['href'].removesuffix('.html')
@@ -251,10 +251,10 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
   boot=doc.new_tag('script');boot.string=(P/'sources/home-intro-boot.js').read_text()
   doc.head.append(boot)
   for preload in doc.select('link[rel="preload"][as="image"]'):preload.decompose()
-  doc.head.append(parse('<link rel="stylesheet" href="home-editorial.css?v=20261209-1">').link)
-  doc.head.append(parse('<link rel="stylesheet" href="home-intro.css?v=20261209-1">').link)
-  doc.head.append(parse('<script defer src="home-intro.js?v=20261209-1"></script>').script)
-  doc.head.append(parse('<script defer src="home-editorial.js?v=20261209-2"></script>').script)
+  doc.head.append(parse('<link rel="stylesheet" href="home-editorial.css?v=20261209-3">').link)
+  doc.head.append(parse('<link rel="stylesheet" href="home-intro.css?v=20261209-3">').link)
+  doc.head.append(parse('<script defer src="home-intro.js?v=20261209-3"></script>').script)
+  doc.head.append(parse('<script defer src="home-editorial.js?v=20261209-3"></script>').script)
   doc.title.string='Veridiana Cavalheri — A Próxima Década · Virtù'
   doc.select_one('meta[name="description"]')['content']='Cultura, governança e liderança para empresas que decidem hoje quem serão na próxima década. Conheça a palestra de Veridiana Cavalheri.'
   for link in doc.select('a[href="#duvidas"]'):

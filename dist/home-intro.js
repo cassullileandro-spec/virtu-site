@@ -28,10 +28,8 @@
       .to('.virtu-intro-white', {opacity:0, duration:.55}, .9)
       .to('.virtu-intro-cutout', {opacity:1, duration:.55}, .9)
       // Zoom through the solid lower stroke of the original V, so its aperture fills every corner.
-      .to('.virtu-intro-zoom', {scale:120, svgOrigin:'0 56.64', duration:2, ease:'power3.in'}, 1.65)
-      .to('.virtu-intro-skip', {opacity:0, duration:.2}, 3.35);
+      .to('.virtu-intro-zoom', {scale:120, svgOrigin:'0 56.64', duration:2, ease:'power3.in'}, 1.65);
   };
-  intro.querySelector('button').addEventListener('click', finish);
   intro.addEventListener('cancel', event => {event.preventDefault();finish();});
   intro.addEventListener('close', finish);
   motion.addEventListener('change', finish);

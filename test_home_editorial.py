@@ -35,9 +35,16 @@ for photos in albums.values():
     for photo in photos:
         assert (D / photo).stat().st_size > 0
 assert len(doc.select('main video')) == 7  # Hero, teaser, five testimonials.
-assert len(doc.select('.ed-mv[name="momentos"]')) == 7
+assert len(doc.select('.ed-mvs > article.ed-mv')) == 7
 assert len(doc.select('#proposal-form [required]')) == 4
 assert doc.select_one('#email')['type'] == 'email'
 assert doc.select_one('#pessoas')['min'] == '1'
 assert doc.select_one('script[src^="app.js"]')['src'].endswith('20261209-editorial')
 print('PASS: complete reference copy, unique IDs, home links, local media, 11 albums / 65 photos, 7 videos and form constraints.')
+
+assert not doc.select('.virtu-intro button')
+assert len(doc.select('.ed-browser > video')) == 5
+assert doc.select_one('.ed-viver-portrait img')
+assert len(doc.select('.ed-journeys .journey')) >= 4
+
+assert doc.select_one('.ed-viver-portrait > img'), 'Keep the transparent portrait on mobile too'
