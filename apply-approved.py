@@ -254,7 +254,7 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
   doc.head.append(parse('<link rel="stylesheet" href="home-editorial.css?v=20261209-3">').link)
   doc.head.append(parse('<link rel="stylesheet" href="home-intro.css?v=20261209-3">').link)
   doc.head.append(parse('<script defer src="home-intro.js?v=20261209-3"></script>').script)
-  doc.head.append(parse('<script defer src="home-editorial.js?v=20261209-3"></script>').script)
+  doc.head.append(parse('<script defer src="home-editorial.js?v=20261209-4"></script>').script)
   doc.title.string='Veridiana Cavalheri — A Próxima Década · Virtù'
   doc.select_one('meta[name="description"]')['content']='Cultura, governança e liderança para empresas que decidem hoje quem serão na próxima década. Conheça a palestra de Veridiana Cavalheri.'
   for link in doc.select('a[href="#duvidas"]'):

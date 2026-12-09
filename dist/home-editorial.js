@@ -163,5 +163,18 @@
     filmVisibility.observe(film);
     return () => { filmVisibility.disconnect(); originals.forEach(([heading, html]) => { heading.innerHTML = html; }); film.pause(); };
   });
-  document.fonts.ready.then(() => ScrollTrigger.refresh());
+  const initialHash = location.hash;
+  let navigated = false;
+  const noteNavigation = () => { navigated = true; };
+  const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  if (initialHash) inputs.forEach(type => window.addEventListener(type, noteNavigation, {once:true, passive:true}));
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
+  Promise.all([document.fonts.ready, loaded]).then(() => {
+    ScrollTrigger.refresh();
+    // Font metrics can move a deep-linked section after the browser's initial jump.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (initialHash && !navigated && location.hash === initialHash) document.getElementById(initialHash.slice(1))?.scrollIntoView({behavior:'instant', block:'start'});
+      inputs.forEach(type => window.removeEventListener(type, noteNavigation));
+    }));
+  });
 })();
