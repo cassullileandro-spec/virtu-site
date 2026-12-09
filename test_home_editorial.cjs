@@ -65,13 +65,6 @@ assert.equal(link.clicked, true);
 assert.equal(element('#ok').children[0], link);
 console.log('PASS: hero pause/reduced motion, film controls, invalid form, encoded proposal and safe external link.');
 
-const gallery=element('.ed-gallery');
-observers.get(gallery)([{isIntersecting:true}]);
-assert.ok(gallery.classList.values.has('is-visible'));
-observers.get(gallery)([{isIntersecting:false}]);
-assert.equal(gallery.classList.values.has('is-visible'),false);
-console.log('PASS: infinite photo ribbon runs only while visible.');
-
 const signature=element('.ed-signature'), signatureToggle=element('.ed-signature-pause');
 observers.get(signature)([{isIntersecting:true}]);
 assert.ok(signature.classList.values.has('is-visible'));
