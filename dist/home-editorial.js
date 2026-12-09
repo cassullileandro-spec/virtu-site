@@ -115,12 +115,10 @@
     });
   });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.timeline({scrollTrigger:{trigger:'.ed-passage', start:'top top', end:'bottom bottom', scrub:1}})
-      .fromTo('.ed-passage-photo', {scale:.9}, {scale:1.04, ease:'none', duration:1})
-      .to('.ed-passage-light', {opacity:1, ease:'none', duration:.4}, .6);
-  });
-  mm.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
-    gsap.to('.ed-hero-film', {yPercent:12, ease:'none', scrollTrigger:{trigger:'.ed-hero', start:'top top', end:'bottom top', scrub:1}});
+    gsap.timeline({scrollTrigger:{trigger:'.ed-opening', start:'top top', end:'bottom bottom', scrub:1}})
+      .fromTo('.ed-hero-film', {scale:1}, {scale:1.12, ease:'none', duration:1})
+      .to('.ed-opening-shade', {opacity:.35, ease:'none', duration:.5}, .15)
+      .to('.ed-passage-light', {opacity:1, ease:'none', duration:.3}, .7);
   });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const originals = [];

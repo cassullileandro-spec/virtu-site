@@ -5,14 +5,14 @@ import json
 
 P = Path(__file__).resolve().parent
 doc = BeautifulSoup((P / 'dist/index.html').read_text(), 'html.parser')
-sections = doc.select('main > section')
-assert [s['class'][0] for s in sections[:3]] == ['hero', 'ed-passage', 'home-clients']
-assert not doc.select('.ed-gallery')
+opening=doc.select_one('main > .ed-opening')
+assert [s['class'][0] for s in opening.select(':scope > section')] == ['hero', 'ed-passage']
+assert 'home-clients' in opening.find_next_sibling('section')['class']
+assert not doc.select('.ed-gallery, .ed-passage img')
 assert doc.select_one('#numeros .home-numbers dl')
-photo=doc.select_one('.ed-passage-photo img')
-assert photo['alt'] and int(photo['width'])>=2048
-assert (P / 'dist' / photo['src']).is_file()
-assert doc.select_one('.ed-passage-light')['aria-hidden']=='true'
+assert len(doc.select('.ed-hero-film')) == 1
+assert opening.select_one('.ed-opening-media > .ed-hero-film')
+assert opening.select_one('.ed-opening-media > .ed-passage-light')['aria-hidden']=='true'
 assert [n.get_text(strip=True) for n in doc.select('.home-numbers dt')] == ['20 milhões', '300+', '10.000+', '30 mil']
 clients = json.loads((P / 'sources/home-clients.json').read_text())['clients']
 groups = doc.select('.home-clients-group')
@@ -25,4 +25,4 @@ for im in doc.select('.home-clients img'):
 assert not doc.select('.home-clients-pause')
 assert doc.select_one('.ed-hero-film source')['src'] == 'assets/video/hero-hd-m.mp4'
 assert doc.select_one('.ed-hero-film')['poster'] == 'assets/video/hero-hd-poster.jpg'
-print('PASS: video preserved, hero → photo/glass indicators → clients, 38 logos, accessible duplicate and local files.')
+print('PASS: video preserved, continuous hero video → glass indicators → clients, 38 logos, accessible duplicate and local files.')
