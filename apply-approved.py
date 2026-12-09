@@ -261,6 +261,9 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
    link['href']='contato.html';link.string='Dúvidas e contato'
  apply_mobile_art(doc)
  if slug=='palestras':
+  doc.select_one('[data-node-id="792:1829"]').insert_before(parse((P/'sources/palestras-gallery.html').read_text()).section)
+  doc.head.append(parse('<link rel="stylesheet" href="palestras-gallery.css?v=20261209-1">').link)
+  doc.body.append(parse('<script src="palestras-gallery.js?v=20261209-1"></script>').script)
   doc.select_one('[data-node-id="792:1803"] img')['src']='assets/mobile/palestra-eu-art-v2.jpg'
  (P/'dist'/f'{slug}.html').write_text(str(doc))
 print('Applied approved content to 16 original responsive pages.')
