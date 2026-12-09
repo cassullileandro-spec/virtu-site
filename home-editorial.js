@@ -55,6 +55,17 @@
       event.preventDefault(); moveGallery(event.key === 'ArrowRight' ? 1 : -1);
     }
   });
+  const signature = home.querySelector('.ed-signature');
+  const signatureToggle = home.querySelector('.ed-signature-pause');
+  signatureToggle.addEventListener('click', () => {
+    const paused = signature.classList.toggle('is-paused');
+    signatureToggle.setAttribute('aria-pressed', String(paused));
+    signatureToggle.textContent = paused ? 'Reproduzir movimento' : 'Pausar movimento';
+  });
+  new IntersectionObserver(([entry]) => {
+    signature.classList.toggle('is-visible', entry.isIntersecting);
+  }).observe(signature);
+
   const film = home.querySelector('.ed-film-frame video');
   const play = home.querySelector('.ed-play');
   play.addEventListener('click', () => { film.muted = false; film.play().catch(() => { film.focus(); }); });
@@ -163,13 +174,12 @@
       gsap.from(el, {y:40, opacity:0, duration:1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
     });
     gsap.from('.ed-citacao', {y:50, opacity:0, duration:1.2, ease:'power3.out', scrollTrigger:{trigger:'.ed-dep-max', start:'top 78%', once:true}});
-    home.querySelectorAll('.ed-dv, .ed-foto, .ed-pcard, .ed-mv, .ed-journeys summary').forEach(frame => {
+    home.querySelectorAll('.ed-dv, .ed-pcard, .ed-mv, .ed-journeys summary').forEach(frame => {
       gsap.from(frame, {y:50, opacity:0, duration:1.1, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
     });
   });
   mm.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
     gsap.to('.ed-hero-film', {yPercent:12, ease:'none', scrollTrigger:{trigger:'.ed-hero', start:'top top', end:'bottom top', scrub:1}});
-    gsap.fromTo('.ed-foto img', {yPercent:5}, {yPercent:-5, ease:'none', scrollTrigger:{trigger:'.ed-about', start:'top bottom', end:'bottom top', scrub:1}});
   });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const originals = [];
