@@ -1,0 +1,195 @@
+{
+  "reference": "https://veridiana.virtueducacao.com.br/",
+  "clients": [
+    {
+      "name": "Unimed",
+      "image": "assets/clients/unimed.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/unimed.svg"
+    },
+    {
+      "name": "Sicredi",
+      "image": "assets/clients/sicredi.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/sicredi.svg"
+    },
+    {
+      "name": "Sicoob",
+      "image": "assets/clients/sicoob.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/sicoob.svg"
+    },
+    {
+      "name": "Algar Telecom",
+      "image": "assets/clients/algar.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/algar.webp"
+    },
+    {
+      "name": "Votorantim",
+      "image": "assets/clients/votorantim.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/votorantim.svg"
+    },
+    {
+      "name": "Sebrae",
+      "image": "assets/clients/sebrae.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/sebrae.svg"
+    },
+    {
+      "name": "SESI",
+      "image": "assets/clients/sesi.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/sesi.svg"
+    },
+    {
+      "name": "Microlins",
+      "image": "assets/clients/microlins.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/microlins.webp"
+    },
+    {
+      "name": "Bom Futuro",
+      "image": "assets/clients/bom-futuro.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/bom-futuro.webp"
+    },
+    {
+      "name": "Solito",
+      "image": "assets/clients/solito.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/solito.webp"
+    },
+    {
+      "name": "Uniodonto",
+      "image": "assets/clients/uniodonto.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/uniodonto.svg"
+    },
+    {
+      "name": "Nitro",
+      "image": "assets/clients/nitro-escuro.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/nitro-escuro.svg"
+    },
+    {
+      "name": "Irani",
+      "image": "assets/clients/irani.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/irani.svg"
+    },
+    {
+      "name": "Tribunal de Justiça do Acre",
+      "image": "assets/clients/tjac.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/tjac.svg"
+    },
+    {
+      "name": "Fecomércio MG",
+      "image": "assets/clients/fecomercio-mg.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/fecomercio-mg.svg"
+    },
+    {
+      "name": "Usina Coruripe",
+      "image": "assets/clients/usina-coruripe.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/usina-coruripe.webp"
+    },
+    {
+      "name": "Grupo Grazziotin",
+      "image": "assets/clients/grazziotin.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/grazziotin.webp"
+    },
+    {
+      "name": "Grupo Felice",
+      "image": "assets/clients/grupo-felice.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/grupo-felice.webp"
+    },
+    {
+      "name": "Copercampos",
+      "image": "assets/clients/copercampos.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/copercampos.webp"
+    },
+    {
+      "name": "C.Vale",
+      "image": "assets/clients/cvale.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/cvale.webp"
+    },
+    {
+      "name": "Copacol",
+      "image": "assets/clients/copacol.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/copacol.svg"
+    },
+    {
+      "name": "Comigo",
+      "image": "assets/clients/comigo.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/comigo.webp"
+    },
+    {
+      "name": "Fiagril",
+      "image": "assets/clients/fiagril.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/fiagril.webp"
+    },
+    {
+      "name": "Sistema OCB/MT",
+      "image": "assets/clients/ocb-mt.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/ocb-mt.svg"
+    },
+    {
+      "name": "Sistema OCB/GO",
+      "image": "assets/clients/ocb-go.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/ocb-go.webp"
+    },
+    {
+      "name": "Grupo Mult",
+      "image": "assets/clients/grupo-mult.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/grupo-mult.webp"
+    },
+    {
+      "name": "ZMP Consultoria",
+      "image": "assets/clients/zmp.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/zmp.svg"
+    },
+    {
+      "name": "Tributo Devido",
+      "image": "assets/clients/tributo-devido.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/tributo-devido.webp"
+    },
+    {
+      "name": "Magnum Pneus",
+      "image": "assets/clients/magnum.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/magnum.webp"
+    },
+    {
+      "name": "Mart Minas",
+      "image": "assets/clients/mart-minas.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/mart-minas.webp"
+    },
+    {
+      "name": "Expresso Nepomuceno",
+      "image": "assets/clients/expresso-nepomuceno.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/expresso-nepomuceno.webp"
+    },
+    {
+      "name": "Grupo BRT",
+      "image": "assets/clients/grupo-brt.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/grupo-brt.webp"
+    },
+    {
+      "name": "UP2Tech",
+      "image": "assets/clients/up2tech.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/up2tech.webp"
+    },
+    {
+      "name": "ibyte",
+      "image": "assets/clients/ibyte.svg",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/ibyte.svg"
+    },
+    {
+      "name": "Urbano Alimentos",
+      "image": "assets/clients/urbano.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/urbano.webp"
+    },
+    {
+      "name": "Oral Sin",
+      "image": "assets/clients/oral-sin.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/oral-sin.webp"
+    },
+    {
+      "name": "PS Agro",
+      "image": "assets/clients/ps-agro.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/ps-agro.webp"
+    },
+    {
+      "name": "Vega Agro",
+      "image": "assets/clients/vega-agro.webp",
+      "source": "https://veridiana.virtueducacao.com.br/assets/media/logos/vega-agro.webp"
+    }
+  ]
+}

@@ -178,7 +178,7 @@ def apply_mobile_art(doc):
 for f in sorted((P/'sources/figma').glob('*.tsx')):
  slug=f.stem;source=C['fragment'](f.read_text());root=C['classify'](source,slug);root=C['enhance'](source,root,slug)
  doc=parse((P/'dist'/f'{slug}.html').read_text())
- doc.head.append(parse('<link rel="stylesheet" href="approved.css?v=20261203-l">').link)
+ doc.head.append(parse('<link rel="stylesheet" href="approved.css?v='+('20261209-home' if slug=='index' else '20261203-l')+'">').link)
  # Original shell, navigation, dialogs, forms and animation runtime remain in place.
  doc.select_one('footer').replace_with(footer(root.select_one('footer')))
  for n in doc.select('.eyebrow'):
@@ -193,9 +193,6 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
    if body:target.h3.insert_after(parse('<p>'+escape(text(body))+'</p>').p)
   film=doc.select_one('.film-bottom')
   film.append(parse('<span class="film-duration">TEASER DE LIDERANÇA · 2 MIN 22 S</span>').span)
-  approved_logos=root.select_one('[data-node-id="792:3827"]').select('img')
-  for old,new in zip(doc.select('.logo-strip img'),approved_logos):old['src']=new['src']
-  doc.select_one('.logo-strip .sicoob img')['src']='assets/logo-sicoob.png'
  else:
   main=doc.select_one('main');oldhero=main.select_one('.hero');newhero=root.select_one('.hero')
   # Keep the old responsive hero layout and type, only updating its approved copy/media.

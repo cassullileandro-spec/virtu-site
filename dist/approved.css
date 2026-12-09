@@ -570,3 +570,28 @@ html body [data-name^="Objectivos"]>.approved-number-row>p:first-child:not(#_){f
 }
 html body [data-name="Repertório · duas colunas"]:not(#_){gap:32px!important}
 @media(max-width:900px){html body [data-name="Repertório · duas colunas"]:not(#_),html body :has(>[data-name="Processos 1 a 4"]):not(#_){gap:16px!important}}
+
+/* Home: indicadores e clientes da referência, com a identidade da Virtù. */
+.home-numbers{padding:0 var(--gutter);border-bottom:1px solid var(--line);background:var(--paper)}
+.home-numbers dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.home-numbers dl>div{padding:48px 24px;text-align:center;border-left:1px solid var(--line)}
+.home-numbers dl>div:first-child{border-left:0}
+.home-numbers dt{font-family:var(--font-heading);font-size:clamp(34px,3.5vw,56px);line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+.home-numbers dd{margin:16px auto 0;max-width:245px;font-size:14px;line-height:1.5;color:var(--muted)}
+.home-clients{overflow:hidden;text-align:center;border-bottom:1px solid var(--line)}
+.home-clients-heading{max-width:100%;margin:0 auto 40px}
+.home-clients-heading p{margin:24px 0 0;text-wrap:balance}
+.home-clients-heading p span{padding-inline:10px;color:var(--virtu-red)}
+.home-clients-window{overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.home-clients-window::-webkit-scrollbar{display:none}
+.home-clients-window:focus-visible{outline:2px solid var(--virtu-red);outline-offset:6px}
+.home-clients-track{display:flex;width:max-content;animation:home-clients-scroll 150s linear infinite}
+.home-clients-group{display:flex;flex:none;align-items:center;gap:48px;padding-right:48px}
+.home-clients-group img{display:block;flex:none;width:160px;height:64px;object-fit:contain;filter:grayscale(1);opacity:.75}
+.home-clients:hover .home-clients-track,.home-clients:focus-within .home-clients-track,.home-clients.is-paused .home-clients-track{animation-play-state:paused}
+.home-clients-pause{display:block;margin:24px auto 0;background:none;border:1px solid var(--line);border-radius:30px;padding:10px 18px;min-height:44px;font:inherit;font-size:14px;color:inherit;cursor:pointer}
+.home-clients-pause:focus-visible{outline:2px solid var(--virtu-red);outline-offset:3px}
+@keyframes home-clients-scroll{to{transform:translateX(-50%)}}
+@media(max-width:900px){.home-numbers dl{grid-template-columns:repeat(2,minmax(0,1fr))}.home-numbers dl>div{padding:32px 16px}.home-numbers dl>div:nth-child(3){border-left:0}.home-numbers dl>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){.home-numbers dl>div{padding:28px 10px}.home-numbers dt{font-size:32px}.home-numbers dd{font-size:12px;margin-top:12px}.home-clients-group{gap:32px;padding-right:32px}.home-clients-group img{width:128px;height:56px}.home-clients-heading p span{padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){.home-clients-track{animation:none}.home-clients-group[aria-hidden]{display:none}.home-clients-pause{display:none}}
