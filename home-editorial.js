@@ -25,36 +25,10 @@
   document.addEventListener('visibilitychange', syncHero);
   syncHero();
 
-  const gallery = home.querySelector('.ed-gallery-track');
-  const galleryToggle = home.querySelector('.ed-gallery-pause');
-  let galleryPaused = false, galleryVisible = false, galleryHover = false, galleryFocus = false;
-  let orbitStep = null;
-  const moveGallery = step => {
-    if (orbitStep) { orbitStep(step); return; }
-    const last = gallery.scrollWidth - gallery.clientWidth;
-    const next = gallery.scrollLeft + step * gallery.clientWidth;
-    gallery.scrollTo({left: next > last + 2 ? 0 : next < -2 ? last : next, behavior: motion.matches ? 'instant' : 'smooth'});
-  };
-  home.querySelectorAll('[data-gallery-step]').forEach(button => button.addEventListener('click', () => moveGallery(Number(button.dataset.galleryStep))));
-  galleryToggle.addEventListener('click', () => {
-    galleryPaused = !galleryPaused;
-    galleryToggle.textContent = galleryPaused ? 'Reproduzir fotos' : 'Pausar fotos';
-    galleryToggle.setAttribute('aria-pressed', String(galleryPaused));
-  });
   const gallerySection = home.querySelector('.ed-gallery');
-  gallerySection.addEventListener('pointerenter', () => { galleryHover = true; });
-  gallerySection.addEventListener('pointerleave', () => { galleryHover = false; });
-  gallerySection.addEventListener('focusin', event => { galleryFocus = gallery.contains(event.target); });
-  gallerySection.addEventListener('focusout', event => { galleryFocus = gallery.contains(event.relatedTarget); });
-  new IntersectionObserver(([entry]) => { galleryVisible = entry.isIntersecting; }).observe(gallery);
-  setInterval(() => {
-    if (!orbitStep && galleryVisible && !galleryPaused && !galleryHover && !galleryFocus && !motion.matches && !document.hidden) moveGallery(1);
-  }, 5000);
-  gallery.addEventListener('keydown', event => {
-    if (orbitStep && ['ArrowLeft','ArrowRight'].includes(event.key)) {
-      event.preventDefault(); moveGallery(event.key === 'ArrowRight' ? 1 : -1);
-    }
-  });
+  new IntersectionObserver(([entry]) => {
+    gallerySection.classList.toggle('is-visible', entry.isIntersecting);
+  }).observe(gallerySection);
   const signature = home.querySelector('.ed-signature');
   const signatureToggle = home.querySelector('.ed-signature-pause');
   signatureToggle.addEventListener('click', () => {
@@ -130,39 +104,6 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
-    const frames = [...gallery.querySelectorAll('.ed-gallery-frame')];
-    frames.forEach((frame, i) => {
-      const row = Math.floor(i / 9) - 1;
-      frame.style.setProperty('--angle', `${(i % 9) * 40 + row * 18}deg`);
-      frame.style.setProperty('--row', row);
-    });
-    gallerySection.classList.add('is-orbit');
-    gallery.scrollLeft = 0;
-    const turn = {angle:0, scroll:0};
-    const render = () => gsap.set(gallery, {rotationY:turn.angle + turn.scroll});
-    let navigation = null, navigating = false;
-    orbitStep = step => {
-      navigation?.kill(); navigating = true;
-      navigation = gsap.to(turn, {angle:turn.angle - step * 40, duration:.8, ease:'power2.inOut', onUpdate:render, onComplete:() => {navigating = false;}});
-    };
-    gsap.to(turn, {scroll:110, ease:'none', scrollTrigger:{trigger:gallerySection, start:'top bottom', end:'bottom top', scrub:1}});
-    const spin = (time, delta) => {
-      if (galleryVisible && !galleryPaused && !galleryFocus && !navigating && !document.hidden) {
-        turn.angle -= Math.min(delta, 64) * .003;
-        render();
-      }
-    };
-    gsap.ticker.add(spin);
-    return () => {
-      gsap.ticker.remove(spin);
-      navigation?.kill();
-      orbitStep = null;
-      gallerySection.classList.remove('is-orbit');
-      frames.forEach(frame => { frame.style.removeProperty('--angle'); frame.style.removeProperty('--row'); });
-      gsap.set(gallery, {clearProps:'transform'});
-    };
-  });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const entrance = gsap.timeline({paused:document.documentElement.classList.contains('intro-pending'), defaults:{ease:'power3.out'}})
       .from('.ed-hero .ed-label', {opacity:0, y:12, duration:.7}, .1)
@@ -173,7 +114,6 @@
     home.querySelectorAll('.ed-wrap h2:not([data-word-reveal]), .home-clients-heading, .home-numbers dl>div, .ed-manchetes blockquote, .ed-esc, .ed-fcard').forEach(el => {
       gsap.from(el, {y:40, opacity:0, duration:1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
     });
-    gsap.from('.ed-citacao', {y:50, opacity:0, duration:1.2, ease:'power3.out', scrollTrigger:{trigger:'.ed-dep-max', start:'top 78%', once:true}});
     home.querySelectorAll('.ed-dv, .ed-pcard, .ed-mv, .ed-journeys summary').forEach(frame => {
       gsap.from(frame, {y:50, opacity:0, duration:1.1, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
     });
