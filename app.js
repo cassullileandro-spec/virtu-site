@@ -2,6 +2,13 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const clientsPause = $('.home-clients-pause');
+clientsPause?.addEventListener('click', () => {
+  const paused = clientsPause.getAttribute('aria-pressed') !== 'true';
+  clientsPause.setAttribute('aria-pressed', String(paused));
+  clientsPause.textContent = paused ? 'Retomar carrossel' : 'Pausar carrossel';
+  $('.home-clients').classList.toggle('is-paused', paused);
+});
 const gridReview = new URLSearchParams(location.search).get('grid') === '1';
 if (gridReview) {
   const script = document.createElement('script');
