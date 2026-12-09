@@ -1,9 +1,8 @@
-@font-face{font-family:'Editors Note';src:url('assets/editors-note-regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:'Editors Note';src:url('assets/editors-note-italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:Marcellus;src:url('assets/marcellus-regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Geist;src:url('assets/geist-regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 /* Five reading roles; decorative wordmarks, numerals and icons are artwork. */
 :root{
- --font-heading:'Editors Note',Georgia,serif;
+ --font-heading:Marcellus,Georgia,serif;
  --font-body:Geist,Arial,sans-serif;
  --type-hero:96px;--line-hero:100px;
  --type-title:56px;--line-title:60px;
