@@ -65,15 +65,12 @@ assert.equal(link.clicked, true);
 assert.equal(element('#ok').children[0], link);
 console.log('PASS: hero pause/reduced motion, film controls, invalid form, encoded proposal and safe external link.');
 
-motion.matches = false;
-const gallery=element('.ed-gallery-track');
-const observeGallery=observers.get(gallery);
-observeGallery([{isIntersecting:true}]);carouselTick();assert.equal(gallery.scrollLeft,100);
-carouselTick();assert.equal(gallery.scrollLeft,200);carouselTick();assert.equal(gallery.scrollLeft,0);
-element('.ed-gallery-pause').handlers.click();carouselTick();assert.equal(gallery.scrollLeft,0);
-element('.ed-gallery-pause').handlers.click();motion.matches=true;carouselTick();assert.equal(gallery.scrollLeft,0);
-motion.matches=false;observeGallery([{isIntersecting:false}]);carouselTick();assert.equal(gallery.scrollLeft,0);
-console.log('PASS: carousel advances, wraps, pauses, respects reduced motion and stays idle offscreen.');
+const gallery=element('.ed-gallery');
+observers.get(gallery)([{isIntersecting:true}]);
+assert.ok(gallery.classList.values.has('is-visible'));
+observers.get(gallery)([{isIntersecting:false}]);
+assert.equal(gallery.classList.values.has('is-visible'),false);
+console.log('PASS: infinite photo ribbon runs only while visible.');
 
 const signature=element('.ed-signature'), signatureToggle=element('.ed-signature-pause');
 observers.get(signature)([{isIntersecting:true}]);
