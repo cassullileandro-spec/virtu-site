@@ -55,3 +55,8 @@ A identidade do Site está em `.openai/hosting.json`. O endereço público perma
 A versão 29, commit `b85194900fc9b6007c1c61c9011d37b6f802d96d`, é a base anterior recuperável. A versão 30 permanece no histórico, mas sua implementação com canvas escalado foi retirada.
 
 Mobile art direction: 20 independently generated 3:4 images (16 heroes plus 4 internal banners) in `dist/assets/mobile/*-art-v2.jpg`, based on the desktop references. The reference/prompt manifest is `sources/figma/mobile-art-direction.json`. Shared lecture and journey cards reuse those dedicated mobile assets through `<picture>`, while desktop sources remain unchanged. Mobile images use contain sizing at their original aspect ratio, with copy positioned in the bottom negative space.
+
+## Página Sobre (veridiana.html) — molde SOBRE (Lote 1)
+
+`dist/veridiana.html` é **autoral**: montada por `qa/sobre/montar-sobre.py` (texto em `qa/sobre/texto-sobre.json`, todo vindo da página original) com `dist/sobre.css` e `dist/sobre-pilares.js`. `dist/sobre-pilares.js` é gerado por `qa/sobre/gerar-sobre-pilares.py` copiando literalmente o motor da home v3f (`dist/home-v3.js`); não editar à mão.
+`build-pages.py` e `apply-approved.py` pulam a página quando ela contém `data-molde="sobre"` (assim não a sobrescrevem). Áreas de foto estão marcadas `SLOT-FOTO` no HTML. `qa/sobre/prints.cjs` e `qa/sobre/slides.cjs` geram os prints.

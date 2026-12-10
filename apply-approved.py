@@ -266,5 +266,8 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
  apply_mobile_art(doc)
  if slug=='palestras':
   doc.select_one('[data-node-id="792:1803"] img')['src']='assets/mobile/palestra-eu-art-v2.jpg'
+ _dest=P/'dist'/f'{slug}.html'
+ if _dest.exists() and 'data-molde="sobre"' in _dest.read_text(encoding='utf-8'):
+  print('Pulou',slug,'(página autoral: molde SOBRE)');continue
  (P/'dist'/f'{slug}.html').write_text(str(doc))
 print('Applied approved content to 16 original responsive pages.')
