@@ -186,15 +186,12 @@
       container.append(button);
       return button;
     });
-    const stepPx = () => {
-      const raw = getComputedStyle(momentos).getPropertyValue('--momentos-passo').trim() || '20svh';
-      const value = parseFloat(raw);
-      const px = /px$/.test(raw) ? value : value / 100 * window.innerHeight;
-      return Math.max(160, px);
-    };
     const mm = gsap.matchMedia();
-
+    const TOP = 48; // altura do cabeçalho fixo: o palco encosta logo abaixo dele
+    const LAST = chapters.length - 1;
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      // Palco sem pino: a seção tem a altura de uma tela. Quando o palco está alinhado, cada gesto
+      // (roda, trackpad, teclas, toque) troca UM momento; nas pontas o gesto sai para a página, sem prender.
       momentos.classList.add('is-pinned');
       const time = document.createElement('div');
       time.className = 'mom-time';
@@ -205,47 +202,141 @@
       time.append(track, fill, marks);
       stage.append(time);
       const buttons = buildButtons(marks);
-      const setFill = gsap.quickSetter(fill, 'scaleX');
-      let current = 0;
-      const mark = index => buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
-      chapters[0].classList.add('is-current');
-      mark(0);
-      const goTo = (next, direction) => {
-        if (next === current) return;
-        const previous = chapters[current], upcoming = chapters[next];
+      let index = 0, engaged = false, busy = false, hijacking = false, busyTimer = 0, alignTween = null;
+      let lastY = scrollY;
+      const mark = i => buttons.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      const sync = i => { stage.classList.toggle('is-red', chapters[i].classList.contains('is-turn')); mark(i); };
+      const parts = c => [c.querySelector('.ed-n'), c.querySelector('h3'), c.querySelector('p')];
+      const showInstant = i => {
+        gsap.killTweensOf(chapters.flatMap(parts));
+        chapters.forEach(c => c.classList.remove('is-current', 'is-leaving'));
+        gsap.set(chapters.flatMap(parts), {clearProps: 'all'});
+        chapters[i].classList.add('is-current');
+        gsap.set(fill, {scaleX: i / LAST});
+        index = i; sync(i);
+      };
+      const show = (i, dir) => {
+        if (i === index) return;
+        const previous = chapters[index], upcoming = chapters[i];
         chapters.forEach(c => { if (c !== previous) c.classList.remove('is-leaving'); });
         previous.classList.remove('is-current'); previous.classList.add('is-leaving');
         upcoming.classList.remove('is-leaving'); upcoming.classList.add('is-current');
-        stage.classList.toggle('is-red', upcoming.classList.contains('is-turn'));
-        const out = previous.querySelector('.ed-n'), incoming = upcoming.querySelector('.ed-n');
-        gsap.to(out, {yPercent: -110 * direction, duration: .7, ease: 'expo.inOut', overwrite: true, onComplete: () => previous.classList.remove('is-leaving')});
-        gsap.to(previous.querySelectorAll('h3, p'), {opacity: 0, duration: .25, overwrite: true});
-        gsap.fromTo(incoming, {yPercent: 110 * direction}, {yPercent: 0, duration: .8, ease: 'expo.out', delay: .1, overwrite: true});
-        gsap.fromTo(upcoming.querySelector('h3'), {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: .7, ease: 'power3.out', delay: .15, overwrite: true});
-        gsap.fromTo(upcoming.querySelector('p'), {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .6, ease: 'power3.out', delay: .2, overwrite: true});
-        current = next;
-        mark(next);
+        const [outN, outH, outP] = parts(previous), [inN, inH, inP] = parts(upcoming);
+        // sai primeiro, entra depois: os dois números nunca se sobrepõem
+        gsap.to(outN, {yPercent: -105 * dir, duration: .5, ease: 'power3.in', overwrite: true,
+          onComplete: () => { previous.classList.remove('is-leaving'); gsap.set([outN, outH, outP], {clearProps: 'all'}); }});
+        gsap.to([outH, outP], {opacity: 0, duration: .25, overwrite: true});
+        gsap.fromTo(inN, {yPercent: 105 * dir}, {yPercent: 0, duration: .7, ease: 'expo.out', delay: .3, overwrite: true});
+        gsap.fromTo(inH, {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: .7, ease: 'power3.out', delay: .4, overwrite: true});
+        gsap.fromTo(inP, {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .6, ease: 'power3.out', delay: .5, overwrite: true});
+        gsap.to(fill, {scaleX: i / LAST, duration: .7, ease: 'power2.out', overwrite: true});
+        index = i; sync(i);
+        busy = true; clearTimeout(busyTimer); busyTimer = setTimeout(() => { busy = false; }, 1000);
       };
-      const trigger = ScrollTrigger.create({
-        trigger: stage, start: 'top 48px', end: () => '+=' + Math.round(6 * stepPx()), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-        snap: {snapTo: 1 / 6, duration: {min: .2, max: .6}, delay: .08, ease: 'power2.inOut'},
-        onUpdate: self => {
-          setFill(self.progress);
-          const index = Math.round(self.progress * 6);
-          if (index !== current) goTo(index, index > current ? 1 : -1);
+      const step = dir => show(clamp(index + dir, 0, LAST), dir);
+      const stageTop = () => stage.getBoundingClientRect().top;
+      const release = () => { engaged = false; };
+      // leva o palco até o alinhamento (logo abaixo do cabeçalho) com rolagem suave e trava os gestos nesse tempo
+      const align = (entryIndex) => {
+        if (hijacking) return;
+        const distance = stageTop() - TOP;
+        if (entryIndex !== undefined && entryIndex !== index) showInstant(entryIndex);
+        hijacking = true; engaged = false;
+        const y0 = scrollY, state = {v: 0};
+        alignTween = gsap.to(state, {v: 1, duration: clamp(Math.abs(distance) / 900, .35, .8), ease: 'power2.inOut',
+          onUpdate: () => window.scrollTo({top: y0 + distance * state.v, behavior: 'instant'}),
+          onComplete: () => { hijacking = false; engaged = true; lastY = scrollY; }});
+      };
+      const onScroll = () => {
+        const y = scrollY, down = y > lastY, up = y < lastY; lastY = y;
+        if (hijacking) return;
+        const top = stageTop(), bottom = stage.getBoundingClientRect().bottom;
+        if (engaged) { if (!busy && Math.abs(top - TOP) > 6) engaged = false; return; }
+        if (Math.abs(top - TOP) <= 2) { engaged = true; return; }
+        if (busy) return;
+        if (down && top > TOP + 2 && top < innerHeight * .65) align(0);          // entrando por baixo, rolando para baixo
+        else if (up && top < TOP - 2 && bottom > TOP + (innerHeight - TOP) * .4) align(LAST); // voltando por baixo, rolando para cima
+      };
+      // --- gesto de roda / trackpad ---
+      let lastT = 0, lastAbs = 0, lastSign = 0;
+      const isNewGesture = (t, dy) => {
+        const abs = Math.abs(dy), sign = Math.sign(dy);
+        const fresh = t - lastT > 160 || sign !== lastSign || (abs >= 40 && abs > lastAbs * 2);
+        lastT = t; lastAbs = abs; lastSign = sign;
+        return fresh;
+      };
+      const onWheel = e => {
+        if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (!engaged && !hijacking) return;
+        const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+        const fresh = isNewGesture(e.timeStamp, dy);
+        if (hijacking || busy || !fresh || Math.abs(dy) < 5) { e.preventDefault(); return; }
+        const dir = Math.sign(dy);
+        if ((dir > 0 && index === LAST) || (dir < 0 && index === 0)) { release(); return; } // sai para a página
+        e.preventDefault(); step(dir);
+      };
+      // --- teclado ---
+      const keyDir = e => {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') return 1;
+        if (e.key === 'ArrowUp' || e.key === 'PageUp') return -1;
+        if (e.key === ' ') return e.shiftKey ? -1 : 1;
+        return 0;
+      };
+      const onKey = e => {
+        if (!engaged && !hijacking) return;
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'Home' || e.key === 'End') { release(); return; }
+        const dir = keyDir(e);
+        if (!dir) return;
+        const el = e.target;
+        if (el && el.closest && el.closest('input, select, textarea, [contenteditable="true"]')) return;
+        if (e.key === ' ' && el && el.closest && el.closest('button, a, summary')) return;
+        if (hijacking || busy || e.repeat) { e.preventDefault(); return; }
+        if ((dir > 0 && index === LAST) || (dir < 0 && index === 0)) { release(); return; }
+        e.preventDefault(); step(dir);
+      };
+      // --- toque (tablet) ---
+      let touch = null;
+      const onTouchStart = e => { touch = (engaged || hijacking) && e.touches.length === 1 ? {y: e.touches[0].clientY, t: e.timeStamp, dir: 0, exit: false} : null; };
+      const onTouchMove = e => {
+        if (!touch) return;
+        const dy = touch.y - e.touches[0].clientY;
+        if (!touch.dir && Math.abs(dy) > 8) {
+          touch.dir = Math.sign(dy);
+          if (!hijacking && !busy && ((touch.dir > 0 && index === LAST) || (touch.dir < 0 && index === 0))) { touch.exit = true; release(); }
         }
-      });
-      buttons.forEach((button, i) => button.addEventListener('click', () => {
-        const top = trigger.start + (trigger.end - trigger.start) * i / 6;
-        window.scrollTo({top: Math.round(top), behavior: 'smooth'});
-      }));
+        if (touch.exit) return;
+        if (e.cancelable) e.preventDefault();
+        touch.last = dy;
+      };
+      const onTouchEnd = () => {
+        if (touch && !touch.exit && touch.dir && Math.abs(touch.last || 0) >= 40 && !busy && !hijacking) step(touch.dir);
+        touch = null;
+      };
+      const goTo = i => {
+        if (hijacking || i === index) return;
+        if (Math.abs(stageTop() - TOP) > 6) { align(i); return; }
+        show(i, i > index ? 1 : -1);
+      };
+      buttons.forEach((button, i) => button.addEventListener('click', () => goTo(i)));
+      addEventListener('scroll', onScroll, {passive: true});
+      addEventListener('wheel', onWheel, {passive: false});
+      addEventListener('keydown', onKey);
+      addEventListener('touchstart', onTouchStart, {passive: true});
+      addEventListener('touchmove', onTouchMove, {passive: false});
+      addEventListener('touchend', onTouchEnd, {passive: true});
+      showInstant(0);
+      onScroll();
       return () => {
-        trigger.kill();
+        removeEventListener('scroll', onScroll); removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey);
+        removeEventListener('touchstart', onTouchStart); removeEventListener('touchmove', onTouchMove); removeEventListener('touchend', onTouchEnd);
+        clearTimeout(busyTimer); if (alignTween) alignTween.kill();
+        gsap.killTweensOf(fill);
         time.remove();
         momentos.classList.remove('is-pinned');
         stage.classList.remove('is-red');
         chapters.forEach(c => c.classList.remove('is-current', 'is-leaving'));
-        gsap.set(chapters.flatMap(c => [c.querySelector('.ed-n'), c.querySelector('h3'), c.querySelector('p')]), {clearProps: 'all'});
+        gsap.set(chapters.flatMap(parts), {clearProps: 'all'});
       };
     });
 
@@ -271,11 +362,27 @@
       };
       const onScroll = () => mark(nearest());
       list.addEventListener('scroll', onScroll, {passive: true});
-      buttons.forEach((button, i) => button.addEventListener('click', () => list.scrollTo({left: chapters[i].offsetLeft - 24, behavior: still ? 'auto' : 'smooth'})));
+      const leftOf = i => list.scrollLeft + chapters[i].getBoundingClientRect().left - list.getBoundingClientRect().left - 24;
+      buttons.forEach((button, i) => button.addEventListener('click', () => list.scrollTo({left: leftOf(i), behavior: still ? 'auto' : 'smooth'})));
+      // um gesto = um cartão: o toque decide o cartão seguinte (ou anterior) e a rolagem vai só até ele
+      let t0 = null;
+      const onTouchStart = e => { t0 = e.touches.length === 1 ? {x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp, i: nearest()} : null; };
+      const onTouchEnd = e => {
+        if (!t0) return;
+        const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y, v = dx / Math.max(1, e.timeStamp - t0.t), from = t0.i;
+        t0 = null;
+        if (Math.abs(dx) < Math.abs(dy) || Math.abs(dx) < 12) return;
+        let target = from;
+        if (dx < -30 || v < -.3) target = from + 1; else if (dx > 30 || v > .3) target = from - 1;
+        list.scrollTo({left: leftOf(clamp(target, 0, LAST)), behavior: still ? 'auto' : 'smooth'});
+      };
+      list.addEventListener('touchstart', onTouchStart, {passive: true});
+      list.addEventListener('touchend', onTouchEnd, {passive: true});
       mark(0);
       const entry = still ? null : gsap.from(chapters[0], {x: 24, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: {trigger: list, start: 'top 88%', once: true}});
       return () => {
         list.removeEventListener('scroll', onScroll);
+        list.removeEventListener('touchstart', onTouchStart); list.removeEventListener('touchend', onTouchEnd);
         if (entry) { entry.scrollTrigger && entry.scrollTrigger.kill(); entry.kill(); }
         gsap.set(chapters[0], {clearProps: 'all'});
         seg.remove();

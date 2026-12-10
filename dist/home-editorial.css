@@ -615,7 +615,7 @@ body.home-editorial .editorial-home .ed-pcard h3{font-size:36px!important;line-h
 
 /* ===== v3c · Sete momentos da experiência: seção própria, palco fixo conduzido pela rolagem ===== */
 /* Base = sem JS ou movimento reduzido: sete blocos empilhados, tudo legível. */
-.ed-momentos{--momentos-passo:19svh;--mom-col:520px;background:#f3f1ec;color:#20201f;padding:72px 0 56px;isolation:isolate}
+.ed-momentos{--mom-col:520px;background:#f3f1ec;color:#20201f;padding:72px 0 56px;isolation:isolate}
 body.home-editorial .editorial-home .ed-momentos .ed-mom-title{font:500 12px/1 var(--font-body)!important;letter-spacing:.16em!important;text-transform:uppercase;color:inherit;opacity:.7;margin:0 24px 32px}
 .mom-list{max-width:1100px;margin:0 auto;padding:0 24px}
 .ed-mv{position:relative;display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;padding:28px 0;border-top:1px solid #20201f33}
@@ -668,7 +668,7 @@ body.home-editorial .editorial-home .is-pinned .ed-mv p{font-size:19px!important
  body.home-editorial .editorial-home .is-carousel .ed-mom-title{margin:0 24px 20px}
  .is-carousel .mom-list{display:flex;gap:12px;max-width:none;margin:0;padding:0 24px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
  .is-carousel .mom-list::-webkit-scrollbar{display:none}
- .is-carousel .ed-mv{flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;height:min(560px,68svh);min-height:430px;padding:24px 22px;background:#fff;border:1px solid #20201f1f;border-radius:6px}
+ .is-carousel .ed-mv{flex:0 0 84%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;height:min(560px,68svh);min-height:430px;padding:24px 22px;background:#fff;border:1px solid #20201f1f;border-radius:6px}
  .is-carousel .ed-mv .ed-n{font-size:176px;margin-bottom:auto;margin-left:-6px}
  body.home-editorial .editorial-home .is-carousel .ed-mv h3{font-size:32px!important;line-height:1.1!important;margin:20px 0 14px}
  body.home-editorial .editorial-home .is-carousel .ed-mv p{font-size:16.5px!important;line-height:1.6!important}
