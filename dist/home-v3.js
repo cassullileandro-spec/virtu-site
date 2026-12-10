@@ -249,7 +249,9 @@
       };
     });
 
-    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+    mm.add('(max-width: 767px)', () => {
+      // Celular: o carrossel é rolagem do próprio usuário, não animação; no movimento reduzido só some a entrada e o suave.
+      const still = reduceMotion.matches;
       momentos.classList.add('is-carousel');
       list.setAttribute('role', 'group');
       list.setAttribute('aria-label', 'Sete momentos da experiência');
@@ -269,12 +271,12 @@
       };
       const onScroll = () => mark(nearest());
       list.addEventListener('scroll', onScroll, {passive: true});
-      buttons.forEach((button, i) => button.addEventListener('click', () => list.scrollTo({left: chapters[i].offsetLeft - 24, behavior: 'smooth'})));
+      buttons.forEach((button, i) => button.addEventListener('click', () => list.scrollTo({left: chapters[i].offsetLeft - 24, behavior: still ? 'auto' : 'smooth'})));
       mark(0);
-      const entry = gsap.from(chapters[0], {x: 24, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: {trigger: list, start: 'top 88%', once: true}});
+      const entry = still ? null : gsap.from(chapters[0], {x: 24, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: {trigger: list, start: 'top 88%', once: true}});
       return () => {
         list.removeEventListener('scroll', onScroll);
-        entry.scrollTrigger && entry.scrollTrigger.kill(); entry.kill();
+        if (entry) { entry.scrollTrigger && entry.scrollTrigger.kill(); entry.kill(); }
         gsap.set(chapters[0], {clearProps: 'all'});
         seg.remove();
         list.removeAttribute('role'); list.removeAttribute('aria-label'); list.removeAttribute('tabindex');

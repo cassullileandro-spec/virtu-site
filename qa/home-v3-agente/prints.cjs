@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const puppeteer = require(process.env.PUPPETEER_MODULE || '/Users/leandrocassulli/.npm/_npx/0f94ee7615faf582/node_modules/puppeteer-core');
 
 const args = process.argv.slice(2);
-const out = path.resolve(args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--widths' && args[args.indexOf(a) - 1] !== '--steps' && args[args.indexOf(a) - 1] !== '--page' && args[args.indexOf(a) - 1] !== '--only' && args[args.indexOf(a) - 1] !== '--tag' && args[args.indexOf(a) - 1] !== '--at' && args[args.indexOf(a) - 1] !== '--sec' && args[args.indexOf(a) - 1] !== '--secn') || 'qa/home-v3-agente/prints');
+const out = path.resolve(args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--widths' && args[args.indexOf(a) - 1] !== '--steps' && args[args.indexOf(a) - 1] !== '--page' && args[args.indexOf(a) - 1] !== '--only' && args[args.indexOf(a) - 1] !== '--tag' && args[args.indexOf(a) - 1] !== '--at' && args[args.indexOf(a) - 1] !== '--sec' && args[args.indexOf(a) - 1] !== '--secn' && args[args.indexOf(a) - 1] !== '--wait') || 'qa/home-v3-agente/prints');
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const reduced = args.includes('--reduced'), intro = args.includes('--intro');
 const widths = (opt('only') || opt('widths', '1440,1920,390,768')).split(',').map(Number);
@@ -77,7 +77,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         // rola aos poucos para o movimento por rolagem (scrub) acompanhar
         const cur = await p.evaluate(() => scrollY), steps = Math.max(1, Math.ceil(Math.abs(y - cur) / 300));
         for (let s = 1; s <= steps; s++) { await p.evaluate(v => scrollTo(0, v), Math.round(cur + (y - cur) * s / steps)); await sleep(40); }
-        await sleep(reduced ? 350 : 900);
+        await sleep(reduced ? 350 : Number(opt('wait', 900)));
         console.log("  parada", y); await p.screenshot({path: path.join(out, `${name}-${String(++n).padStart(2, '0')}-y${y}.png`)});
       }
       const imgs = await p.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth && i.getBoundingClientRect().width > 0).map(i => ({src: i.currentSrc.split('/').slice(-2).join('/'), nat: i.naturalWidth, shown: Math.round(i.getBoundingClientRect().width * devicePixelRatio)})).filter(i => i.shown > i.nat * 1.15).slice(0, 10));
