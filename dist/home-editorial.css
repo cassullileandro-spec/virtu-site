@@ -416,3 +416,27 @@ body.home-editorial .editorial-home .ed-proof-title h3{font:400 18px/1.5 var(--f
  .ed-hero-bottom{position:static;padding:10px 24px 0;justify-content:flex-end}
  .ed-hero-bottom a{display:none}
 }
+
+/* ===== v3 · clientes em papel, notebook e botão de som ===== */
+.editorial-home .home-clients{position:relative}
+.editorial-home .home-clients::before{content:'';position:absolute;top:0;left:max(48px,calc((100vw - 1280px)/2));width:160px;height:2px;background:var(--ed-red)}
+body.home-editorial .home-clients h2{font:400 12px/1.5 var(--font-body)!important;letter-spacing:.19em!important;text-transform:uppercase}
+body.home-editorial .home-clients-heading p{font:400 clamp(26px,3vw,44px)/1.15 var(--font-heading)!important;margin-top:20px}
+.home-editorial .home-clients-group img{filter:grayscale(1);opacity:.72;transition:opacity .3s}
+.home-editorial .home-clients-group img:hover{opacity:1}
+.ed-laptop{perspective:1600px}
+.ed-film-frame{--screen-dark:.85}
+.ed-play{inset:14px 14px auto auto;z-index:3;min-height:44px;padding:0 20px;gap:10px;border-radius:999px;background:#0f0e0d99;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid #ffffff4d;color:#fff;font:500 14px/1 var(--font-body);letter-spacing:.01em;transition:background .25s}
+.ed-play::before{content:'';position:absolute;inset:-6px;border:2px solid #f1656b;border-radius:inherit;opacity:0;pointer-events:none}
+.ed-play.is-pulsing::before{animation:ed-ring 2.4s ease-out 3}
+.ed-play.is-on{background:#990d17d9}
+.ed-play:hover{background:#0f0e0dd9}
+.ed-play.is-on:hover{background:#990d17}
+@keyframes ed-ring{0%{opacity:.9;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.18)}}
+@media(max-width:700px){
+ body.home-editorial .editorial-home .home-clients-heading h2{font-size:12px!important;letter-spacing:.19em!important}
+ body.home-editorial .home-clients-heading p{font-size:24px!important;gap:6px 22px;max-width:320px}
+ .home-editorial .home-clients{padding-block:44px 36px}
+ .ed-play{inset:8px 8px auto auto;min-height:40px;padding:0 14px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.ed-play.is-pulsing::before{animation:none}}

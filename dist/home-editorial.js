@@ -46,15 +46,23 @@
   const film = home.querySelector('.ed-film-frame video');
   const play = home.querySelector('.ed-play');
   let manualFilm = false, previewPlayed = false;
+  // O botão de som existe enquanto o vídeo estiver mudo ou parado; com som ligado ele vira o estado ("Som ligado") e desliga ao clique.
   const syncFilmButton = () => {
-    play.hidden = !film.paused && !film.muted;
-    play.textContent = film.ended ? 'Assistir novamente ↗' : 'Assistir com som ↗';
+    const listening = !film.paused && !film.muted;
+    play.hidden = false;
+    play.classList.toggle('is-on', listening);
+    play.setAttribute('aria-pressed', String(listening));
+    play.textContent = listening ? 'Som ligado' : (film.ended ? 'Assistir novamente ↗' : 'Assistir com som ↗');
+    if (listening) play.classList.remove('is-pulsing');
   };
   play.addEventListener('click', () => {
     manualFilm = true;
+    if (!film.paused && !film.muted) { film.muted = true; return; }
+    film.currentTime = 0;
     film.muted = false;
     film.play().catch(() => { syncFilmButton(); film.focus(); });
   });
+  play.addEventListener('animationend', () => play.classList.remove('is-pulsing'));
   ['play', 'pause', 'ended', 'volumechange'].forEach(type => film.addEventListener(type, syncFilmButton));
   ['pointerdown', 'keydown'].forEach(type => film.addEventListener(type, () => { manualFilm = true; }));
   film.addEventListener('volumechange', () => { if (!film.muted && !film.paused) manualFilm = true; });
@@ -216,7 +224,7 @@
       });
       const reveal = heading.hasAttribute('data-word-reveal');
       gsap.from(heading.querySelectorAll('.ed-word'), reveal
-        ? {opacity:.45, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 90%', end:'bottom 70%', scrub:.5}}
+        ? {opacity:.25, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 85%', end:'bottom 60%', scrub:.5}}
         : {opacity:.2, y:12, duration:.65, stagger:{amount:.25}, ease:'power3.out', scrollTrigger:{trigger:heading, start:'top 92%', once:true}});
     });
     let opening;
@@ -225,11 +233,12 @@
       if (!previewPlayed && !manualFilm && !document.hidden && opening?.progress() > .92 && bounds.bottom > 0 && bounds.top < innerHeight) {
         previewPlayed = true;
         film.muted = true;
+        play.classList.add('is-pulsing');
         film.play().catch(() => { play.hidden = false; });
       }
     };
-    opening = gsap.timeline({scrollTrigger:{trigger:'.ed-laptop', start:'top 90%', end:'center 55%', scrub:1}, onUpdate:previewFilm})
-      .fromTo('.ed-film-frame', {rotationX:24, '--screen-dark':.2}, {rotationX:0, '--screen-dark':0, ease:'none', duration:1})
+    opening = gsap.timeline({scrollTrigger:{trigger:'.ed-laptop', start:'top 85%', end:'top 25%', scrub:.8}, onUpdate:previewFilm})
+      .fromTo('.ed-film-frame', {rotationX:matchMedia('(max-width: 700px)').matches ? 40 : 78, '--screen-dark':.85}, {rotationX:0, '--screen-dark':0, ease:'none', duration:1})
       .fromTo('.ed-laptop-base', {scaleX:.94}, {scaleX:1, ease:'none', duration:1}, 0);
     return () => { previewFilm = () => {}; originals.forEach(([heading, html]) => { heading.innerHTML = html; }); film.pause(); };
   });
