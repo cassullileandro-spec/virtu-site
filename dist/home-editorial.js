@@ -248,14 +248,19 @@
         // Keep nonbreaking phrases together when creating word entrances.
         node.textContent.split(/([ \t\r\n]+)/).forEach(word => {
           if (!word.trim()) fragment.append(document.createTextNode(word));
-          else { const span = document.createElement('span'); span.className = 'ed-word'; span.textContent = word; fragment.append(span); }
+          else {
+            const span = document.createElement('span');
+            span.className = 'ed-word';
+            if (heading.hasAttribute('data-word-reveal')) span.textContent = word;
+            else { span.classList.add('is-mask'); const inner = document.createElement('span'); inner.className = 'ed-word-in'; inner.textContent = word; span.append(inner); }
+            fragment.append(span);
+          }
         });
         node.replaceWith(fragment);
       });
       const reveal = heading.hasAttribute('data-word-reveal');
-      gsap.from(heading.querySelectorAll('.ed-word'), reveal
-        ? {opacity:.25, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 85%', end:'bottom 60%', scrub:.5}}
-        : {opacity:.2, y:12, duration:.65, stagger:{amount:.25}, ease:'power3.out', scrollTrigger:{trigger:heading, start:'top 92%', once:true}});
+      if (reveal) gsap.from(heading.querySelectorAll('.ed-word'), {opacity:.25, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 85%', end:'bottom 60%', scrub:.5}});
+      else gsap.from(heading.querySelectorAll('.ed-word-in'), {yPercent:105, duration:.9, stagger:.07, ease:'power4.out', scrollTrigger:{trigger:heading, start:'top 88%', once:true}});
     });
     let opening;
     previewFilm = () => {

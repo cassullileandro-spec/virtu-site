@@ -239,4 +239,21 @@
       return () => { tween.scrollTrigger && tween.scrollTrigger.kill(); tween.kill(); gsap.set(words, {clearProps: 'opacity'}); };
     });
   }
+
+  /* ---------- Fotos que se revelam (gesto 4): capas dos álbuns e cards de formato ---------- */
+  if (hasGsap) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const frames = [...home.querySelectorAll('.ed-ev .ed-abre, .ed-fcard > img')];
+      const tweens = frames.map(frame => {
+        const img = frame.tagName === 'IMG' ? frame : frame.querySelector('img');
+        const timeline = gsap.timeline({paused: true, onComplete: () => gsap.set([frame, img], {clearProps: 'clipPath,transform'})})
+          .fromTo(frame, {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out'}, 0);
+        if (img !== frame) timeline.fromTo(img, {scale: 1.12}, {scale: 1, duration: 1.1, ease: 'expo.out'}, 0);
+        const trigger = ScrollTrigger.create({trigger: frame, start: 'top 90%', once: true, onEnter: () => timeline.play()});
+        gsap.set(frame, {clipPath: 'inset(100% 0% 0% 0%)'});
+        return {timeline, trigger};
+      });
+      return () => tweens.forEach(({timeline, trigger}) => { trigger.kill(); timeline.kill(); });
+    });
+  }
 })();
