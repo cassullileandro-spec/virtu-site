@@ -220,19 +220,6 @@
       });
     }
   }
-  const names = home.querySelector('.ed-names');
-  if (names && !names.classList.contains('is-marquee')) {
-    const group = document.createElement('div');
-    group.append(...[...names.children]);
-    const track = document.createElement('div');
-    track.className = 'ed-names-track';
-    const copy = group.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    track.append(group, copy);
-    names.append(track);
-    names.classList.add('is-marquee');
-  }
-
   /* ---------- Assinatura: legenda digitada (gesto 3) ---------- */
   const captionBox = home.querySelector('.ed-signature-caption');
   const captionEl = captionBox && captionBox.querySelector(':scope > span');
