@@ -106,7 +106,9 @@ def logo_li(n, f):
     # mesmo "peso óptico": área ~5800 px² por logo, largura máx. 190 e altura máx. 56 (sem passar de ~1,4x o tamanho nativo, para não borrar)
     w0, h0 = NAT[n]; ar = w0 / h0
     w = min(math.sqrt(5800 * ar), 190); h = w / ar
-    if h > 56: h = 56; w = h * ar
+    cap = 76 if n == 'Grupo Felice' else 56  # Felice: arte pequena dentro do arquivo (traço fino e texto minúsculo), precisa de mais altura para ter o mesmo peso óptico
+    if n == 'Grupo Felice': h = cap; w = h * ar
+    elif h > cap: h = cap; w = h * ar
     return f'<li><span role="img" aria-label="{n}" style="--logo:url(assets/figma/{f}.png);--lw:{w:.0f}px;--lh:{h:.0f}px"></span></li>'
 logos_html = ''.join(logo_li(n, f) for n, f in logos)
 ctx = f'''<section class="sb-sec sb-ctx" id="contextos" aria-labelledby="ctx-title"><div class="sb-wrap"><div class="sb-row">
@@ -143,7 +145,7 @@ doc = doc.replace('</head>', '<link as="image" fetchpriority="high" href="assets
 doc = re.sub(r'<link href="virtu-composicao\.css[^>]*/>', '', doc)
 doc = re.sub(r'<link href="sobre(?:-comp)?\.css[^>]*/>', '', doc)
 doc = re.sub(r'<script defer="" src="sobre-pilares\.js[^>]*></script>', '', doc)
-doc = doc.replace('</head>', '<link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="sobre-comp.css?v=20261210-2" rel="stylesheet"/><script defer="" src="sobre-pilares.js?v=20261210-2"></script></head>')
+doc = doc.replace('</head>', '<link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="sobre-comp.css?v=20261210-3" rel="stylesheet"/><script defer="" src="sobre-pilares.js?v=20261210-2"></script></head>')
 doc = re.sub(r'<script defer="" src="pages\.js[^"]*"></script>', '', doc)  # só serve a formulários e ao hero antigo; esta página não tem
 (P / 'dist/veridiana.html').write_text(doc)
 print('ok', len(doc))
