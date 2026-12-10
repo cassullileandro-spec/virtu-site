@@ -203,8 +203,8 @@
       syncSignature = () => {};
     };
   });
-  mm.add('(min-width: 701px) and (prefers-reduced-motion: no-preference)', () => {
-    gsap.fromTo('.ed-reading-line i', {scaleY:0}, {scaleY:1, ease:'none', scrollTrigger:{trigger:'.ed-viver-reading', start:'top 40%', end:'bottom 70%', scrub:.5}});
+  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+    gsap.fromTo('.ed-mv-line i', {scaleY:0}, {scaleY:1, ease:'none', scrollTrigger:{trigger:'.ed-mvs', start:'top 60%', end:'bottom 60%', scrub:.5}});
   });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const originals = [];

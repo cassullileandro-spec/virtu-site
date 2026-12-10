@@ -144,4 +144,39 @@
     requestAnimationFrame(loop);
   }
   reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) rows.forEach(r => { r.track.style.transform = ''; r.x = 0; }); });
+
+  /* ---------- Viver: pilares desenham a linha, momento ativo, autores em linha lenta ---------- */
+  const mvs = home.querySelector('.ed-mvs');
+  const moments = [...home.querySelectorAll('.ed-mv')];
+  const desktop = matchMedia('(min-width: 1024px)');
+  if (mvs && moments.length) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting && desktop.matches && !reduceMotion.matches) {
+        mvs.classList.add('is-tracking');
+        moments.forEach(m => m.classList.toggle('is-active', m === e.target));
+      }
+    }), {rootMargin: '-45% 0px -45% 0px'});
+    moments.forEach(m => io.observe(m));
+    const off = () => { if (!desktop.matches || reduceMotion.matches) { mvs.classList.remove('is-tracking'); moments.forEach(m => m.classList.remove('is-active')); } };
+    desktop.addEventListener('change', off); reduceMotion.addEventListener('change', off);
+  }
+  if (hasGsap) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      home.querySelectorAll('.ed-pcard').forEach((card, i) => {
+        gsap.fromTo(card, {'--draw': 0}, {'--draw': 1, duration: .8, ease: 'power3.out', delay: i * .08, scrollTrigger: {trigger: card, start: 'top 85%', once: true}});
+      });
+    });
+  }
+  const names = home.querySelector('.ed-names');
+  if (names && !names.classList.contains('is-marquee')) {
+    const group = document.createElement('div');
+    group.append(...[...names.children]);
+    const track = document.createElement('div');
+    track.className = 'ed-names-track';
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.append(group, copy);
+    names.append(track);
+    names.classList.add('is-marquee');
+  }
 })();
