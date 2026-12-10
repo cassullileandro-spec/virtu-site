@@ -14,10 +14,11 @@
   /* ---------- Entradas (hero, trajetória, citação, listas, antifraca, anos) — só com movimento permitido ---------- */
   const MOVIMENTO = {
     SUBIDA_PX: 24,           // quanto os blocos sobem ao entrar
-    HERO_LINHA_MS: 700, HERO_ATRASO_MS: 90, HERO_FOTO_MS: 1400, HERO_FOTO_ESCALA: 1.06, HERO_ZOOM_ROLAGEM: .06,
+    HERO_LINHA_MS: 700, HERO_ATRASO_MS: 90, HERO_FOTO_MS: 1400, HERO_FOTO_ESCALA: .06, HERO_PALAVRA_MS: 900, HERO_FUNDO_ROLAGEM_PCT: 2.5,
+    COMP_MS: 800, COMP_ENTRA_EM: 'top 75%',            // composições B, F, D: palavra, figuras e textos entram uma vez
     BLOCO_MS: 600, BLOCO_ENTRA_EM: 'top 85%',       // 15 % do bloco já na tela
     CORTINA_MS: 900, PLACA_PX: 32,                  // trajetória: foto abre de baixo para cima e a placa vermelha desliza
-    CITACAO_MS: 800, CITACAO_SUBIDA_PX: 16,
+    CITACAO_SUBIDA_PX: 16,
     ITEM_ATRASO_MS: 80,
     ANOS_LINHA_MS: 900,
     LIVRO_MS: 700
@@ -29,21 +30,22 @@
       const s = MOVIMENTO, ease = 'cubic-bezier(.2,.7,.2,1)';
       const ctxs = [];
       const once = (trigger, vars, start = s.BLOCO_ENTRA_EM) => { vars.scrollTrigger = {trigger, start, once: true}; return vars; };
-      // hero: linhas do título sobem com fade; foto assenta de 1,06 para 1; paralaxe da foto ao rolar (só com a foto de fundo, >1000)
-      const heroLines = wide ? page.querySelectorAll('.sb-hero h1 .sb-hl') : [page.querySelector('.sb-hero h1')];
-      gsap.set(heroLines, {y: s.SUBIDA_PX, opacity: 0});
-      gsap.set('.sb-hero-side', {y: s.SUBIDA_PX, opacity: 0});
-      const heroImg = page.querySelector('.sb-hero-img');
-      gsap.set(heroImg, {scale: s.HERO_FOTO_ESCALA});
+      // hero (composição A): fundo assenta (escala +0,06 → 1,06), palavra gigante e figura sobem com fade, título e bloco do botão entram em sequência; ao rolar, só o fundo desliza devagar (a figura tem o corpo cortado no pé: não se desloca)
+      const heroText = [page.querySelector('.sb-hero h1'), page.querySelector('.sb-hero-side')];
+      const heroBg = page.querySelector('.sb-hero .vx-foto-fundo'), heroWord = page.querySelector('.sb-palavra'), heroFig = page.querySelector('.sb-figura');
+      const bgEscala = gsap.getProperty(heroBg, 'scaleX');
+      gsap.set(heroText, {y: s.SUBIDA_PX, opacity: 0});
+      gsap.set(heroBg, {scale: bgEscala + s.HERO_FOTO_ESCALA});
+      gsap.set(heroWord, wide ? {y: s.SUBIDA_PX, opacity: 0} : {opacity: 0});   // no celular a palavra é girada por CSS: só opacidade
+      gsap.set(heroFig, {y: s.SUBIDA_PX, opacity: 0});
       const intro = gsap.timeline({paused: true, defaults: {ease}});
-      intro.to(heroImg, {scale: 1, duration: s.HERO_FOTO_MS / 1000, ease: 'power2.out'}, 0)
-        .to(heroLines, {y: 0, opacity: 1, duration: s.HERO_LINHA_MS / 1000, stagger: s.HERO_ATRASO_MS / 1000}, 0.15)
-        .to('.sb-hero-side', {y: 0, opacity: 1, duration: s.HERO_LINHA_MS / 1000}, 0.15 + heroLines.length * s.HERO_ATRASO_MS / 1000);
+      intro.to(heroBg, {scale: bgEscala, duration: s.HERO_FOTO_MS / 1000, ease: 'power2.out'}, 0)
+        .to(heroWord, wide ? {y: 0, opacity: 1, duration: s.HERO_PALAVRA_MS / 1000} : {opacity: 1, duration: s.HERO_PALAVRA_MS / 1000}, .1)   // celular: sem y (o GSAP trocaria a origem da rotação por CSS)
+        .to(heroFig, {y: 0, opacity: 1, duration: s.HERO_PALAVRA_MS / 1000}, .3)
+        .to(heroText[0], {y: 0, opacity: 1, duration: s.HERO_LINHA_MS / 1000}, .45)
+        .to(heroText[1], {y: 0, opacity: 1, duration: s.HERO_LINHA_MS / 1000}, .45 + s.HERO_ATRASO_MS / 1000);
       Promise.resolve(document.fonts.ready).then(() => intro.play());
-      if (wide) {
-        // a foto de palco tem o corpo cortado no pé: deslocá-la mostraria a borda; a rolagem vira um zoom lento (1 → 1,06) no lugar do deslocamento de -8 %
-        ctxs.push(gsap.to('.sb-hero-media', {scale: 1 + s.HERO_ZOOM_ROLAGEM, ease: 'none', scrollTrigger: {trigger: '.sb-hero', start: 'top top', end: 'bottom top', scrub: .6}}));
-      }
+      if (wide) ctxs.push(gsap.to(heroBg, {yPercent: s.HERO_FUNDO_ROLAGEM_PCT, ease: 'none', scrollTrigger: {trigger: '.sb-hero', start: 'top top', end: 'bottom top', scrub: .6}}));
       // trajetória: cortina de baixo para cima e placa deslizando
       const clip = page.querySelector('.sb-traj-clip'), slab = page.querySelector('.sb-traj-slab');
       gsap.set(clip, {clipPath: 'inset(100% 0 0 0)'});
@@ -55,20 +57,18 @@
       blocks.forEach(el => { gsap.set(el, {y: s.SUBIDA_PX, opacity: 0}); gsap.to(el, once(el, {y: 0, opacity: 1, duration: s.BLOCO_MS / 1000, ease, onComplete: () => gsap.set(el, {clearProps: 'transform,opacity'})})); });
       const its = gsap.utils.toArray('.sb-it');
       its.forEach((el, k) => { gsap.set(el, {y: s.SUBIDA_PX, opacity: 0}); gsap.to(el, once(el, {y: 0, opacity: 1, duration: s.BLOCO_MS / 1000, ease, delay: 0, onComplete: () => gsap.set(el, {clearProps: 'transform,opacity'})}, 'top 90%')); });
-      // citação: a frase entra por linhas
-      // (a frase é dividida em palavras, depois que a fonte carrega, para descobrir onde cada linha quebra; cada linha entra em sequência)
-      const quote = page.querySelector('.sb-cit blockquote p');
-      const quoteText = quote.textContent;
-      let qwords = [];
-      Promise.resolve(document.fonts.ready).then(() => {
-        if (quote.textContent !== quoteText || quote.querySelector('.sb-qw')) return;
-        quote.replaceChildren(...quoteText.split(' ').flatMap((w, k) => [...(k ? [document.createTextNode(' ')] : []), Object.assign(document.createElement('span'), {className: 'sb-qw', textContent: w})]));
-        qwords = [...quote.querySelectorAll('.sb-qw')];
-        const tops = [...new Set(qwords.map(w => w.offsetTop))];
-        gsap.set(qwords, {y: s.CITACAO_SUBIDA_PX, opacity: 0});
-        tops.forEach((top, k) => gsap.to(qwords.filter(w => w.offsetTop === top), once('.sb-cit', {y: 0, opacity: 1, duration: s.CITACAO_MS / 1000, ease, delay: k * .18}, 'top 60%')));
-        ScrollTrigger.refresh();
+      // composições (F citação, B palco, D convite): a palavra/nome gigante e as figuras sobem com fade, uma vez; textos entram em seguida
+      const compIn = (root, parts) => parts.forEach(([sel, vars, at]) => {
+        const els = gsap.utils.toArray(root + ' ' + sel); if (!els.length) return;
+        gsap.set(els, vars.from);
+        gsap.to(els, once(root, Object.assign({duration: s.COMP_MS / 1000, ease, delay: at, onComplete: () => gsap.set(els, {clearProps: 'transform,opacity'})}, vars.to), s.COMP_ENTRA_EM));
       });
+      const up = (px = s.SUBIDA_PX) => ({from: {y: px, opacity: 0}, to: {y: 0, opacity: 1}}), fade = {from: {opacity: 0}, to: {opacity: 1}};
+      compIn('.sb-cit', [['.sb-f-fig', up(), 0], ['.sb-f-nome', up(), .12], ['.sb-f-cargo', up(s.CITACAO_SUBIDA_PX), .3], ['.sb-f-quote', up(s.CITACAO_SUBIDA_PX), .42]]);
+      const fioF = page.querySelector('.sb-f-fio');
+      if (fioF) { gsap.set(fioF, {scaleY: 0, transformOrigin: 'top'}); gsap.to(fioF, once('.sb-cit', {scaleY: 1, duration: s.COMP_MS / 1000, ease, delay: .3, onComplete: () => gsap.set(fioF, {clearProps: 'transform'})}, s.COMP_ENTRA_EM)); }
+      compIn('.sb-palco--comp', [['.sb-b-palavra', up(), 0], ['.sb-b-f1, .sb-b-f2', up(), .15], ['.sb-b-f3', fade, .25], ['.sb-b-vidro', up(s.CITACAO_SUBIDA_PX), .4]]);
+      compIn('.sb-ctt', [['.sb-ctt-palavra', wide ? up() : fade, 0], ['.sb-ctt-fig', up(), .15], ['.sb-ctt h2', up(s.CITACAO_SUBIDA_PX), .3]]);
       // estudo e prática: a linha entre os anos se desenha da esquerda
       const fio = page.querySelector('.sb-anos-linha');
       gsap.set(fio, {clipPath: 'inset(0 100% 0 0)'});
@@ -79,8 +79,7 @@
       gsap.to(livro, once(livro, {y: 0, opacity: 1, duration: s.LIVRO_MS / 1000, ease, onComplete: () => gsap.set(livro, {clearProps: 'transform,opacity'})}, 'top 80%'));
       return () => {
         intro.kill(); ctxs.forEach(t => { t.scrollTrigger && t.scrollTrigger.kill(); t.kill(); });
-        gsap.set([heroLines, '.sb-hero-side', heroImg, '.sb-hero-media', clip, slab, blocks, its, qwords, fio, livro], {clearProps: 'all'});
-        quote.textContent = quoteText;
+        gsap.set([heroText, heroBg, heroWord, heroFig, clip, slab, blocks, its, fio, fioF, livro, '.sb-f-fig,.sb-f-nome,.sb-f-cargo,.sb-f-quote,.sb-b-palavra,.sb-b-f1,.sb-b-f2,.sb-b-f3,.sb-b-vidro,.sb-ctt-palavra,.sb-ctt-fig,.sb-ctt h2'], {clearProps: 'all'});
       };
     });
   }

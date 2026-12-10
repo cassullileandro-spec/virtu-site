@@ -1,0 +1,34 @@
+/* Componentes de composição do Design (Shared/.../sobre-composicoes/componentes/virtu-composicao.css), cópia fiel; só removidas as 2 linhas @font-face (o site já carrega Marcellus e Geist). */
+/* Virtù · componentes de composição editorial (HTML/CSS). Variáveis em --vx-*.
+   Paleta e tipografia da home v3f: papel #f3f1ec, grafite #262626, vermelho #990d17; Marcellus + Geist. */
+:root{--vx-papel:#f3f1ec;--vx-papel2:#e8e5de;--vx-grafite:#262626;--vx-preto:#0f0e0d;--vx-verm:#990d17;--vx-coral:#f1656b;--vx-rosa:#ffd9dc;
+ --vx-grao-op:.42;--vx-grade-cor:var(--vx-verm)}
+/* 1 · cena: contêiner, define tamanho e empilhamento (z-index por camada) */
+.vx-cena{position:relative;overflow:hidden;isolation:isolate;width:var(--vx-w,1440px);height:var(--vx-h,900px);background:var(--vx-fundo,var(--vx-grafite));color:var(--vx-papel);font-family:Geist,Arial,sans-serif}
+.vx-camada{position:absolute;inset:0}
+/* 2 · foto de fundo com UMA grade de cor: P&B + multiplicação pelo vermelho + realce coral */
+.vx-foto-fundo{background:var(--vx-foto) center/cover;filter:grayscale(1) contrast(1.18) brightness(.9);transform:scale(var(--vx-zoom,1.15))}
+.vx-grade{background:var(--vx-grade-cor);mix-blend-mode:multiply}
+.vx-realce{background:rgba(241,101,107,.16);mix-blend-mode:screen}
+.vx-vinheta{background:linear-gradient(90deg,rgba(15,14,13,.82),rgba(15,14,13,0) 70%),linear-gradient(0deg,rgba(15,14,13,.7),rgba(15,14,13,0) 45%)}
+/* 3 · palavra gigante (Marcellus). --vx-tam, --vx-x, --vx-y; vertical: classe .vx-vertical */
+.vx-palavra{position:absolute;left:var(--vx-x,0);top:var(--vx-y,0);font:400 var(--vx-tam,300px)/.8 Marcellus,Georgia,serif;letter-spacing:-.04em;white-space:nowrap;color:var(--vx-palavra-cor,var(--vx-papel));z-index:var(--vx-z,1)}
+.vx-palavra.vx-vertical{transform-origin:left top;transform:rotate(-90deg)}
+.vx-palavra-frente{clip-path:var(--vx-recorte-frente,polygon(0 70%,40% 70%,40% 100%,0 100%));z-index:5} /* cópia à frente da figura; use só em faixa que não cubra rosto */
+/* 4 · arco / cápsula (foto dentro) */
+.vx-arco{position:absolute;left:var(--vx-x);top:var(--vx-y);width:var(--vx-w-arco,504px);height:var(--vx-h-arco,770px);border-radius:calc(var(--vx-w-arco,504px)/2) calc(var(--vx-w-arco,504px)/2) 0 0;overflow:hidden;z-index:0}
+/* 5 · faixa diagonal (recorte em paralelogramo) */
+.vx-faixa{position:absolute;overflow:hidden;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);left:var(--vx-x);top:var(--vx-y);width:var(--vx-w-faixa);height:var(--vx-h-faixa)}
+/* 6 · vidro fosco: blur 14, borda 1px a 28%, rosto SEMPRE livre */
+.vx-vidro{position:absolute;left:var(--vx-x);top:var(--vx-y);width:var(--vx-w-vidro,330px);padding:24px 26px;backdrop-filter:blur(14px) saturate(1.1);background:rgba(243,241,236,.10);border:1px solid rgba(243,241,236,.28);border-radius:var(--vx-raio,0);z-index:6}
+.vx-vidro h2{font:400 28px/32px Marcellus,Georgia,serif;letter-spacing:-.03em;color:#fff}
+/* 7 · figura recortada (WebP com alfa). Posição calculada por vx-figura.js a partir de bbox.json */
+.vx-figura{position:absolute;filter:contrast(1.05) saturate(1.04) drop-shadow(0 26px 34px rgba(0,0,0,.5));z-index:var(--vx-z,3)}
+.vx-figura.vx-claro{filter:contrast(1.05) saturate(1.04) drop-shadow(0 14px 22px rgba(0,0,0,.28))}
+.vx-espelho{transform:scaleX(-1)}
+/* 8 · névoa e grão */
+.vx-neblina{filter:blur(24px);mix-blend-mode:screen;z-index:4;background:radial-gradient(70% 20% at 50% 100%,rgba(255,235,230,.35),transparent 70%)}
+.vx-grao{z-index:9;pointer-events:none;mix-blend-mode:overlay;opacity:var(--vx-grao-op);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.1'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* 9 · assinatura vertical pequena (somente texto já aprovado, ex.: nome) */
+.vx-assinatura{position:absolute;font:400 12px/1 Geist;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;z-index:6;color:rgba(243,241,236,.7)}
+.vx-assinatura.vx-v{writing-mode:vertical-rl}
