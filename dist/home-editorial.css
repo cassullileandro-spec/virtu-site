@@ -609,3 +609,40 @@ body.home-editorial .ed-journeys>h2.display{font-size:clamp(34px,3.6vw,52px)!imp
  .ed-signature-marquee span{font-size:11vw;white-space:normal;padding-inline:24px}
  .ed-signature-name{top:14%}
 }
+
+/* ===== v3 · proposta e rodapé condensado ===== */
+body.home-editorial .editorial-home .ed-prop h2{font-size:clamp(40px,4.6vw,68px)!important;line-height:1.08!important}
+.ed-prop :is(input,select){min-height:56px;margin-top:4px;padding:14px 0 10px;border-bottom-color:#f3f1ec99}
+.ed-prop button.ed-link{min-height:56px}
+body.home-editorial .site-footer.footer-v2{padding-block:56px 24px}
+body.home-editorial .footer-v2-brand{gap:48px}
+body.home-editorial .footer-v2-brand img{width:140px}
+body.home-editorial .footer-v2-brand h2{font-size:40px!important;line-height:46px!important;margin-bottom:16px}
+body.home-editorial .footer-v2-nav{margin-top:40px;gap:24px}
+body.home-editorial .footer-v2-nav>div{gap:8px}
+body.home-editorial .footer-v2-nav h3{margin-bottom:6px}
+body.home-editorial .footer-v2-bottom{margin-top:40px;padding-top:20px}
+@media(max-width:700px){
+ .ed-prop form{gap:14px}
+ .ed-prop label{font-size:12px;letter-spacing:.05em}
+ .ed-prop p.ed-form-note{font-size:14px!important;line-height:1.5!important}
+ .editorial-home .ed-prop{padding-block:56px}
+ .ed-prop .ed-wrap{gap:28px}
+ body.home-editorial .site-footer.footer-v2{padding-block:40px 20px}
+ body.home-editorial .footer-v2-brand{gap:20px}
+ body.home-editorial .footer-v2-brand h2{font-size:30px!important;line-height:36px!important;margin-bottom:10px}
+ body.home-editorial .footer-v2-nav{gap:20px 16px;margin-top:28px}
+ body.home-editorial .footer-v2-nav a,body.home-editorial .footer-v2-nav h3{font-size:14px!important;line-height:20px!important}
+ body.home-editorial .footer-v2-bottom{gap:12px;margin-top:28px}
+ .ed-journeys .journey summary{min-height:0;padding-block:14px}
+ .ed-journeys .journey-thumb.mobile-art-directed{width:56px;aspect-ratio:3/4}
+}
+
+/* ===== v3 · ritmo vertical (altura da página) ===== */
+@media(min-width:701px){
+ .editorial-home :is(.ed-video,.ed-viver,.ed-depo,.ed-eventos,.ed-formats,.ed-about,.ed-prop){padding-block:clamp(64px,5.2vw,84px)}
+ .ed-formats h2{margin-bottom:48px}
+}
+@media(min-width:1024px){.ed-signature{height:140svh}}
+@media(min-width:701px){.editorial-home .ed-about{padding:0}.ed-about .ed-wrap{padding-block:clamp(56px,5.6vw,80px)}}
+@media(min-width:1024px){.ed-signature{height:130svh}.ed-gal{gap:40px 32px}}
