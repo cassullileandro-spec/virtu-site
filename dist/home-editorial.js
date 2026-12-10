@@ -113,18 +113,27 @@
   home.querySelectorAll('[data-format]').forEach(link => link.addEventListener('click', () => {
     home.querySelector('#formato').value = link.dataset.format;
   }));
-  // Trilhos do celular: rotulam a região, entram no teclado só quando rolam de verdade e mostram o progresso.
+  // Trilhos do celular: rotulam a região, entram no teclado só quando rolam de verdade e mostram progresso e posição ("01 / 07").
   const rails = [...home.querySelectorAll('.ed-rail')].map(rail => {
+    const meta = document.createElement('div');
+    meta.className = 'ed-rail-meta';
+    meta.setAttribute('aria-hidden', 'true');
     const bar = document.createElement('div');
     bar.className = 'ed-rail-bar';
-    bar.setAttribute('aria-hidden', 'true');
     bar.append(document.createElement('i'));
-    rail.after(bar);
+    const counter = document.createElement('span');
+    counter.className = 'ed-rail-count';
+    meta.append(bar, counter);
+    rail.after(meta);
+    const pad = n => String(n).padStart(2, '0');
     const update = () => {
       const max = rail.scrollWidth - rail.clientWidth, scrolls = max > 4;
-      const thumb = bar.firstChild;
+      const thumb = bar.firstChild, kids = rail.children;
       thumb.style.width = (scrolls ? rail.clientWidth / rail.scrollWidth * 100 : 100) + '%';
       thumb.style.transform = `translateX(${scrolls ? rail.scrollLeft / max * (rail.scrollWidth / rail.clientWidth - 1) * 100 : 0}%)`;
+      const step = kids.length > 1 ? kids[1].offsetLeft - kids[0].offsetLeft : 0;
+      const index = scrolls && step ? Math.min(kids.length - 1, Math.round(rail.scrollLeft / step)) : 0;
+      counter.textContent = `${pad(index + 1)} / ${pad(kids.length)}`;
       if (scrolls) { rail.tabIndex = 0; rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', `${rail.dataset.rail} — deslize para ver mais`); }
       else { rail.removeAttribute('tabindex'); rail.removeAttribute('role'); rail.removeAttribute('aria-label'); }
     };
@@ -142,15 +151,12 @@
     const expanded = moreEvents.getAttribute('aria-expanded') !== 'true';
     moreEvents.setAttribute('aria-expanded', String(expanded));
     eventsGrid.classList.toggle('is-collapsed', !expanded);
+    if (expanded) [...eventsGrid.children].slice(6).forEach((card, i) => { card.classList.add('is-new'); card.style.animationDelay = `${i * 70}ms`; });
+    else [...eventsGrid.children].forEach(card => card.classList.remove('is-new'));
     moreEvents.textContent = expanded ? 'Mostrar menos álbuns' : 'Ver todos os 11 álbuns';
     if (!expanded) home.querySelector('#eventos').scrollIntoView({behavior:'instant'});
     window.ScrollTrigger?.refresh();
   });
-  const photoLoop = home.querySelector('.ed-photo-loop');
-  let loopVisible = false;
-  const syncLoop = () => photoLoop.classList.toggle('is-visible', loopVisible && !document.hidden);
-  new IntersectionObserver(([entry]) => { loopVisible = entry.isIntersecting; syncLoop(); }).observe(photoLoop);
-  document.addEventListener('visibilitychange', syncLoop);
 
   home.querySelector('#proposal-form').addEventListener('submit', event => {
     event.preventDefault();
@@ -173,10 +179,10 @@
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    home.querySelectorAll('.home-clients-heading, .ed-fcard').forEach(el => {
+    home.querySelectorAll('.home-clients-heading').forEach(el => {
       gsap.from(el, {y:24, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
     });
-    home.querySelectorAll('.ed-dv, .ed-pcard, .ed-mv, .ed-journeys summary').forEach(frame => {
+    home.querySelectorAll('.ed-journeys summary').forEach(frame => {
       gsap.from(frame, {y:20, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
     });
   });
