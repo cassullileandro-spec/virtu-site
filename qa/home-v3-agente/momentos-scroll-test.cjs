@@ -49,9 +49,11 @@ const log = (g, from, dir, got, expect, extra = '') => { const ok = got === expe
   const alignTop = async p => { await p.evaluate(() => { const s = document.querySelector('.mom-stage'); window.scrollTo({top: s.getBoundingClientRect().top + scrollY - 48, behavior: 'instant'}); }); await sleep(600); };
   const setChapter = async (p, k) => { await alignTop(p); await p.evaluate(k => document.querySelectorAll('.mom-marks button')[k - 1].click(), k); await sleep(1700); };
   const cdp = async p => p.createCDPSession();
-  const wheel = (c, dy) => c.send('Input.dispatchMouseEvent', {type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: dy});
-  const swipe = async (c, dir, n = 60, ms = 1200) => { for (let i = 0; i < n; i++) { await wheel(c, dir * Math.max(1, Math.round(120 * (1 - i / (n - 1))))); await sleep(ms / n); } };
-  const clicks = async (c, dir, n, gap) => { for (let i = 0; i < n; i++) { await wheel(c, dir * 100); await sleep(gap); } };
+  // Eventos de roda REAIS via CDP, disparados sem esperar a resposta de cada um (esperar deixa ~50–130 ms entre eventos no
+  // Chrome sem janela, bem mais lento que um trackpad de verdade); o espaçamento medido na página fica em ~17 ms.
+  const fire = async (c, evs, dir) => { const t0 = Date.now(), ps = []; for (const [t, dy] of evs) { const w = t - (Date.now() - t0); if (w > 0) await sleep(w); ps.push(c.send('Input.dispatchMouseEvent', {type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: dir * dy})); } await Promise.all(ps); };
+  const swipe = (c, dir, n = 60, ms = 1200) => fire(c, Array.from({length: n}, (_, i) => [i * ms / (n - 1), Math.max(1, Math.round(120 * (1 - i / (n - 1))))]), dir);
+  const clicks = (c, dir, n, gap) => fire(c, Array.from({length: n}, (_, i) => [i * gap, 100]), dir);
 
   // ---------------- desktop 1440 ----------------
   const p = await open({width: 1440, height: 900});
@@ -75,6 +77,53 @@ const log = (g, from, dir, got, expect, extra = '') => { const ok = got === expe
   await trials('trackpad inércia forte: 120 eventos 200→1 em 2,4 s', [1, -1], [2, 5], d => swipe(c, d, 120, 2400), 3000);
   { await setChapter(p, 1); await swipe(c, 1); await sleep(700); await swipe(c, 1); await sleep(1800);
     log('trackpad: 2 gestos separados (pausa 700 ms)', 1, 1, await cur(p) - 1, 2); }
+  // ---- v3e: perfis simulados de trackpad (eventos reais via CDP, ~17 ms entre eventos) ----
+  await p.evaluate(() => { window.__t0 = 0; window.__swapAt = null; window.__ts = []; addEventListener('wheel', e => window.__ts.push(e.timeStamp), {capture: true, passive: true}); new MutationObserver(() => { window.__swapAt = window.__swapAt || performance.now(); }).observe(document.querySelector('.mom-list'), {subtree: true, attributes: true, attributeFilter: ['class']}); });
+  const rnd = (a, b) => Math.round(a + Math.random() * (b - a));
+  const bell = (n, peak, ms, at = 0) => Array.from({length: n}, (_, i) => [at + i * ms / Math.max(1, n - 1), Math.max(1, Math.round(peak * Math.sin(Math.PI * (i + .5) / n)))]);
+  const decay = (n, from, ms, at = 0, noise = 0) => Array.from({length: n}, (_, i) => [at + i * ms / (n - 1), Math.max(1, Math.round(from * Math.pow(1 - i / n, 1.6) * (1 + noise * (Math.random() * 2 - 1))))]);
+  const ramp = (n, peak, ms, at = 0) => Array.from({length: n}, (_, i) => { const x = i / (n - 1), k = x < .1 ? x / .1 : Math.pow(1 - (x - .1) / .9, 1.6); return [at + x * ms, Math.max(1, Math.round(peak * k * (1 + .15 * (Math.random() * 2 - 1))))]; });
+  const tail = (n, ms, at, lo = 1, hi = 5) => Array.from({length: n}, (_, i) => [at + i * ms / (n - 1), rnd(lo, hi)]);
+  const synth = async (evs, dir) => { await p.evaluate(() => { window.__t0 = performance.now(); window.__swapAt = null; window.__ts = []; }); await fire(c, evs, dir); };
+  const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
+  const strace = async (name, dirs, ks, evsFn, expect = 1, wait = 1800) => {
+    if (ONLY && !ONLY.test(name)) return;
+    for (const dir of dirs) for (const k of ks) {
+      if ((dir > 0 && k === 7) || (dir < 0 && k === 1)) continue;
+      await setChapter(p, k); const before = await cur(p); await synth(evsFn(), dir); await sleep(wait); const after = await cur(p);
+      const lat = await p.evaluate(() => window.__swapAt ? Math.round(window.__swapAt - window.__t0) : -1);
+      const mg = await p.evaluate(() => Math.round(Math.max(0, ...window.__ts.slice(1).map((v, i) => v - window.__ts[i]))));
+      log(name, before, dir, Math.abs(after - before), expect, `(${expect ? 'troca ' + lat + ' ms após o 1º evento; ' : ''}maior intervalo entre eventos ${mg} ms)`);
+    }
+  };
+  const K = [2, 4, 6];
+  // (1) leve e curto
+  for (const [nm, fn] of [['8 ev, pico 25, 150 ms', () => bell(8, 25, 150)], ['10 ev, pico 12, 200 ms', () => bell(10, 12, 200)], ['12 ev, pico 6, 250 ms', () => bell(12, 6, 250)], ['15 ev, pico 4, 220 ms', () => bell(15, 4, 220)], ['9 ev, pico 8, 180 ms', () => bell(9, 8, 180)]]) await strace('LEVE ' + nm, [1, -1], K, fn);
+  // (2) médio
+  await strace('MÉDIO 25 ev, pico 60, 300 ms', [1, -1], K, () => bell(25, 60, 300));
+  await strace('MÉDIO 40 ev subida+queda, pico 90, 600 ms', [1, -1], K, () => ramp(40, 90, 600));
+  // (3) forte com inércia longa
+  await strace('FORTE 200 ev, pico 250, 3,2 s (inércia longa)', [1, -1], K, () => ramp(200, 250, 3200), 1, 3600);
+  await strace('FORTE 60 ev 120→1 em 1,2 s', [1, -1], K, () => decay(75, 120, 1200));
+  await strace('FORTE cauda 300 ev 400→1 em 5 s, ruído ±25%', [1, -1], [2, 5], () => decay(300, 400, 5000, 0, .25), 1, 3600);
+  await strace('FORTE arremesso 12 ev de 300 + cauda 2 s', [1, -1], [2, 5], () => [...bell(12, 300, 100), ...decay(120, 120, 2000, 140)], 1, 3600);
+  // (4) resto de inércia depois da troca: cauda de eventos pequenos (1–5 px) por ~1 s e toques residuais
+  await strace('RESTO: gesto médio + cauda 1–5 px por 1 s', [1, -1], K, () => [...bell(20, 90, 300), ...tail(60, 1000, 320)], 1, 2400);
+  await strace('RESTO: gesto forte + cauda 1–5 px por 1,5 s (esparsa, 40 ms)', [1, -1], K, () => [...decay(60, 120, 900), ...tail(40, 1500, 940)], 1, 2800);
+  await strace('RESTO: só toque residual (6 ev de 1–2 px)', [1, -1], K, () => tail(6, 120, 0, 1, 2), 0);
+  await strace('RESTO: 2 toques soltos de 5 px a 300 ms', [1, -1], K, () => [[0, 5], [300, 5]], 0);
+  // (5) dois gestos com pausa natural (pausa = depois do fim do 1º gesto)
+  for (const P of [400, 500, 600]) await strace(`DOIS gestos médios, pausa ${P} ms`, [1, -1], [3], () => [...bell(15, 40, 250), ...bell(15, 40, 250, 250 + P)], 2, 2200);
+  await strace('DOIS gestos fortes c/ inércia 700 ms, pausa 500 ms', [1, -1], [3], () => [...ramp(60, 150, 700), ...ramp(60, 150, 700, 1200)], 2, 2400);
+  // tempo mínimo entre duas trocas: gesto médio (250 ms), pausa P, gesto médio
+  const minGap = {};
+  for (const dir of ONLY ? [] : [1, -1]) for (const P of [100, 200, 250, 300, 350, 400, 450, 500]) {
+    await setChapter(p, 4); const before = await cur(p);
+    await synth([...bell(15, 40, 250), ...bell(15, 40, 250, 250 + P)], dir); await sleep(1800);
+    const key = dir > 0 ? '↓' : '↑'; (minGap[key] = minGap[key] || []).push([P, Math.abs(await cur(p) - before)]);
+  }
+  console.log('Pausa entre gestos médios (250 ms cada) → capítulos avançados:', JSON.stringify(minGap));
+  if (!ONLY) for (const key of Object.keys(minGap)) { const first = minGap[key].find(([, d]) => d === 2); rows.push({g: 'menor pausa entre dois gestos que ainda rende 2 trocas ' + key, from: 4, dir: key === '↓' ? 1 : -1, got: first ? first[0] : 'nenhuma', expect: '≤ 400 ms', ok: !!first && first[0] <= 400, extra: JSON.stringify(minGap[key])}); }
   for (const [name, key] of [['PageDown/PageUp', null], ['Seta ↓/↑', null], ['Espaço / Shift+Espaço', null]]) {
     for (const dir of [1, -1]) for (const k of [2, 5]) {
       await setChapter(p, k); const before = await cur(p);
@@ -110,7 +159,7 @@ const log = (g, from, dir, got, expect, extra = '') => { const ok = got === expe
   const stageAbs = await p.evaluate(() => document.querySelector('.mom-stage').getBoundingClientRect().top + scrollY);
   await p.evaluate(y => window.scrollTo({top: y, behavior: 'instant'}), stageAbs - 1100); await sleep(700);
   const rec = fn => frames ? record(p, fn.prefix, fn.run) : fn.run();
-  await rec({prefix: '1440-entrada-por-cima', run: async () => { await swipe(c, 1, 60, 1200); await sleep(1500); }});
+  await rec({prefix: '1440-entrada-por-cima', run: async () => { await fire(c, [...decay(60, 120, 1200), ...tail(60, 1000, 1230)], 1); await sleep(1500); }}); // rolagem com inércia + cauda de 1–5 px por 1 s, sem pausa
   g = await geo(p); const cc = await cur(p);
   log('entrada por cima (↓): palco alinha no cap. 01', 0, 1, cc === 1 && Math.abs(g.top - 48) <= 2 ? 'alinhado' : 'errado', 'alinhado', `(capítulo ${cc}, topo ${g.top}px)`);
   // desce até o 7º, sai, e volta por baixo

@@ -5,6 +5,31 @@
   const home = document.querySelector('.editorial-home');
   if (!home) return;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // ======================================================================================
+  // AJUSTE FINO DA ROLAGEM DOS "SETE MOMENTOS" — é só mexer nestes números (tempos em ms, distâncias em px).
+  // Mais "duro": suba LIMIAR_INTENCAO_PX e TRAVA_TROCA_MS. Mais "solto": desça os dois.
+  // ======================================================================================
+  const MOMENTOS = {
+    // --- o que conta como um gesto de verdade ---
+    LIMIAR_INTENCAO_PX: 16,      // quanto o dedo/roda precisa andar (soma de deltaY dentro da janela) para trocar UM momento. Menor = mais sensível
+    JANELA_INTENCAO_MS: 300,     // essa soma só vale se acontecer dentro deste tempo (gesto com velocidade; gotejar devagar não troca)
+    LIMITE_GESTO_FRACO_PX: 3,    // o gesto precisa ter pelo menos um evento deste tamanho; só eventos de 1–2 px é toque residual e não troca
+    PAUSA_FIM_GESTO_MS: 140,     // silêncio da roda/trackpad que encerra o gesto: o próximo evento já é um gesto novo
+    // --- depois da troca ---
+    TRAVA_TROCA_MS: 500,         // tempo mínimo entre duas trocas; tudo o que chega nesse tempo é descartado (recomendado 500–700)
+    LIMITE_CAUDA_INERCIA_PX: 4,  // delta igual ou abaixo disso é cauda de inércia: nunca troca e libera a retomada
+    RETOMADA_MIN_PX: 12,         // só um delta deste tamanho, depois que a inércia caiu, começa gesto novo sem pausa
+    REVERSAO_MIN_PX: 12,         // inversão de sentido com delta deste tamanho (ou mais) começa gesto novo sem pausa
+    // --- animação da troca ---
+    DURACAO_TROCA_MS: 420,       // número/texto que entra
+    DURACAO_SAIDA_MS: 280,       // número/texto que sai
+    ATRASO_ENTRADA_MS: 140,      // o novo entra este tempo depois do antigo começar a sair
+    DURACAO_FUNDO_MS: 500,       // fundo papel <-> vermelho no capítulo 04
+    DURACAO_LINHA_MS: 550,       // preenchimento da linha do tempo
+    // --- toque (tablet) e alinhamento ---
+    TOQUE_MIN_PX: 30,            // deslocamento mínimo de um toque para trocar um momento
+    ALINHAR_MIN_MS: 350, ALINHAR_MAX_MS: 800  // rolagem suave que encaixa o palco ao entrar
+  };
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
@@ -193,18 +218,31 @@
       // Palco sem pino: a seção tem a altura de uma tela. Quando o palco está alinhado, cada gesto
       // (roda, trackpad, teclas, toque) troca UM momento; nas pontas o gesto sai para a página, sem prender.
       momentos.classList.add('is-pinned');
+      stage.style.setProperty('--mom-bg-ms', MOMENTOS.DURACAO_FUNDO_MS + 'ms');
       const time = document.createElement('div');
       time.className = 'mom-time';
-      const track = Object.assign(document.createElement('i'), {className: 'mom-track'});
-      const fill = Object.assign(document.createElement('i'), {className: 'mom-fill'});
       const marks = Object.assign(document.createElement('div'), {className: 'mom-marks'});
-      track.setAttribute('aria-hidden', 'true'); fill.setAttribute('aria-hidden', 'true');
-      time.append(track, fill, marks);
+      time.append(marks);
       stage.append(time);
       const buttons = buildButtons(marks);
+      // linha só ENTRE os números: um trecho por intervalo, que enche proporcionalmente
+      const segs = buttons.slice(0, -1).map((button, k) => {
+        const seg = document.createElement('i');
+        seg.className = 'mom-seg-line'; seg.setAttribute('aria-hidden', 'true');
+        seg.append(document.createElement('i'));
+        button.after(seg);
+        return seg;
+      });
+      const progress = {p: 0};
+      const paint = () => segs.forEach((seg, k) => { seg.firstChild.style.transform = `scaleX(${clamp(progress.p - k, 0, 1)})`; });
+      const moveProgress = (i, instant) => {
+        gsap.killTweensOf(progress);
+        if (instant) { progress.p = i; paint(); return; }
+        gsap.to(progress, {p: i, duration: MOMENTOS.DURACAO_LINHA_MS / 1000, ease: 'power2.inOut', onUpdate: paint});
+      };
       let index = 0, engaged = false, busy = false, hijacking = false, busyTimer = 0, alignTween = null;
       let lastY = scrollY;
-      const mark = i => buttons.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      const mark = i => buttons.forEach((b, k) => { b.setAttribute('aria-current', String(k === i)); b.classList.toggle('is-past', k < i); });
       const sync = i => { stage.classList.toggle('is-red', chapters[i].classList.contains('is-turn')); mark(i); };
       const parts = c => [c.querySelector('.ed-n'), c.querySelector('h3'), c.querySelector('p')];
       const showInstant = i => {
@@ -212,7 +250,7 @@
         chapters.forEach(c => c.classList.remove('is-current', 'is-leaving'));
         gsap.set(chapters.flatMap(parts), {clearProps: 'all'});
         chapters[i].classList.add('is-current');
-        gsap.set(fill, {scaleX: i / LAST});
+        moveProgress(i, true);
         index = i; sync(i);
       };
       const show = (i, dir) => {
@@ -222,16 +260,17 @@
         previous.classList.remove('is-current'); previous.classList.add('is-leaving');
         upcoming.classList.remove('is-leaving'); upcoming.classList.add('is-current');
         const [outN, outH, outP] = parts(previous), [inN, inH, inP] = parts(upcoming);
-        // sai primeiro, entra depois: os dois números nunca se sobrepõem
-        gsap.to(outN, {yPercent: -105 * dir, duration: .5, ease: 'power3.in', overwrite: true,
+        const o = MOMENTOS.DURACAO_SAIDA_MS / 1000, n = MOMENTOS.DURACAO_TROCA_MS / 1000, d = MOMENTOS.ATRASO_ENTRADA_MS / 1000;
+        // sai primeiro, entra logo depois: os dois números nunca se sobrepõem
+        gsap.to(outN, {yPercent: -105 * dir, duration: o, ease: 'power2.in', overwrite: true,
           onComplete: () => { previous.classList.remove('is-leaving'); gsap.set([outN, outH, outP], {clearProps: 'all'}); }});
-        gsap.to([outH, outP], {opacity: 0, duration: .25, overwrite: true});
-        gsap.fromTo(inN, {yPercent: 105 * dir}, {yPercent: 0, duration: .7, ease: 'expo.out', delay: .3, overwrite: true});
-        gsap.fromTo(inH, {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: .7, ease: 'power3.out', delay: .4, overwrite: true});
-        gsap.fromTo(inP, {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .6, ease: 'power3.out', delay: .5, overwrite: true});
-        gsap.to(fill, {scaleX: i / LAST, duration: .7, ease: 'power2.out', overwrite: true});
+        gsap.to([outH, outP], {opacity: 0, duration: o * .7, overwrite: true});
+        gsap.fromTo(inN, {yPercent: 105 * dir}, {yPercent: 0, duration: n, ease: 'expo.out', delay: o * .5 + d * .3, overwrite: true});
+        gsap.fromTo(inH, {y: 22, opacity: 0}, {y: 0, opacity: 1, duration: n, ease: 'power3.out', delay: o * .5 + d, overwrite: true});
+        gsap.fromTo(inP, {y: 14, opacity: 0}, {y: 0, opacity: 1, duration: n, ease: 'power3.out', delay: o * .5 + d + .06, overwrite: true});
+        moveProgress(i);
         index = i; sync(i);
-        busy = true; clearTimeout(busyTimer); busyTimer = setTimeout(() => { busy = false; }, 1000);
+        busy = true; clearTimeout(busyTimer); busyTimer = setTimeout(() => { busy = false; }, MOMENTOS.TRAVA_TROCA_MS);
       };
       const step = dir => show(clamp(index + dir, 0, LAST), dir);
       const stageTop = () => stage.getBoundingClientRect().top;
@@ -241,9 +280,9 @@
         if (hijacking) return;
         const distance = stageTop() - TOP;
         if (entryIndex !== undefined && entryIndex !== index) showInstant(entryIndex);
-        hijacking = true; engaged = false;
+        hijacking = true; engaged = false; consume();
         const y0 = scrollY, state = {v: 0};
-        alignTween = gsap.to(state, {v: 1, duration: clamp(Math.abs(distance) / 900, .35, .8), ease: 'power2.inOut',
+        alignTween = gsap.to(state, {v: 1, duration: clamp(Math.abs(distance) / 900, MOMENTOS.ALINHAR_MIN_MS / 1000, MOMENTOS.ALINHAR_MAX_MS / 1000), ease: 'power2.inOut',
           onUpdate: () => window.scrollTo({top: y0 + distance * state.v, behavior: 'instant'}),
           onComplete: () => { hijacking = false; engaged = true; lastY = scrollY; }});
       };
@@ -258,20 +297,41 @@
         else if (up && top < TOP - 2 && bottom > TOP + (innerHeight - TOP) * .4) align(LAST); // voltando por baixo, rolando para cima
       };
       // --- gesto de roda / trackpad ---
-      let lastT = 0, lastAbs = 0, lastSign = 0;
-      const isNewGesture = (t, dy) => {
+      // Máquina de estados: "ocioso" (esperando um gesto) -> troca UM momento -> "cauda" (o resto do mesmo gesto, a inércia
+      // do trackpad, é ignorado) -> volta a "ocioso" quando a roda silencia (PAUSA_FIM_GESTO_MS), quando o sentido inverte
+      // com delta forte ou quando a inércia já caiu (LIMITE_CAUDA_INERCIA_PX) e vem um delta de verdade (RETOMADA_MIN_PX).
+      const gesture = {t: 0, tail: false, sign: 0, settled: false, recent: []};
+      const consume = (sign) => { gesture.tail = true; gesture.sign = sign || gesture.sign; gesture.settled = false; gesture.recent = []; };
+      // devolve a direção (+1/-1) quando o gesto passou do limiar de intenção; 0 caso contrário
+      const feed = (t, dy) => {
         const abs = Math.abs(dy), sign = Math.sign(dy);
-        const fresh = t - lastT > 160 || sign !== lastSign || (abs >= 40 && abs > lastAbs * 2);
-        lastT = t; lastAbs = abs; lastSign = sign;
-        return fresh;
+        if (!abs) return 0;
+        if (t - gesture.t > MOMENTOS.PAUSA_FIM_GESTO_MS) { gesture.tail = false; gesture.recent = []; }
+        gesture.t = t;
+        if (gesture.tail) {
+          if (abs <= MOMENTOS.LIMITE_CAUDA_INERCIA_PX) gesture.settled = true;
+          const reversed = sign !== gesture.sign && abs >= MOMENTOS.REVERSAO_MIN_PX;
+          const resumed = gesture.settled && abs >= MOMENTOS.RETOMADA_MIN_PX;
+          if (!reversed && !resumed) return 0;
+          gesture.tail = false; gesture.recent = [];
+        }
+        if (gesture.recent.length && Math.sign(gesture.recent[gesture.recent.length - 1].dy) !== sign) gesture.recent = [];
+        gesture.recent.push({t, dy});
+        while (gesture.recent[0].t < t - MOMENTOS.JANELA_INTENCAO_MS) gesture.recent.shift();
+        const sum = gesture.recent.reduce((a, r) => a + r.dy, 0);
+        const peak = Math.max(...gesture.recent.map(r => Math.abs(r.dy)));
+        return Math.abs(sum) >= MOMENTOS.LIMIAR_INTENCAO_PX && peak >= MOMENTOS.LIMITE_GESTO_FRACO_PX ? sign : 0;
       };
       const onWheel = e => {
         if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        if (!engaged && !hijacking) return;
+        if (!engaged && !hijacking) { gesture.t = e.timeStamp; consume(Math.sign(e.deltaY)); return; } // rolagem anterior (e a inércia dela) não vira troca
         const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-        const fresh = isNewGesture(e.timeStamp, dy);
-        if (hijacking || busy || !fresh || Math.abs(dy) < 5) { e.preventDefault(); return; }
-        const dir = Math.sign(dy);
+        if (hijacking || busy) { // animação em curso: descarta tudo e trata o resto do gesto como cauda
+          gesture.t = e.timeStamp; consume(Math.sign(dy)); e.preventDefault(); return;
+        }
+        const dir = feed(e.timeStamp, dy);
+        if (!dir) { e.preventDefault(); return; }
+        consume(dir);
         if ((dir > 0 && index === LAST) || (dir < 0 && index === 0)) { release(); return; } // sai para a página
         e.preventDefault(); step(dir);
       };
@@ -297,7 +357,7 @@
       };
       // --- toque (tablet) ---
       let touch = null;
-      const onTouchStart = e => { touch = (engaged || hijacking) && e.touches.length === 1 ? {y: e.touches[0].clientY, t: e.timeStamp, dir: 0, exit: false} : null; };
+      const onTouchStart = e => { touch = (engaged || hijacking) && e.touches.length === 1 ? {y: e.touches[0].clientY, dir: 0, exit: false} : null; };
       const onTouchMove = e => {
         if (!touch) return;
         const dy = touch.y - e.touches[0].clientY;
@@ -310,7 +370,7 @@
         touch.last = dy;
       };
       const onTouchEnd = () => {
-        if (touch && !touch.exit && touch.dir && Math.abs(touch.last || 0) >= 40 && !busy && !hijacking) step(touch.dir);
+        if (touch && !touch.exit && touch.dir && Math.abs(touch.last || 0) >= MOMENTOS.TOQUE_MIN_PX && !busy && !hijacking) step(touch.dir);
         touch = null;
       };
       const goTo = i => {
@@ -331,10 +391,10 @@
         removeEventListener('scroll', onScroll); removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey);
         removeEventListener('touchstart', onTouchStart); removeEventListener('touchmove', onTouchMove); removeEventListener('touchend', onTouchEnd);
         clearTimeout(busyTimer); if (alignTween) alignTween.kill();
-        gsap.killTweensOf(fill);
+        gsap.killTweensOf(progress);
         time.remove();
         momentos.classList.remove('is-pinned');
-        stage.classList.remove('is-red');
+        stage.classList.remove('is-red'); stage.style.removeProperty('--mom-bg-ms');
         chapters.forEach(c => c.classList.remove('is-current', 'is-leaving'));
         gsap.set(chapters.flatMap(parts), {clearProps: 'all'});
       };

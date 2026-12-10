@@ -222,7 +222,7 @@
     const distance = () => Math.max(0, track.scrollWidth - window.innerWidth * .94);
     const tick = (_, delta) => {
       current += (target - current) * (1 - Math.exp(-delta / 200));
-      setX(-distance() * current);
+      setX((window.innerWidth - track.scrollWidth) / 2 + (.5 - current) * distance()); // centro do nome no centro do palco a meio da rolagem
       setScale(1 + .06 * current);
     };
     gsap.ticker.add(tick);
