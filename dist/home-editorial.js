@@ -18,6 +18,8 @@
     reducedPlayback = !userPaused;
     syncHero();
   });
+  // Native autoplay can start after the observer has already paused an off-screen film.
+  heroFilm.addEventListener('play', syncHero);
   motion.addEventListener('change', () => { reducedPlayback = false; syncHero(); });
   document.addEventListener('visibilitychange', syncHero);
   new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncHero(); }).observe(home.querySelector('.ed-opening'));
@@ -43,7 +45,7 @@
 
   const film = home.querySelector('.ed-film-frame video');
   const play = home.querySelector('.ed-play');
-  let manualFilm = false;
+  let manualFilm = false, previewPlayed = false;
   const syncFilmButton = () => {
     play.hidden = !film.paused && !film.muted;
     play.textContent = film.ended ? 'Assistir novamente ↗' : 'Assistir com som ↗';
@@ -54,11 +56,13 @@
     film.play().catch(() => { syncFilmButton(); film.focus(); });
   });
   ['play', 'pause', 'ended', 'volumechange'].forEach(type => film.addEventListener(type, syncFilmButton));
+  ['pointerdown', 'keydown'].forEach(type => film.addEventListener(type, () => { manualFilm = true; }));
   film.addEventListener('volumechange', () => { if (!film.muted && !film.paused) manualFilm = true; });
   film.addEventListener('play', () => { if (!film.muted) manualFilm = true; });
-  const filmVisibility = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) film.pause(); });
+  let previewFilm = () => {};
+  const filmVisibility = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) { film.pause(); previewPlayed = false; } else previewFilm(); });
   filmVisibility.observe(film);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) film.pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { film.pause(); previewPlayed = false; } else previewFilm(); });
   const videos = [...home.querySelectorAll('video:not(.ed-hero-film)')];
   videos.forEach(video => video.addEventListener('play', () => {
     videos.forEach(other => { if (other !== video) other.pause(); });
@@ -237,18 +241,19 @@
         ? {opacity:.45, stagger:.08, ease:'none', scrollTrigger:{trigger:heading, start:'top 90%', end:'bottom 70%', scrub:.5}}
         : {opacity:.2, y:12, duration:.65, stagger:{amount:.25}, ease:'power3.out', scrollTrigger:{trigger:heading, start:'top 92%', once:true}});
     });
-    let played = false;
-    const opening = gsap.timeline({scrollTrigger:{trigger:'.ed-laptop', start:'top 90%', end:'center 55%', scrub:1, onLeaveBack:() => film.pause()}, onUpdate:() => {
+    let opening;
+    previewFilm = () => {
       const bounds = film.getBoundingClientRect();
-      if (!played && !manualFilm && opening.progress() > .92 && bounds.bottom > 0 && bounds.top < innerHeight) {
-        played = true;
+      if (!previewPlayed && !manualFilm && !document.hidden && opening?.progress() > .92 && bounds.bottom > 0 && bounds.top < innerHeight) {
+        previewPlayed = true;
         film.muted = true;
         film.play().catch(() => { play.hidden = false; });
       }
-    }})
+    };
+    opening = gsap.timeline({scrollTrigger:{trigger:'.ed-laptop', start:'top 90%', end:'center 55%', scrub:1}, onUpdate:previewFilm})
       .fromTo('.ed-film-frame', {rotationX:24, '--screen-dark':.2}, {rotationX:0, '--screen-dark':0, ease:'none', duration:1})
       .fromTo('.ed-laptop-base', {scaleX:.94}, {scaleX:1, ease:'none', duration:1}, 0);
-    return () => { originals.forEach(([heading, html]) => { heading.innerHTML = html; }); film.pause(); };
+    return () => { previewFilm = () => {}; originals.forEach(([heading, html]) => { heading.innerHTML = html; }); film.pause(); };
   });
   const initialHash = location.hash;
   let navigated = false;
