@@ -145,81 +145,32 @@
   }
   reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) rows.forEach(r => { r.track.style.transform = ''; r.x = 0; }); });
 
-  /* ---------- A palestra (v3b): tela dividida, item ativo, painel que abre, push-in ---------- */
+  /* ---------- A palestra (v3c): painel que abre, push-in leve, pilares desenham a linha ---------- */
   const viver = home.querySelector('.ed-viver');
-  if (viver) {
+  if (viver && hasGsap) {
     const portrait = viver.querySelector('.ed-viver-portrait');
     const photo = viver.querySelector('.ed-viver-photo');
     const photoImg = photo.querySelector('img');
-    const items = [...viver.querySelectorAll('.ed-pcard, .ed-mv')];
-    const wide = matchMedia('(min-width: 1024px)');
-    const phone = matchMedia('(max-width: 700px)');
-    let queued = false;
-    const updateActive = () => {
-      queued = false;
-      if (!wide.matches || reduceMotion.matches) return;
-      const area = viver.getBoundingClientRect();
-      if (area.bottom < 0 || area.top > innerHeight) return;
-      const mid = innerHeight * .55;
-      let best = null, bestDistance = Infinity;
-      items.forEach(item => {
-        const box = item.getBoundingClientRect();
-        const distance = Math.abs(box.top + box.height / 2 - mid);
-        if (distance < bestDistance) { bestDistance = distance; best = item; }
+    const pillars = [...viver.querySelectorAll('.ed-pcard')];
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const open = gsap.timeline({scrollTrigger: {trigger: viver, start: 'top 85%', once: true},
+        onComplete: () => gsap.set(portrait, {clearProps: 'clipPath'})});
+      open.fromTo(portrait, {clipPath: 'inset(0% 0% 100% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out'}, 0)
+        .fromTo(photoImg, {scale: 1.1}, {scale: 1, duration: 1.8, ease: 'power3.out'}, 0);
+      gsap.from(viver.querySelector('.ed-vhead > p'), {y: 24, opacity: 0, duration: .8, ease: 'power3.out', delay: .3,
+        scrollTrigger: {trigger: viver.querySelector('.ed-vhead > p'), start: 'top 92%', once: true}});
+      pillars.forEach(pillar => {
+        gsap.from(pillar.querySelectorAll('h3, p'), {y: 16, opacity: 0, duration: .7, stagger: .08, ease: 'power3.out',
+          scrollTrigger: {trigger: pillar, start: 'top 88%', once: true, onEnter: () => pillar.classList.add('is-active')}});
       });
-      viver.classList.add('is-tracking');
-      items.forEach(item => item.classList.toggle('is-active', item === best));
-    };
-    const clearActive = () => {
-      if (wide.matches && !reduceMotion.matches) { updateActive(); return; }
-      viver.classList.remove('is-tracking');
-      items.forEach(item => item.classList.remove('is-active'));
-    };
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(updateActive); } }, {passive: true});
-    wide.addEventListener('change', clearActive);
-    reduceMotion.addEventListener('change', clearActive);
-    updateActive();
-
-    const rail = viver.querySelector('.ed-mv-rail');
-    const cards = [...viver.querySelectorAll('.ed-mv-rail .ed-mv')];
-    const railActive = () => {
-      if (!phone.matches || reduceMotion.matches || !rail) { viver.classList.remove('is-tracking-rail'); cards.forEach(c => c.classList.remove('is-active')); return; }
-      const start = rail.getBoundingClientRect().left + 24;
-      let best = null, bestDistance = Infinity;
-      cards.forEach(card => {
-        const distance = Math.abs(card.getBoundingClientRect().left - start);
-        if (distance < bestDistance) { bestDistance = distance; best = card; }
-      });
-      viver.classList.add('is-tracking-rail');
-      cards.forEach(card => card.classList.toggle('is-active', card === best));
-    };
-    if (rail) {
-      rail.addEventListener('scroll', railActive, {passive: true});
-      phone.addEventListener('change', railActive);
-      reduceMotion.addEventListener('change', railActive);
-      railActive();
-    }
-
-    if (hasGsap) {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const open = gsap.timeline({scrollTrigger: {trigger: viver, start: 'top 85%', once: true},
-          onComplete: () => gsap.set(portrait, {clearProps: 'clipPath'})});
-        open.fromTo(portrait, {clipPath: 'inset(0% 0% 100% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out'}, 0)
-          .fromTo(photoImg, {scale: 1.1}, {scale: 1, duration: 1.8, ease: 'power3.out'}, 0);
-        gsap.from(viver.querySelector('.ed-vhead > p'), {y: 24, opacity: 0, duration: .8, ease: 'power3.out', delay: .3,
-          scrollTrigger: {trigger: viver.querySelector('.ed-vhead > p'), start: 'top 92%', once: true}});
-        items.forEach(item => {
-          gsap.from(item.querySelectorAll('h3, p, .ed-n'), {y: 16, opacity: 0, duration: .7, stagger: .08, ease: 'power3.out',
-            scrollTrigger: {trigger: item, start: 'top 88%', once: true}});
-        });
-      });
-      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(photo, {scale: 1}, {scale: 1.07, ease: 'none', scrollTrigger: {trigger: viver, start: 'top top', end: 'bottom bottom', scrub: .8}});
-        gsap.fromTo('.ed-read i', {scaleY: 0}, {scaleY: 1, ease: 'none', scrollTrigger: {trigger: viver, start: 'top top', end: 'bottom bottom', scrub: .5}});
-      });
-    }
+      return () => pillars.forEach(pillar => pillar.classList.remove('is-active'));
+    });
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(photo, {scale: 1}, {scale: 1.06, ease: 'none', scrollTrigger: {trigger: viver, start: 'top bottom', end: 'bottom top', scrub: .8}});
+    });
   }
+
   /* ---------- Assinatura: legenda digitada (gesto 3) ---------- */
   const captionBox = home.querySelector('.ed-signature-caption');
   const captionEl = captionBox && captionBox.querySelector(':scope > span');
