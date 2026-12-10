@@ -105,6 +105,27 @@
   home.querySelectorAll('[data-format]').forEach(link => link.addEventListener('click', () => {
     home.querySelector('#formato').value = link.dataset.format;
   }));
+  // Trilhos do celular: rotulam a região, entram no teclado só quando rolam de verdade e mostram o progresso.
+  const rails = [...home.querySelectorAll('.ed-rail')].map(rail => {
+    const bar = document.createElement('div');
+    bar.className = 'ed-rail-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.append(document.createElement('i'));
+    rail.after(bar);
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth, scrolls = max > 4;
+      const thumb = bar.firstChild;
+      thumb.style.width = (scrolls ? rail.clientWidth / rail.scrollWidth * 100 : 100) + '%';
+      thumb.style.transform = `translateX(${scrolls ? rail.scrollLeft / max * (rail.scrollWidth / rail.clientWidth - 1) * 100 : 0}%)`;
+      if (scrolls) { rail.tabIndex = 0; rail.setAttribute('role', 'region'); rail.setAttribute('aria-label', `${rail.dataset.rail} — deslize para ver mais`); }
+      else { rail.removeAttribute('tabindex'); rail.removeAttribute('role'); rail.removeAttribute('aria-label'); }
+    };
+    rail.addEventListener('scroll', update, {passive:true});
+    return update;
+  });
+  const updateRails = () => rails.forEach(update => update());
+  addEventListener('resize', updateRails);
+  updateRails();
   const moreEvents = home.querySelector('.ed-more-events');
   const eventsGrid = home.querySelector('.ed-gal');
   moreEvents.hidden = false;

@@ -8,17 +8,19 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const puppeteer = require(process.env.PUPPETEER_MODULE || '/Users/leandrocassulli/.npm/_npx/0f94ee7615faf582/node_modules/puppeteer-core');
 
 const args = process.argv.slice(2);
-const out = path.resolve(args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--widths' && args[args.indexOf(a) - 1] !== '--steps' && args[args.indexOf(a) - 1] !== '--page' && args[args.indexOf(a) - 1] !== '--only' && args[args.indexOf(a) - 1] !== '--tag') || 'qa/home-v3-agente/prints');
+const out = path.resolve(args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--widths' && args[args.indexOf(a) - 1] !== '--steps' && args[args.indexOf(a) - 1] !== '--page' && args[args.indexOf(a) - 1] !== '--only' && args[args.indexOf(a) - 1] !== '--tag' && args[args.indexOf(a) - 1] !== '--at') || 'qa/home-v3-agente/prints');
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const reduced = args.includes('--reduced'), intro = args.includes('--intro');
 const widths = (opt('only') || opt('widths', '1440,1920,390,768')).split(',').map(Number);
 const stepsWanted = Number(opt('steps', 14));
+const atList = opt('at') ? opt('at').split(',').map(Number) : null; // posições de rolagem explícitas (px), ex.: --at 0,300,600
 const page = opt('page', 'index.html');
 const tag = opt('tag', '');
 const dist = path.resolve(process.env.DIST || path.join(__dirname, '../../dist'));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.woff2':'font/woff2','.json':'application/json'};
 
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/favicon.ico')) { res.statusCode = 204; return res.end(); }
   const file = path.join(dist, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
   if (!file.startsWith(dist) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.statusCode = 404; return res.end(); }
   const size = fs.statSync(file).size, type = types[path.extname(file)] || 'application/octet-stream', range = req.headers.range;
@@ -44,6 +46,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const mobile = width <= 820, height = width >= 1440 ? (width >= 1920 ? 1080 : 900) : (width === 390 ? 844 : 1024);
       const p = await browser.newPage();
       const errors = [];
+      p.on('response', r => { if (r.status() >= 400) errors.push('http ' + r.status() + ' ' + r.url().replace(/^https?:\/\/[^\/]+/, '')); });
       p.on('pageerror', e => errors.push('pageerror: ' + e.message));
       p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) errors.push('console: ' + m.text().slice(0, 200)); });
       await p.setViewport({width, height, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile});
@@ -63,7 +66,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const sections = await p.evaluate(() => [...document.querySelectorAll('main section, .ed-opening')].map(s => ({id: s.id || s.className.split(' ')[0], top: Math.round(s.getBoundingClientRect().top + scrollY), h: Math.round(s.getBoundingClientRect().height)})));
       // pontos de rolagem: uniformes, mais o início de cada seção principal
       const stops = new Set();
-      for (let i = 0; i < stepsWanted; i++) stops.add(Math.round((total - height) * i / (stepsWanted - 1)));
+      if (atList) atList.forEach(v => stops.add(Math.min(v, total - height)));
+      else for (let i = 0; i < stepsWanted; i++) stops.add(Math.round((total - height) * i / (stepsWanted - 1)));
       let n = 0;
       for (const y of [...stops].sort((a, b) => a - b)) {
         // rola aos poucos para o movimento por rolagem (scrub) acompanhar
