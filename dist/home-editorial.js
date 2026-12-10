@@ -186,7 +186,7 @@
       gsap.from(frame, {y:20, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
     });
   });
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
+  mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
     const track = signature.querySelector('.ed-signature-marquee');
     signature.classList.add('is-scroll-driven');
     const drift = gsap.to(track, {xPercent:-50, duration:40, ease:'none', repeat:-1, paused:true});
@@ -207,6 +207,30 @@
       gsap.ticker.remove(followScroll);
       signature.classList.remove('is-scroll-driven');
       syncSignature = () => {};
+    };
+  });
+  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+    const track = signature.querySelector('.ed-signature-marquee');
+    const scene = signature.querySelector('.ed-signature-scenes img');
+    const setX = gsap.quickSetter(track, 'x', 'px');
+    const setScale = gsap.quickSetter(scene, 'scale');
+    let target = 0, current = 0;
+    const trigger = ScrollTrigger.create({trigger:signature, start:'top top', end:'bottom bottom', onUpdate:self => {
+      if (!signature.classList.contains('is-paused')) target = self.progress;
+    }});
+    target = current = trigger.progress;
+    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth * .94);
+    const tick = (_, delta) => {
+      current += (target - current) * (1 - Math.exp(-delta / 200));
+      setX(-distance() * current);
+      setScale(1 + .06 * current);
+    };
+    gsap.ticker.add(tick);
+    tick(0, 1000);
+    return () => {
+      gsap.ticker.remove(tick);
+      trigger.kill();
+      gsap.set([track, scene], {clearProps:'transform'});
     };
   });
   mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {

@@ -74,7 +74,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         const cur = await p.evaluate(() => scrollY), steps = Math.max(1, Math.ceil(Math.abs(y - cur) / 300));
         for (let s = 1; s <= steps; s++) { await p.evaluate(v => scrollTo(0, v), Math.round(cur + (y - cur) * s / steps)); await sleep(40); }
         await sleep(reduced ? 350 : 900);
-        await p.screenshot({path: path.join(out, `${name}-${String(++n).padStart(2, '0')}-y${y}.png`)});
+        console.log("  parada", y); await p.screenshot({path: path.join(out, `${name}-${String(++n).padStart(2, '0')}-y${y}.png`)});
       }
       const imgs = await p.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth && i.getBoundingClientRect().width > 0).map(i => ({src: i.currentSrc.split('/').slice(-2).join('/'), nat: i.naturalWidth, shown: Math.round(i.getBoundingClientRect().width * devicePixelRatio)})).filter(i => i.shown > i.nat * 1.15).slice(0, 10));
       metrics.push({width, height, reduced, altura: total, estouroLateral: overflow, secoes: sections, imagensPequenasDemais: imgs, erros: errors});

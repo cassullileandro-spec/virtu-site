@@ -179,4 +179,64 @@
     names.append(track);
     names.classList.add('is-marquee');
   }
+
+  /* ---------- Assinatura: legenda digitada (gesto 3) ---------- */
+  const captionBox = home.querySelector('.ed-signature-caption');
+  const captionEl = captionBox && captionBox.querySelector(':scope > span');
+  if (captionEl) {
+    const captionText = captionEl.textContent.trim();
+    const readableCaption = document.createElement('span');
+    readableCaption.className = 'ed-sr';
+    readableCaption.textContent = captionText;
+    const typedCaption = document.createElement('span');
+    typedCaption.setAttribute('aria-hidden', 'true');
+    typedCaption.textContent = captionText;
+    captionEl.replaceChildren(readableCaption, typedCaption);
+    if (hasGsap) {
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const state = {n: captionText.length};
+        let done = false;
+        typedCaption.textContent = '';
+        const io = new IntersectionObserver(entries => {
+          if (!entries.some(e => e.isIntersecting) || done) return;
+          done = true;
+          io.disconnect();
+          state.n = 0;
+          captionBox.classList.add('is-typing');
+          gsap.to(state, {n: captionText.length, duration: captionText.length * .036, ease: 'none',
+            onUpdate: () => { typedCaption.textContent = captionText.slice(0, Math.round(state.n)); },
+            onComplete: () => { typedCaption.textContent = captionText; captionBox.classList.remove('is-typing'); }});
+        }, {threshold: .5});
+        io.observe(captionBox.closest('.ed-signature-stage'));
+        return () => { io.disconnect(); typedCaption.textContent = captionText; captionBox.classList.remove('is-typing'); };
+      });
+    }
+  }
+
+  /* ---------- Bio: primeiro parágrafo acende com a rolagem (gesto 2) ---------- */
+  const bioP = home.querySelector('.ed-about .ed-txt p');
+  if (bioP && hasGsap) {
+    const words = [];
+    const wrap = node => {
+      if (node.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement('span');
+          w.className = 'ed-lit';
+          w.textContent = part;
+          words.push(w);
+          frag.append(w);
+        });
+        node.replaceWith(frag);
+      } else if (node.childNodes) [...node.childNodes].forEach(wrap);
+    };
+    [...bioP.childNodes].forEach(wrap);
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const tween = gsap.fromTo(words, {opacity: .25}, {opacity: 1, ease: 'none', stagger: .08,
+        scrollTrigger: {trigger: bioP, start: 'top 85%', end: 'bottom 60%', scrub: .5}});
+      return () => { tween.scrollTrigger && tween.scrollTrigger.kill(); tween.kill(); gsap.set(words, {clearProps: 'opacity'}); };
+    });
+  }
 })();
