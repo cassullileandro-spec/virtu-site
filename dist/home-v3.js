@@ -171,6 +171,118 @@
     });
   }
 
+  /* ---------- Sete momentos (v3c): palco fixo conduzido pela rolagem; carrossel no celular ---------- */
+  const momentos = home.querySelector('.ed-momentos');
+  if (momentos && hasGsap) {
+    const stage = momentos.querySelector('.mom-stage');
+    const list = momentos.querySelector('.mom-list');
+    const chapters = [...list.querySelectorAll('.ed-mv')];
+    const label = i => `Momento ${chapters[i].querySelector('.ed-n').textContent.trim()}: ${chapters[i].querySelector('h3').textContent.trim()}`;
+    const buildButtons = (container) => chapters.map((chapter, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', label(i));
+      button.textContent = container.classList.contains('mom-marks') ? chapter.querySelector('.ed-n').textContent.trim() : '';
+      container.append(button);
+      return button;
+    });
+    const stepPx = () => {
+      const raw = getComputedStyle(momentos).getPropertyValue('--momentos-passo').trim() || '20svh';
+      const value = parseFloat(raw);
+      const px = /px$/.test(raw) ? value : value / 100 * window.innerHeight;
+      return Math.max(160, px);
+    };
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      momentos.classList.add('is-pinned');
+      const time = document.createElement('div');
+      time.className = 'mom-time';
+      const track = Object.assign(document.createElement('i'), {className: 'mom-track'});
+      const fill = Object.assign(document.createElement('i'), {className: 'mom-fill'});
+      const marks = Object.assign(document.createElement('div'), {className: 'mom-marks'});
+      track.setAttribute('aria-hidden', 'true'); fill.setAttribute('aria-hidden', 'true');
+      time.append(track, fill, marks);
+      stage.append(time);
+      const buttons = buildButtons(marks);
+      const setFill = gsap.quickSetter(fill, 'scaleX');
+      let current = 0;
+      const mark = index => buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
+      chapters[0].classList.add('is-current');
+      mark(0);
+      const goTo = (next, direction) => {
+        if (next === current) return;
+        const previous = chapters[current], upcoming = chapters[next];
+        chapters.forEach(c => { if (c !== previous) c.classList.remove('is-leaving'); });
+        previous.classList.remove('is-current'); previous.classList.add('is-leaving');
+        upcoming.classList.remove('is-leaving'); upcoming.classList.add('is-current');
+        stage.classList.toggle('is-red', upcoming.classList.contains('is-turn'));
+        const out = previous.querySelector('.ed-n'), incoming = upcoming.querySelector('.ed-n');
+        gsap.to(out, {yPercent: -110 * direction, duration: .7, ease: 'expo.inOut', overwrite: true, onComplete: () => previous.classList.remove('is-leaving')});
+        gsap.to(previous.querySelectorAll('h3, p'), {opacity: 0, duration: .25, overwrite: true});
+        gsap.fromTo(incoming, {yPercent: 110 * direction}, {yPercent: 0, duration: .8, ease: 'expo.out', delay: .1, overwrite: true});
+        gsap.fromTo(upcoming.querySelector('h3'), {y: 28, opacity: 0}, {y: 0, opacity: 1, duration: .7, ease: 'power3.out', delay: .15, overwrite: true});
+        gsap.fromTo(upcoming.querySelector('p'), {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .6, ease: 'power3.out', delay: .2, overwrite: true});
+        current = next;
+        mark(next);
+      };
+      const trigger = ScrollTrigger.create({
+        trigger: stage, start: 'top 48px', end: () => '+=' + Math.round(6 * stepPx()), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        snap: {snapTo: 1 / 6, duration: {min: .2, max: .6}, delay: .08, ease: 'power2.inOut'},
+        onUpdate: self => {
+          setFill(self.progress);
+          const index = Math.round(self.progress * 6);
+          if (index !== current) goTo(index, index > current ? 1 : -1);
+        }
+      });
+      buttons.forEach((button, i) => button.addEventListener('click', () => {
+        const top = trigger.start + (trigger.end - trigger.start) * i / 6;
+        window.scrollTo({top: Math.round(top), behavior: 'smooth'});
+      }));
+      return () => {
+        trigger.kill();
+        time.remove();
+        momentos.classList.remove('is-pinned');
+        stage.classList.remove('is-red');
+        chapters.forEach(c => c.classList.remove('is-current', 'is-leaving'));
+        gsap.set(chapters.flatMap(c => [c.querySelector('.ed-n'), c.querySelector('h3'), c.querySelector('p')]), {clearProps: 'all'});
+      };
+    });
+
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+      momentos.classList.add('is-carousel');
+      list.setAttribute('role', 'group');
+      list.setAttribute('aria-label', 'Sete momentos da experiência');
+      list.tabIndex = 0;
+      const seg = Object.assign(document.createElement('div'), {className: 'mom-seg'});
+      stage.append(seg);
+      const buttons = buildButtons(seg);
+      const mark = index => buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
+      const nearest = () => {
+        const start = list.getBoundingClientRect().left + 24;
+        let best = 0, bestDistance = Infinity;
+        chapters.forEach((chapter, i) => {
+          const distance = Math.abs(chapter.getBoundingClientRect().left - start);
+          if (distance < bestDistance) { bestDistance = distance; best = i; }
+        });
+        return best;
+      };
+      const onScroll = () => mark(nearest());
+      list.addEventListener('scroll', onScroll, {passive: true});
+      buttons.forEach((button, i) => button.addEventListener('click', () => list.scrollTo({left: chapters[i].offsetLeft - 24, behavior: 'smooth'})));
+      mark(0);
+      const entry = gsap.from(chapters[0], {x: 24, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: {trigger: list, start: 'top 88%', once: true}});
+      return () => {
+        list.removeEventListener('scroll', onScroll);
+        entry.scrollTrigger && entry.scrollTrigger.kill(); entry.kill();
+        gsap.set(chapters[0], {clearProps: 'all'});
+        seg.remove();
+        list.removeAttribute('role'); list.removeAttribute('aria-label'); list.removeAttribute('tabindex');
+        momentos.classList.remove('is-carousel');
+      };
+    });
+  }
+
   /* ---------- Assinatura: legenda digitada (gesto 3) ---------- */
   const captionBox = home.querySelector('.ed-signature-caption');
   const captionEl = captionBox && captionBox.querySelector(':scope > span');
