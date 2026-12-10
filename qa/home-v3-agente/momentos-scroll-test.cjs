@@ -88,7 +88,7 @@ const log = (g, from, dir, got, expect, extra = '') => { const ok = got === expe
   const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
   const strace = async (name, dirs, ks, evsFn, expect = 1, wait = 1800) => {
     if (ONLY && !ONLY.test(name)) return;
-    for (const dir of dirs) for (const k of ks) {
+    for (let rep = 0; rep < +(process.env.REP || 1); rep++) for (const dir of dirs) for (const k of ks) {
       if ((dir > 0 && k === 7) || (dir < 0 && k === 1)) continue;
       await setChapter(p, k); const before = await cur(p); await synth(evsFn(), dir); await sleep(wait); const after = await cur(p);
       const lat = await p.evaluate(() => window.__swapAt ? Math.round(window.__swapAt - window.__t0) : -1);
@@ -107,6 +107,13 @@ const log = (g, from, dir, got, expect, extra = '') => { const ok = got === expe
   await strace('FORTE 60 ev 120→1 em 1,2 s', [1, -1], K, () => decay(75, 120, 1200));
   await strace('FORTE cauda 300 ev 400→1 em 5 s, ruído ±25%', [1, -1], [2, 5], () => decay(300, 400, 5000, 0, .25), 1, 3600);
   await strace('FORTE arremesso 12 ev de 300 + cauda 2 s', [1, -1], [2, 5], () => [...bell(12, 300, 100), ...decay(120, 120, 2000, 140)], 1, 3600);
+  // (3b) v3e2: engasgos no MEIO da cauda de inércia (onde falhou): pausa X ms inserida em P% do gesto; e intervalos aleatórios
+  const gapAt = (evs, frac, ms) => { const i = Math.floor(evs.length * frac); return evs.map(([t, d], k) => [k >= i ? t + ms : t, d]); };
+  const jitter = (evs, lo, hi, stalls) => { let t = 0; const out = evs.map(([, d]) => { t += rnd(lo, hi); return [t, d]; }); for (const [frac, ms] of stalls) { const i = Math.floor(out.length * frac); for (let k = i; k < out.length; k++) out[k][0] += ms; } return out; };
+  for (const [nm, mk, n] of [['200 ev/3,2 s', () => ramp(200, 250, 3200), 200], ['cauda 300 ev/5 s', () => decay(300, 400, 5000, 0, .25), 300]]) {
+    for (const X of [400, 600, 800]) for (const P of [.1, .4, .7]) await strace(`ENGASGO ${nm}: ${X} ms em ${P * 100}%`, [1, -1], [3], () => gapAt(mk(), P, X), 1, 3600);
+    await strace(`ALEATÓRIO ${nm}: intervalos 5–40 ms + 2 engasgos 400–800 ms`, [1, -1], [3], () => jitter(mk(), 5, 40, [[.15 + Math.random() * .2, rnd(400, 800)], [.5 + Math.random() * .3, rnd(400, 800)]]), 1, 3800);
+  }
   // (4) resto de inércia depois da troca: cauda de eventos pequenos (1–5 px) por ~1 s e toques residuais
   await strace('RESTO: gesto médio + cauda 1–5 px por 1 s', [1, -1], K, () => [...bell(20, 90, 300), ...tail(60, 1000, 320)], 1, 2400);
   await strace('RESTO: gesto forte + cauda 1–5 px por 1,5 s (esparsa, 40 ms)', [1, -1], K, () => [...decay(60, 120, 900), ...tail(40, 1500, 940)], 1, 2800);

@@ -13,9 +13,11 @@
     // --- o que conta como um gesto de verdade ---
     LIMIAR_INTENCAO_PX: 16,      // quanto o dedo/roda precisa andar (soma de deltaY dentro da janela) para trocar UM momento. Menor = mais sensível
     JANELA_INTENCAO_MS: 300,     // essa soma só vale se acontecer dentro deste tempo (gesto com velocidade; gotejar devagar não troca)
-    LIMITE_GESTO_FRACO_PX: 3,    // o gesto precisa ter pelo menos um evento deste tamanho; só eventos de 1–2 px é toque residual e não troca
-    PAUSA_FIM_GESTO_MS: 140,     // silêncio da roda/trackpad que encerra o gesto: o próximo evento já é um gesto novo
-    // --- depois da troca ---
+    LIMITE_GESTO_FRACO_PX: 4,    // o gesto precisa ter pelo menos um evento deste tamanho; só eventos de 1–3 px é toque/cauda residual e não troca
+    PAUSA_FIM_GESTO_MS: 140,     // silêncio da roda/trackpad que encerra o gesto: o próximo evento já é um gesto novo (só se a inércia já zerou)
+    PAUSA_MAX_CAUDA_MS: 1500,    // mesmo com a inércia ainda alta, silêncio maior que isso encerra o gesto (engasgo do navegador x gesto novo)
+    INERCIA_MIN_EVENTOS: 4,      // só um gesto com pelo menos tantos eventos tem "inércia" que atravessa pausas; roda de mouse (poucos eventos, ou todos do mesmo tamanho) encerra na pausa
+    SALTO_RETOMADA: 1.8,         // depois de uma pausa, delta que sobe tantas vezes acima da cauda é gesto novo, não inércia    // --- depois da troca ---
     TRAVA_TROCA_MS: 500,         // tempo mínimo entre duas trocas; tudo o que chega nesse tempo é descartado (recomendado 500–700)
     LIMITE_CAUDA_INERCIA_PX: 4,  // delta igual ou abaixo disso é cauda de inércia: nunca troca e libera a retomada
     RETOMADA_MIN_PX: 12,         // só um delta deste tamanho, depois que a inércia caiu, começa gesto novo sem pausa
@@ -42,16 +44,6 @@
     line.classList.add('ed-line');
     line.append(inner);
   });
-  const chamada = home.querySelector('.ed-hero .ed-chamada');
-  const chamadaText = chamada.textContent.trim();
-  const typed = document.createElement('span');
-  typed.className = 'ed-typed';
-  typed.setAttribute('aria-hidden', 'true');
-  typed.textContent = chamadaText;
-  const readable = document.createElement('span');
-  readable.className = 'ed-sr';
-  readable.textContent = chamadaText;
-  chamada.replaceChildren(readable, typed);
   const numbers = [...home.querySelectorAll('.home-numbers dt')].map(label => {
     const original = label.textContent;
     const [, digits, suffix] = original.match(/^([\d.]+)(.*)$/);
@@ -74,23 +66,13 @@
       const lines = home.querySelectorAll('.ed-line-in');
       const mobile = matchMedia('(max-width: 700px)').matches;
       gsap.set(lines, {yPercent: 105});
-      gsap.set('.ed-hero .ed-label, .ed-hero .ed-talk', {opacity: 0, y: 14});
+      gsap.set('.ed-hero .ed-label', {opacity: 0, y: 14});
       gsap.set('.ed-hero .ed-rest > *', {opacity: 0, y: 18});
-      typed.textContent = '';
       gsap.set('.ed-passage', {yPercent: 100});
       numbers.forEach(n => { n.display.textContent = '0' + n.suffix; });
-      const state = {typing: 0};
-      const type = () => {
-        return gsap.to(state, {typing: chamadaText.length, duration: chamadaText.length * .028, ease: 'none',
-          onStart: () => typed.classList.add('is-typing'),
-          onUpdate: () => { typed.textContent = chamadaText.slice(0, Math.round(state.typing)); },
-          onComplete: () => { typed.classList.remove('is-typing'); typed.textContent = chamadaText; }});
-      };
       const entrance = gsap.timeline({paused: true, defaults: {ease: 'power3.out'}})
         .to('.ed-hero .ed-label', {opacity: 1, y: 0, duration: .7}, 0)
         .to(lines, {yPercent: 0, duration: .9, ease: 'power4.out', stagger: .12}, 0)
-        .to('.ed-hero .ed-talk', {opacity: 1, y: 0, duration: .7}, .45)
-        .add(type(), .7)
         .to('.ed-hero .ed-rest > *', {opacity: 1, y: 0, duration: .8, stagger: .2}, .9)
         .to('.ed-passage', {yPercent: 0, duration: .9, ease: 'expo.out'}, 1);
       numbers.forEach(n => {
@@ -112,10 +94,32 @@
       }
       return () => {
         entrance.kill();
-        gsap.set([lines, '.ed-hero .ed-label', '.ed-hero .ed-talk', '.ed-hero .ed-rest > *', '.ed-passage', typed], {clearProps: 'all'});
-        typed.textContent = chamadaText; typed.classList.remove('is-typing');
+        gsap.set([lines, '.ed-hero .ed-label', '.ed-hero .ed-rest > *', '.ed-passage'], {clearProps: 'all'});
         numbers.forEach(n => { n.display.textContent = (n.amount).toLocaleString('pt-BR') + n.suffix; });
       };
+    });
+  }
+
+  /* ---------- Rodapé (v3e): "Virtù" gigante; letras sobem ao entrar, nome sobe um pouco com a rolagem ---------- */
+  const footer = document.querySelector('.footer-v2');
+  const footerName = footer && footer.querySelector('.footer-v2-name .fn-word');
+  if (footerName && hasGsap) {
+    const FOOTER = {
+      LETRAS_SOBEM_PCT: 24,     // quanto as letras sobem ao entrar (% da altura da letra)
+      LETRAS_DURACAO_S: 1.0,    // duração da subida de cada letra
+      LETRAS_ATRASO_S: .08,     // atraso entre uma letra e a seguinte
+      NOME_PARALAXE_PCT: 6      // quanto o nome sobe, ligado à rolagem (% da altura)
+    };
+    const text = footerName.textContent;
+    footerName.replaceChildren(...[...text].map(ch => Object.assign(document.createElement('span'), {className: 'fn-l', textContent: ch})));
+    const letters = footerName.querySelectorAll('.fn-l');
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.set(letters, {yPercent: FOOTER.LETRAS_SOBEM_PCT, opacity: 0});
+      gsap.to(letters, {yPercent: 0, opacity: 1, duration: FOOTER.LETRAS_DURACAO_S, ease: 'power3.out', stagger: FOOTER.LETRAS_ATRASO_S,
+        scrollTrigger: {trigger: footer, start: 'top 75%', once: true}});
+      gsap.fromTo(footerName, {yPercent: FOOTER.NOME_PARALAXE_PCT}, {yPercent: 0, ease: 'none',
+        scrollTrigger: {trigger: footer, start: 'top bottom', end: 'bottom bottom', scrub: .6}});
+      return () => gsap.set([letters, footerName], {clearProps: 'all'});
     });
   }
 
@@ -298,23 +302,35 @@
       };
       // --- gesto de roda / trackpad ---
       // Máquina de estados: "ocioso" (esperando um gesto) -> troca UM momento -> "cauda" (o resto do mesmo gesto, a inércia
-      // do trackpad, é ignorado) -> volta a "ocioso" quando a roda silencia (PAUSA_FIM_GESTO_MS), quando o sentido inverte
-      // com delta forte ou quando a inércia já caiu (LIMITE_CAUDA_INERCIA_PX) e vem um delta de verdade (RETOMADA_MIN_PX).
-      const gesture = {t: 0, tail: false, sign: 0, settled: false, recent: []};
-      const consume = (sign) => { gesture.tail = true; gesture.sign = sign || gesture.sign; gesture.settled = false; gesture.recent = []; };
+      // do trackpad, é ignorado). A cauda só acaba quando: (a) a inércia zerou (um evento <= LIMITE_CAUDA_INERCIA_PX) e a
+      // roda silenciou (PAUSA_FIM_GESTO_MS) ou voltou a subir (RETOMADA_MIN_PX); (b) o sentido inverteu com delta forte;
+      // (c) a pausa passou de PAUSA_MAX_CAUDA_MS; ou (d) o delta saltou claramente (SALTO_RETOMADA x) acima da cauda.
+      // Pausa de tempo sozinha NÃO encerra uma inércia ainda alta (um engasgo do navegador/mouse no meio da cauda não vira gesto novo).
+      const gesture = {t: 0, tail: false, sign: 0, settled: false, recent: [], mags: [], n: 0};
+      const resetGesture = () => { gesture.tail = false; gesture.settled = false; gesture.recent = []; gesture.mags = []; gesture.n = 0; };
+      const note = abs => { // lembra os últimos tamanhos de delta e quantos eventos o gesto já teve
+        gesture.n++; gesture.mags.push(abs); if (gesture.mags.length > 5) gesture.mags.shift();
+        if (abs <= MOMENTOS.LIMITE_CAUDA_INERCIA_PX) gesture.settled = true;
+      };
+      const consume = sign => { gesture.tail = true; gesture.sign = sign || gesture.sign; gesture.settled = false; gesture.recent = []; };
+      // roda de mouse: deltas todos iguais e grandes (100, 100, 100...), sem decaimento: a pausa encerra o gesto normalmente
+      const wheelLike = () => gesture.mags.length >= 3 && gesture.mags.every(m => m === gesture.mags[0]) && gesture.mags[0] >= 20;
+      const tailAlive = (pause, abs, sign) => !gesture.settled && !wheelLike() && gesture.n >= MOMENTOS.INERCIA_MIN_EVENTOS && pause <= MOMENTOS.PAUSA_MAX_CAUDA_MS &&
+        sign === gesture.sign && abs <= Math.max(...gesture.mags) * MOMENTOS.SALTO_RETOMADA;
       // devolve a direção (+1/-1) quando o gesto passou do limiar de intenção; 0 caso contrário
       const feed = (t, dy) => {
         const abs = Math.abs(dy), sign = Math.sign(dy);
         if (!abs) return 0;
-        if (t - gesture.t > MOMENTOS.PAUSA_FIM_GESTO_MS) { gesture.tail = false; gesture.recent = []; }
+        const pause = t - gesture.t;
+        if (pause > MOMENTOS.PAUSA_FIM_GESTO_MS && !(gesture.tail && tailAlive(pause, abs, sign))) resetGesture();
         gesture.t = t;
         if (gesture.tail) {
-          if (abs <= MOMENTOS.LIMITE_CAUDA_INERCIA_PX) gesture.settled = true;
+          note(abs);
           const reversed = sign !== gesture.sign && abs >= MOMENTOS.REVERSAO_MIN_PX;
           const resumed = gesture.settled && abs >= MOMENTOS.RETOMADA_MIN_PX;
           if (!reversed && !resumed) return 0;
-          gesture.tail = false; gesture.recent = [];
-        }
+          resetGesture(); note(abs);
+        } else note(abs);
         if (gesture.recent.length && Math.sign(gesture.recent[gesture.recent.length - 1].dy) !== sign) gesture.recent = [];
         gesture.recent.push({t, dy});
         while (gesture.recent[0].t < t - MOMENTOS.JANELA_INTENCAO_MS) gesture.recent.shift();
@@ -322,13 +338,18 @@
         const peak = Math.max(...gesture.recent.map(r => Math.abs(r.dy)));
         return Math.abs(sum) >= MOMENTOS.LIMIAR_INTENCAO_PX && peak >= MOMENTOS.LIMITE_GESTO_FRACO_PX ? sign : 0;
       };
+      // evento descartado (animação, rolagem anterior): vira cauda, sem trocar
+      const swallow = (t, dy) => {
+        const pause = t - gesture.t;
+        if (pause > MOMENTOS.PAUSA_FIM_GESTO_MS && !(gesture.tail && tailAlive(pause, Math.abs(dy), Math.sign(dy)))) resetGesture();
+        gesture.t = t; note(Math.abs(dy)); consume(Math.sign(dy));
+        if (Math.abs(dy) <= MOMENTOS.LIMITE_CAUDA_INERCIA_PX) gesture.settled = true;
+      };
       const onWheel = e => {
         if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        if (!engaged && !hijacking) { gesture.t = e.timeStamp; consume(Math.sign(e.deltaY)); return; } // rolagem anterior (e a inércia dela) não vira troca
         const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-        if (hijacking || busy) { // animação em curso: descarta tudo e trata o resto do gesto como cauda
-          gesture.t = e.timeStamp; consume(Math.sign(dy)); e.preventDefault(); return;
-        }
+        if (!engaged && !hijacking) { swallow(e.timeStamp, dy); return; } // rolagem anterior (e a inércia dela) não vira troca
+        if (hijacking || busy) { swallow(e.timeStamp, dy); e.preventDefault(); return; } // animação em curso: descarta
         const dir = feed(e.timeStamp, dy);
         if (!dir) { e.preventDefault(); return; }
         consume(dir);

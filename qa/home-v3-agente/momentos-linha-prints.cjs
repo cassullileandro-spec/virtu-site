@@ -8,6 +8,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
 const b=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--no-sandbox']});
 for(const [w,h,mobile] of [[1440,900,false],[768,1024,true],[390,844,true]]){
+ if(process.env.ONLYW&&+process.env.ONLYW!==w)continue;
  const p=await b.newPage();await p.setViewport({width:w,height:h,isMobile:mobile,hasTouch:mobile});
  await p.goto(base+'/index.html',{waitUntil:'networkidle2',timeout:90000});await sleep(4800);
  const carousel=w<768;
@@ -16,8 +17,8 @@ for(const [w,h,mobile] of [[1440,900,false],[768,1024,true],[390,844,true]]){
   await p.evaluate((k,c)=>{if(c){const l=document.querySelector('.mom-list'),cd=document.querySelectorAll('.ed-mv')[k-1];l.scrollTo({left:l.scrollLeft+cd.getBoundingClientRect().left-l.getBoundingClientRect().left-24,behavior:'instant'})}else document.querySelectorAll('.mom-marks button')[k-1].click()},k,carousel);
   await sleep(2200);
   await p.screenshot({path:`${out}/${w}-linha-${tag}-${String(k).padStart(2,'0')}.png`});
-  const sel=carousel?'.mom-seg':'.mom-time';const box=await p.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:Math.max(0,r.x-24)+scrollX,y:Math.max(0,r.y-26)+scrollY,width:Math.min(innerWidth,r.width+48),height:r.height+52,scale:2}},sel);
-  await p.screenshot({path:`${out}/${w}-linha-${tag}-${String(k).padStart(2,'0')}-zoom.png`,clip:box});
+  const sel=carousel?'.mom-seg':'.mom-time';const box=await p.evaluate((s,mobile)=>{const r=document.querySelector(s).getBoundingClientRect();return {x:Math.max(0,r.x-24)+scrollX,y:Math.max(0,r.y-26)+scrollY,width:Math.min(innerWidth,r.width+48),height:r.height+52,scale:mobile?1:2}},sel,mobile);
+  await p.screenshot({path:`${out}/${w}-linha-${tag}-${String(k).padStart(2,'0')}-zoom.png`,clip:box,captureBeyondViewport:false});
  }
  await p.close()}
 await b.close();server.close()})();
