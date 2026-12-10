@@ -254,11 +254,11 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
   boot=doc.new_tag('script');boot.string=(P/'sources/home-intro-boot.js').read_text()
   doc.head.append(boot)
   for preload in doc.select('link[rel="preload"][as="image"]'):preload.decompose()
-  doc.head.append(parse('<link rel="stylesheet" href="home-editorial.css?v=20261210-17">').link)
+  doc.head.append(parse('<link rel="stylesheet" href="home-editorial.css?v=20261210-19">').link)
   doc.head.append(parse('<link rel="stylesheet" href="home-intro.css?v=20261209-3">').link)
   doc.head.append(parse('<script defer src="home-intro.js?v=20261209-4"></script>').script)
-  doc.head.append(parse('<script defer src="home-editorial.js?v=20261210-17"></script>').script)
-  doc.head.append(parse('<script defer src="home-v3.js?v=20261210-17"></script>').script)
+  doc.head.append(parse('<script defer src="home-editorial.js?v=20261210-19"></script>').script)
+  doc.head.append(parse('<script defer src="home-v3.js?v=20261210-19"></script>').script)
   doc.title.string='Veridiana Cavalheri — A Próxima Década · Virtù'
   doc.select_one('meta[name="description"]')['content']='Cultura, governança e liderança para empresas que decidem hoje quem serão na próxima década. Conheça a palestra de Veridiana Cavalheri.'
   for link in doc.select('a[href="#duvidas"]'):

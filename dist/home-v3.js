@@ -23,10 +23,14 @@
     RETOMADA_MIN_PX: 12,         // só um delta deste tamanho, depois que a inércia caiu, começa gesto novo sem pausa
     REVERSAO_MIN_PX: 12,         // inversão de sentido com delta deste tamanho (ou mais) começa gesto novo sem pausa
     // --- animação da troca ---
-    DURACAO_TROCA_MS: 420,       // número/texto que entra
-    DURACAO_SAIDA_MS: 280,       // número/texto que sai
-    ATRASO_ENTRADA_MS: 140,      // o novo entra este tempo depois do antigo começar a sair
-    DURACAO_FUNDO_MS: 500,       // fundo papel <-> vermelho no capítulo 04
+    DURACAO_DESLIZE_MS: 700,     // v3f-slides: tempo do slide lateral de um momento para o outro (cada slide traz o próprio fundo)
+    DESLOC_NUMERO_PCT: 22,       // parallax: o número gigante chega deslocado tanto (% da largura dele) e assenta; o texto vai mais devagar
+    DESLOC_TEXTO_PX: 90,         // parallax: o texto chega deslocado tantos px e assenta
+    DESLOC_SAIDA_PCT: 14,        // parallax: o número que sai anda tanto para trás (% da largura dele)
+    DURACAO_TROCA_MS: 420,       // (reserva da v3e) número/texto que entra
+    DURACAO_SAIDA_MS: 280,       // (reserva da v3e) número/texto que sai
+    ATRASO_ENTRADA_MS: 140,      // (reserva da v3e) o novo entra este tempo depois do antigo começar a sair
+    DURACAO_FUNDO_MS: 500,       // (reserva da v3e) fundo papel <-> vermelho
     DURACAO_LINHA_MS: 550,       // preenchimento da linha do tempo
     // --- toque (tablet) e alinhamento ---
     TOQUE_MIN_PX: 30,            // deslocamento mínimo de um toque para trocar um momento
@@ -222,9 +226,9 @@
       // Palco sem pino: a seção tem a altura de uma tela. Quando o palco está alinhado, cada gesto
       // (roda, trackpad, teclas, toque) troca UM momento; nas pontas o gesto sai para a página, sem prender.
       momentos.classList.add('is-pinned');
-      stage.style.setProperty('--mom-bg-ms', MOMENTOS.DURACAO_FUNDO_MS + 'ms');
       const time = document.createElement('div');
       time.className = 'mom-time';
+      const title = stage.querySelector('.ed-mom-title');
       const marks = Object.assign(document.createElement('div'), {className: 'mom-marks'});
       time.append(marks);
       stage.append(time);
@@ -247,15 +251,27 @@
       let index = 0, engaged = false, busy = false, hijacking = false, busyTimer = 0, alignTween = null;
       let lastY = scrollY;
       const mark = i => buttons.forEach((b, k) => { b.setAttribute('aria-current', String(k === i)); b.classList.toggle('is-past', k < i); });
-      const sync = i => { stage.classList.toggle('is-red', chapters[i].classList.contains('is-turn')); mark(i); };
+      const tones = chapters.map(c => c.dataset.tone);
+      const slideW = () => stage.clientWidth;
+      // título e linha do tempo ficam parados; a cor deles é a do slide que está passando por baixo do centro de cada um
+      const fixedEls = [title, time];
+      let centers = [0, 0];
+      const measure = () => { const base = stage.getBoundingClientRect().left; centers = fixedEls.map(el => { const r = el.getBoundingClientRect(); return r.left - base + r.width / 2; }); };
+      const paintTones = () => {
+        const x = -(gsap.getProperty(list, 'xPercent') || 0) / 100 * list.offsetWidth; // quanto a esteira já andou para a esquerda (px)
+        fixedEls.forEach((el, k) => { const at = clamp(Math.floor((centers[k] + x) / slideW()), 0, LAST); if (el.dataset.tone !== tones[at]) el.dataset.tone = tones[at]; });
+      };
+      const sync = i => { mark(i); };
       const parts = c => [c.querySelector('.ed-n'), c.querySelector('h3'), c.querySelector('p')];
+      const trackPct = i => -100 / chapters.length * i;
       const showInstant = i => {
-        gsap.killTweensOf(chapters.flatMap(parts));
+        gsap.killTweensOf(chapters.flatMap(parts)); gsap.killTweensOf(list);
         chapters.forEach(c => c.classList.remove('is-current', 'is-leaving'));
         gsap.set(chapters.flatMap(parts), {clearProps: 'all'});
+        gsap.set(list, {xPercent: trackPct(i)});
         chapters[i].classList.add('is-current');
         moveProgress(i, true);
-        index = i; sync(i);
+        index = i; sync(i); measure(); paintTones();
       };
       const show = (i, dir) => {
         if (i === index) return;
@@ -264,14 +280,15 @@
         previous.classList.remove('is-current'); previous.classList.add('is-leaving');
         upcoming.classList.remove('is-leaving'); upcoming.classList.add('is-current');
         const [outN, outH, outP] = parts(previous), [inN, inH, inP] = parts(upcoming);
-        const o = MOMENTOS.DURACAO_SAIDA_MS / 1000, n = MOMENTOS.DURACAO_TROCA_MS / 1000, d = MOMENTOS.ATRASO_ENTRADA_MS / 1000;
-        // sai primeiro, entra logo depois: os dois números nunca se sobrepõem
-        gsap.to(outN, {yPercent: -105 * dir, duration: o, ease: 'power2.in', overwrite: true,
+        const dur = MOMENTOS.DURACAO_DESLIZE_MS / 1000;
+        measure();
+        // a esteira desliza de lado; número e texto do slide que chega assentam em velocidades diferentes (parallax)
+        gsap.to(list, {xPercent: trackPct(i), duration: dur, ease: 'power3.inOut', overwrite: true, onUpdate: paintTones, onComplete: paintTones});
+        gsap.to(outN, {xPercent: -MOMENTOS.DESLOC_SAIDA_PCT * dir, duration: dur, ease: 'power3.inOut', overwrite: true,
           onComplete: () => { previous.classList.remove('is-leaving'); gsap.set([outN, outH, outP], {clearProps: 'all'}); }});
-        gsap.to([outH, outP], {opacity: 0, duration: o * .7, overwrite: true});
-        gsap.fromTo(inN, {yPercent: 105 * dir}, {yPercent: 0, duration: n, ease: 'expo.out', delay: o * .5 + d * .3, overwrite: true});
-        gsap.fromTo(inH, {y: 22, opacity: 0}, {y: 0, opacity: 1, duration: n, ease: 'power3.out', delay: o * .5 + d, overwrite: true});
-        gsap.fromTo(inP, {y: 14, opacity: 0}, {y: 0, opacity: 1, duration: n, ease: 'power3.out', delay: o * .5 + d + .06, overwrite: true});
+        gsap.to([outH, outP], {x: -MOMENTOS.DESLOC_TEXTO_PX * .4 * dir, duration: dur, ease: 'power3.inOut', overwrite: true});
+        gsap.fromTo(inN, {xPercent: MOMENTOS.DESLOC_NUMERO_PCT * dir}, {xPercent: 0, duration: dur, ease: 'power3.out', overwrite: true});
+        gsap.fromTo([inH, inP], {x: MOMENTOS.DESLOC_TEXTO_PX * dir}, {x: 0, duration: dur, ease: 'power3.out', overwrite: true, stagger: .04});
         moveProgress(i);
         index = i; sync(i);
         busy = true; clearTimeout(busyTimer); busyTimer = setTimeout(() => { busy = false; }, MOMENTOS.TRAVA_TROCA_MS);
@@ -406,18 +423,20 @@
       addEventListener('touchstart', onTouchStart, {passive: true});
       addEventListener('touchmove', onTouchMove, {passive: false});
       addEventListener('touchend', onTouchEnd, {passive: true});
+      const onResize = () => { gsap.killTweensOf(list); gsap.set(list, {xPercent: trackPct(index)}); measure(); paintTones(); };
+      addEventListener('resize', onResize);
       showInstant(0);
       onScroll();
       return () => {
         removeEventListener('scroll', onScroll); removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey);
         removeEventListener('touchstart', onTouchStart); removeEventListener('touchmove', onTouchMove); removeEventListener('touchend', onTouchEnd);
         clearTimeout(busyTimer); if (alignTween) alignTween.kill();
-        gsap.killTweensOf(progress);
-        time.remove();
+        gsap.killTweensOf(progress); gsap.killTweensOf(list);
+        time.remove(); title.removeAttribute('data-tone');
         momentos.classList.remove('is-pinned');
-        stage.classList.remove('is-red'); stage.style.removeProperty('--mom-bg-ms');
+        removeEventListener('resize', onResize);
         chapters.forEach(c => c.classList.remove('is-current', 'is-leaving'));
-        gsap.set(chapters.flatMap(parts), {clearProps: 'all'});
+        gsap.set(chapters.flatMap(parts), {clearProps: 'all'}); gsap.set(list, {clearProps: 'all'});
       };
     });
 
