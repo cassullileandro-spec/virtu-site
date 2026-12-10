@@ -1,0 +1,147 @@
+'use strict';
+// Home v3 · gestos de movimento da direção do Design (qa/home-v3-agente/DIRECAO-V3.md, seção 9).
+// Tudo respeita prefers-reduced-motion: sem animação, estado final.
+(() => {
+  const home = document.querySelector('.editorial-home');
+  if (!home) return;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Hero: linhas em máscara, subtítulo digitado, faixa de números ---------- */
+  const h1 = home.querySelector('.ed-hero h1');
+  h1.querySelectorAll(':scope > span').forEach(line => {
+    const inner = document.createElement('span');
+    inner.className = 'ed-line-in';
+    inner.append(...line.childNodes);
+    line.classList.add('ed-line');
+    line.append(inner);
+  });
+  const chamada = home.querySelector('.ed-hero .ed-chamada');
+  const chamadaText = chamada.textContent.trim();
+  const typed = document.createElement('span');
+  typed.className = 'ed-typed';
+  typed.setAttribute('aria-hidden', 'true');
+  typed.textContent = chamadaText;
+  const readable = document.createElement('span');
+  readable.className = 'ed-sr';
+  readable.textContent = chamadaText;
+  chamada.replaceChildren(readable, typed);
+  const numbers = [...home.querySelectorAll('.home-numbers dt')].map(label => {
+    const original = label.textContent;
+    const [, digits, suffix] = original.match(/^([\d.]+)(.*)$/);
+    const measure = document.createElement('span');
+    const display = document.createElement('span');
+    measure.className = 'ed-count-measure';
+    measure.textContent = original;
+    display.className = 'ed-count-display';
+    display.textContent = original;
+    measure.setAttribute('aria-hidden', 'true');
+    display.setAttribute('aria-hidden', 'true');
+    label.setAttribute('aria-label', original);
+    label.replaceChildren(measure, display);
+    return {display, suffix, amount: Number(digits.replaceAll('.', ''))};
+  });
+
+  if (hasGsap) {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const lines = home.querySelectorAll('.ed-line-in');
+      const mobile = matchMedia('(max-width: 700px)').matches;
+      gsap.set(lines, {yPercent: 105});
+      gsap.set('.ed-hero .ed-label, .ed-hero .ed-talk', {opacity: 0, y: 14});
+      gsap.set('.ed-hero .ed-rest > *', {opacity: 0, y: 18});
+      typed.textContent = '';
+      gsap.set('.ed-passage', {yPercent: 100});
+      numbers.forEach(n => { n.display.textContent = '0' + n.suffix; });
+      const state = {typing: 0};
+      const type = () => {
+        return gsap.to(state, {typing: chamadaText.length, duration: chamadaText.length * .028, ease: 'none',
+          onStart: () => typed.classList.add('is-typing'),
+          onUpdate: () => { typed.textContent = chamadaText.slice(0, Math.round(state.typing)); },
+          onComplete: () => { typed.classList.remove('is-typing'); typed.textContent = chamadaText; }});
+      };
+      const entrance = gsap.timeline({paused: true, defaults: {ease: 'power3.out'}})
+        .to('.ed-hero .ed-label', {opacity: 1, y: 0, duration: .7}, 0)
+        .to(lines, {yPercent: 0, duration: .9, ease: 'power4.out', stagger: .12}, 0)
+        .to('.ed-hero .ed-talk', {opacity: 1, y: 0, duration: .7}, .45)
+        .add(type(), .7)
+        .to('.ed-hero .ed-rest > *', {opacity: 1, y: 0, duration: .8, stagger: .2}, .9)
+        .to('.ed-passage', {yPercent: 0, duration: .9, ease: 'expo.out'}, 1);
+      numbers.forEach(n => {
+        const value = {v: 0};
+        entrance.to(value, {v: n.amount, duration: 1.8, ease: 'power2.out',
+          onUpdate: () => { n.display.textContent = Math.round(value.v).toLocaleString('pt-BR') + n.suffix; }}, 1.2);
+      });
+      const start = () => entrance.play();
+      if (document.documentElement.classList.contains('intro-pending')) document.addEventListener('virtu:intro-complete', start, {once: true});
+      else Promise.resolve(document.fonts.ready).then(start);
+      if (!mobile) {
+        // rolagem: vídeo cresce e desce um pouco, texto sobe e some; a faixa sai junto com a hero
+        gsap.timeline({scrollTrigger: {trigger: '.ed-hero', start: 'top top', end: 'bottom top', scrub: .7}})
+          .fromTo('.ed-hero-film', {scale: 1, y: 0}, {scale: 1.1, y: '6vh', ease: 'none', duration: 1}, 0)
+          .to('.ed-hero .ed-wrap', {y: '-10vh', ease: 'none', duration: .65}, 0)
+          .to('.ed-hero .ed-wrap', {opacity: 0, ease: 'none', duration: .65}, 0)
+          .to('.ed-opening-shade', {opacity: 1.15, ease: 'none', duration: 1}, 0)
+          .to('.ed-passage', {'--band-blur': '40px', ease: 'none', duration: 1}, 0);
+      }
+      return () => {
+        entrance.kill();
+        gsap.set([lines, '.ed-hero .ed-label', '.ed-hero .ed-talk', '.ed-hero .ed-rest > *', '.ed-passage', typed], {clearProps: 'all'});
+        typed.textContent = chamadaText; typed.classList.remove('is-typing');
+        numbers.forEach(n => { n.display.textContent = (n.amount).toLocaleString('pt-BR') + n.suffix; });
+      };
+    });
+  }
+
+  /* ---------- Faixa de fotos contínua, acoplada à velocidade da rolagem ---------- */
+  const strip = home.querySelector('.ed-strip');
+  const rowOne = strip.querySelector('.ed-strip-row');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileMatch = matchMedia('(max-width: 700px)');
+  const rows = [];
+  const buildRow = (row, dir) => {
+    const track = row.querySelector('.ed-strip-track');
+    const group = track.querySelector('.ed-strip-group');
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.append(copy);
+    return {row, track, group, x: 0, dir};
+  };
+  const buildStrip = () => {
+    // celular: segunda linha em sentido oposto, com as mesmas fotos começando em outro ponto
+    const second = rowOne.cloneNode(true);
+    second.classList.add('ed-strip-row-2');
+    const cards = [...second.querySelectorAll('.ed-strip-card')];
+    second.querySelector('.ed-strip-group').replaceChildren(...cards.slice(5), ...cards.slice(0, 5));
+    second.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
+    rowOne.after(second);
+    rows.push(buildRow(rowOne, 1), buildRow(second, -1));
+  };
+  buildStrip();
+  let stripVisible = false, smoothDir = 1, lastY = scrollY, speedBoost = 0;
+  new IntersectionObserver(([e]) => { stripVisible = e.isIntersecting; }, {rootMargin: '200px'}).observe(strip);
+  const tick = (time, delta) => {
+    const dt = Math.min(delta, 64) / 1000;
+    const y = scrollY, v = (y - lastY) / Math.max(dt, .001);
+    lastY = y;
+    if (!stripVisible || reduceMotion.matches) return;
+    speedBoost += (clamp(Math.abs(v) / 900, 0, 2.5) - speedBoost) * (1 - Math.exp(-dt / .12));
+    const want = Math.abs(v) > 40 ? Math.sign(v) : 1;
+    smoothDir += (want - smoothDir) * (1 - Math.exp(-dt / .12));
+    const pxPerSecond = 60 * (1 + speedBoost);
+    rows.forEach(r => {
+      if (r.row.classList.contains('ed-strip-row-2') && !mobileMatch.matches) return;
+      const loop = r.group.getBoundingClientRect().width || r.group.offsetWidth;
+      r.x = (r.x + (-r.dir) * smoothDir * pxPerSecond * dt) % loop;
+      r.track.style.transform = `translate3d(${r.x - (r.x > 0 ? loop : 0)}px,0,0)`;
+    });
+  };
+  if (hasGsap) gsap.ticker.add(tick);
+  else {
+    let last = performance.now();
+    const loop = now => { tick(now, now - last); last = now; requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) rows.forEach(r => { r.track.style.transform = ''; r.x = 0; }); });
+})();

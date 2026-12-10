@@ -165,48 +165,11 @@
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const entrance = gsap.timeline({paused:document.documentElement.classList.contains('intro-pending'), defaults:{ease:'power3.out'}})
-      .from('.ed-hero .ed-label', {opacity:0, y:12, duration:.7}, .1)
-      .from('.ed-hero h1 span', {y:24, opacity:0, duration:.85, stagger:.1}, .2)
-      .from('.ed-hero .ed-talk, .ed-hero .ed-chamada', {y:20, opacity:0, duration:.9, stagger:.12}, .65)
-      .from('.ed-hero .ed-rest', {y:24, opacity:0, duration:.7}, .7);
-    document.addEventListener('virtu:intro-complete', () => entrance.play(), {once:true});
     home.querySelectorAll('.home-clients-heading, .ed-fcard').forEach(el => {
       gsap.from(el, {y:24, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
     });
     home.querySelectorAll('.ed-dv, .ed-pcard, .ed-mv, .ed-journeys summary').forEach(frame => {
       gsap.from(frame, {y:20, opacity:0, duration:.65, ease:'power3.out', scrollTrigger:{trigger:frame, start:'top 92%', once:true}});
-    });
-  });
-  const counted = new WeakSet();
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const originals = [];
-    home.querySelectorAll('.home-numbers dt').forEach(label => {
-      if (counted.has(label)) return;
-      const original = label.textContent;
-      const [, digits, suffix] = original.match(/^([\d.]+)(.*)$/);
-      const amount = Number(digits.replaceAll('.', ''));
-      const value = {number:0};
-      const measure = document.createElement('span');
-      const display = document.createElement('span');
-      measure.className = 'ed-count-measure';
-      measure.textContent = original;
-      display.className = 'ed-count-display';
-      display.textContent = original;
-      measure.setAttribute('aria-hidden', 'true');
-      display.setAttribute('aria-hidden', 'true');
-      label.setAttribute('aria-label', original);
-      label.replaceChildren(measure, display);
-      originals.push([label, original]);
-      gsap.to(value, {number:amount, duration:1.35, ease:'power2.out',
-        scrollTrigger:{trigger:label, start:'top 94%', once:true},
-        onStart:() => counted.add(label),
-        onUpdate:() => { display.textContent = Math.round(value.number).toLocaleString('pt-BR') + suffix; }
-      });
-    });
-    return () => originals.forEach(([label, original]) => {
-      label.textContent = original;
-      label.removeAttribute('aria-label');
     });
   });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -231,12 +194,6 @@
       signature.classList.remove('is-scroll-driven');
       syncSignature = () => {};
     };
-  });
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.timeline({scrollTrigger:{trigger:'.ed-hero', start:'top top', end:'bottom top', scrub:.7}})
-      .fromTo('.ed-hero-film', {scale:1}, {scale:1.08, ease:'none', duration:1})
-      .to('.ed-passage-light', {opacity:1, ease:'none', duration:1}, 0);
-    gsap.from('.home-numbers', {y:24, ease:'none', scrollTrigger:{trigger:'.ed-passage', start:'top bottom', end:'top 75%', scrub:.6}});
   });
   mm.add('(min-width: 701px) and (prefers-reduced-motion: no-preference)', () => {
     gsap.fromTo('.ed-reading-line i', {scaleY:0}, {scaleY:1, ease:'none', scrollTrigger:{trigger:'.ed-viver-reading', start:'top 40%', end:'bottom 70%', scrub:.5}});

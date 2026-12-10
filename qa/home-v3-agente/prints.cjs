@@ -54,7 +54,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       if (!intro) await p.evaluateOnNewDocument(() => { try { sessionStorage.setItem('virtu:intro-seen', '1'); } catch {} });
       await p.goto(`${base}/${page}`, {waitUntil: 'networkidle2', timeout: 90000});
       await p.evaluate(() => document.fonts.ready);
-      await sleep(intro ? 600 : 1400);
+      await sleep(intro ? 600 : (reduced ? 900 : 4800)); // espera a entrada da hero terminar
       const name = `${width}${reduced ? '-reduzido' : ''}${tag ? '-' + tag : ''}`;
       if (intro) { // quadros da abertura
         for (const t of [0, 700, 1500, 2300, 3200, 4200]) { await sleep(t ? 0 : 0); await p.screenshot({path: path.join(out, `${name}-abertura-${String(t).padStart(4, '0')}.png`)}); await sleep(800); }
