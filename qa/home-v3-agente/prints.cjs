@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const puppeteer = require(process.env.PUPPETEER_MODULE || '/Users/leandrocassulli/.npm/_npx/0f94ee7615faf582/node_modules/puppeteer-core');
 
 const args = process.argv.slice(2);
-const out = path.resolve(args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--widths' && args[args.indexOf(a) - 1] !== '--steps' && args[args.indexOf(a) - 1] !== '--page' && args[args.indexOf(a) - 1] !== '--only' && args[args.indexOf(a) - 1] !== '--tag' && args[args.indexOf(a) - 1] !== '--at') || 'qa/home-v3-agente/prints');
+const out = path.resolve(args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--widths' && args[args.indexOf(a) - 1] !== '--steps' && args[args.indexOf(a) - 1] !== '--page' && args[args.indexOf(a) - 1] !== '--only' && args[args.indexOf(a) - 1] !== '--tag' && args[args.indexOf(a) - 1] !== '--at' && args[args.indexOf(a) - 1] !== '--sec' && args[args.indexOf(a) - 1] !== '--secn') || 'qa/home-v3-agente/prints');
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const reduced = args.includes('--reduced'), intro = args.includes('--intro');
 const widths = (opt('only') || opt('widths', '1440,1920,390,768')).split(',').map(Number);
@@ -66,7 +66,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const sections = await p.evaluate(() => [...document.querySelectorAll('main section, .ed-opening')].map(s => ({id: s.id || s.className.split(' ')[0], top: Math.round(s.getBoundingClientRect().top + scrollY), h: Math.round(s.getBoundingClientRect().height)})));
       // pontos de rolagem: uniformes, mais o início de cada seção principal
       const stops = new Set();
-      if (atList) atList.forEach(v => stops.add(Math.min(v, total - height)));
+      const secId = opt('sec');
+      if (secId) { // só uma seção, N pontos de rolagem entre o topo dela e o fim
+        const sec = sections.find(x => x.id === secId) || {top: 0, h: total}, n2 = Number(opt('secn', 6));
+        for (let i = 0; i < n2; i++) stops.add(Math.max(0, Math.min(Math.round(sec.top - 60 + (sec.h - height + 60) * i / (n2 - 1)), total - height)));
+      } else if (atList) atList.forEach(v => stops.add(Math.min(v, total - height)));
       else for (let i = 0; i < stepsWanted; i++) stops.add(Math.round((total - height) * i / (stepsWanted - 1)));
       let n = 0;
       for (const y of [...stops].sort((a, b) => a - b)) {

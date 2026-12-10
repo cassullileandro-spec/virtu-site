@@ -233,12 +233,9 @@
       gsap.set([track, scene], {clearProps:'transform'});
     };
   });
-  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-    gsap.fromTo('.ed-mv-line i', {scaleY:0}, {scaleY:1, ease:'none', scrollTrigger:{trigger:'.ed-mvs', start:'top 60%', end:'bottom 60%', scrub:.5}});
-  });
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const originals = [];
-    home.querySelectorAll('.ed-wrap h2, .ed-journeys > h2').forEach(heading => {
+    home.querySelectorAll('.ed-wrap h2, .ed-vhead h2, .ed-journeys > h2').forEach(heading => {
       originals.push([heading, heading.innerHTML]);
       const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
       const texts = [];
