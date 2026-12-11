@@ -255,7 +255,7 @@ for f in sorted((P/'sources/figma').glob('*.tsx')):
   doc.head.append(boot)
   for preload in doc.select('link[rel="preload"][as="image"]'):preload.decompose()
   doc.head.append(parse('<link rel="stylesheet" href="home-editorial.css?v=20261211-11">').link)
-  doc.head.append(parse('<link rel="stylesheet" href="home-secoes-vidro.css?v=20261211-24">').link)
+  doc.head.append(parse('<link rel="stylesheet" href="home-secoes-vidro.css?v=20261211-26">').link)
   doc.head.append(parse('<link rel="stylesheet" href="home-momentos-caixas.css?v=20261211-3">').link)
   doc.head.append(parse('<link rel="stylesheet" href="home-depoimentos-video.css?v=20261211-1">').link)
   doc.head.append(parse('<link rel="stylesheet" href="home-intro.css?v=20261209-3">').link)

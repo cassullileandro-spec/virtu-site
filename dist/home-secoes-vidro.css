@@ -157,3 +157,8 @@ body.home-editorial .ed-hero .ed-rest .ed-link:is(:hover,:focus-visible,:active)
 body.home-editorial .ed-hero .ed-rest .ed-link:is(:hover,:focus-visible,:active)::after{color:#fff}
 body.home-editorial .ed-hero .ed-rest .ed-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:700px){body.home-editorial .ed-hero .ed-rest .ed-link{min-height:48px}}
+
+/* 11) Faixa de título "Por onde sua empresa precisa começar?" removida (HTML guardado em sources/removido-home-faixa-jornadas.html):
+   as 5 seções grandes começam logo após "O que o seu público vai viver", sem padding/margem sobrando; #jornadas leva à 1ª seção. */
+body.home-editorial .ed-journeys.ed-vidro{padding-block:0!important;scroll-margin-top:9px}
+@media(max-width:767px){body.home-editorial .ed-journeys.ed-vidro{scroll-margin-top:-8px}}
