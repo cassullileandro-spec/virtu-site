@@ -719,8 +719,8 @@ body.home-editorial .home-clients-heading p{font-size:clamp(21px,2.4vw,35px)!imp
 @media(max-width:700px){body.home-editorial .home-clients-heading p{font-size:19px!important;max-width:330px}}
 
 /* ===== v3e · foto de palestra (real, P&B já aplicado no arquivo) na seção A palestra ===== */
-.ed-viver-portrait img{object-position:6% 12%}
-@media(max-width:700px){.ed-viver-portrait img{object-position:6% 22%}}
+.ed-viver-portrait img{object-position:50% 12%}
+@media(max-width:700px){.ed-viver-portrait img{object-position:50% 14%}}
 
 /* ===== v3e · rodapé: nome "Virtù" gigante, cortado na base (ideia própria; sem código de terceiros) ===== */
 body.home-editorial .site-footer.footer-v2{position:relative;overflow:hidden;background:#20201f;padding-block:88px 0}
@@ -745,3 +745,5 @@ body.home-editorial .footer-v2-name:focus-visible{outline:2px solid #f3f1ec;outl
  body.home-editorial .footer-v2-bottom>span:first-child{grid-column:1/-1}
  body.home-editorial .footer-v2-name{font-size:42vw;margin-top:28px}
 }
+@media(max-width:1023px){.ed-viver-cap{left:auto;right:24px;text-align:right}}
+@media(max-width:700px){.ed-viver-cap{top:16px}}
