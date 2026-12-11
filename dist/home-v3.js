@@ -162,7 +162,7 @@
     speedBoost += (clamp(Math.abs(v) / 900, 0, 2.5) - speedBoost) * (1 - Math.exp(-dt / .12));
     const want = Math.abs(v) > 40 ? Math.sign(v) : 1;
     smoothDir += (want - smoothDir) * (1 - Math.exp(-dt / .12));
-    const pxPerSecond = 60 * (1 + speedBoost);
+    const pxPerSecond = (mobileMatch.matches ? 33 : 60) * (1 + speedBoost); // celular: ~45% mais lento
     rows.forEach(r => {
       if (r.row.classList.contains('ed-strip-row-2') && !mobileMatch.matches) return;
       const loop = r.group.getBoundingClientRect().width || r.group.offsetWidth;

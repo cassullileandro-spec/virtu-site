@@ -10,10 +10,12 @@
     const paused = (motion.matches && !reducedPlayback) || userPaused || document.hidden || !heroVisible;
     if (paused) heroFilm.pause();
     else heroFilm.play().catch(() => {});
-    heroToggle.textContent = paused ? 'Reproduzir vídeo' : 'Pausar vídeo';
-    heroToggle.setAttribute('aria-pressed', String(paused));
+    if (heroToggle) { // o botão "Pausar vídeo" foi retirado da home; o vídeo segue tocando e respeita prefers-reduced-motion
+      heroToggle.textContent = paused ? 'Reproduzir vídeo' : 'Pausar vídeo';
+      heroToggle.setAttribute('aria-pressed', String(paused));
+    }
   };
-  heroToggle.addEventListener('click', () => {
+  if (heroToggle) heroToggle.addEventListener('click', () => {
     userPaused = !heroFilm.paused;
     reducedPlayback = !userPaused;
     syncHero();

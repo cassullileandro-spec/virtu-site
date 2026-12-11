@@ -10,27 +10,31 @@
   const typed = document.createElement('span');
   typed.className = 'ed-typed';
   typed.setAttribute('aria-hidden', 'true');
-  const sizer = document.createElement('span');
-  sizer.className = 'ed-typed-sz';
-  items.forEach(t => { const s = document.createElement('span'); s.textContent = t; sizer.append(s); });
+  // a palavra inteira reserva a largura (parte ainda não digitada fica invisível): centralizada, sem tremer, e a linha tem altura fixa
   const live = document.createElement('span');
   live.className = 'ed-typed-live';
-  typed.append(sizer, live);
+  const done = document.createElement('span');
+  done.className = 'ed-typed-done';
+  const rest = document.createElement('span');
+  rest.className = 'ed-typed-rest';
+  live.append(done, rest);
+  typed.append(live);
+  const show = () => { done.textContent = items[i].slice(0, n); rest.textContent = items[i].slice(n); };
   head.querySelector('h2').after(typed);
   head.classList.add('is-typing');
   let i = 0, n = items[0].length, mode = 'hold', timer = 0, visible = true, inView = true;
-  live.textContent = items[0];
+  show();
   const run = () => (visible && inView && !reduce.matches);
   const schedule = ms => { clearTimeout(timer); timer = setTimeout(step, ms); };
   function step() {
     if (!run()) return;
     if (mode === 'hold') { mode = 'erase'; schedule(0); return; }
     if (mode === 'erase') {
-      n -= 1; live.textContent = items[i].slice(0, n);
+      n -= 1; show();
       if (n <= 0) { i = (i + 1) % items.length; mode = 'type'; schedule(GAP); } else schedule(ERASE);
       return;
     }
-    n += 1; live.textContent = items[i].slice(0, n);
+    n += 1; show();
     if (n >= items[i].length) { mode = 'hold'; schedule(HOLD); } else schedule(TYPE);
   }
   const resume = () => { if (run()) schedule(mode === 'hold' ? HOLD : TYPE); else clearTimeout(timer); };
