@@ -64,3 +64,9 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
  .home-editorial .ed-vidro .vd-passage{position:relative;inset:auto;left:auto;right:auto;bottom:auto;top:auto}
  .ed-vidro .vd-vidro .button.vd-btn{min-height:48px}
 }
+
+/* Textos curtos que quebravam em duas linhas à toa (pedido do Leandro): ficam em uma linha, sem cortar. */
+.ed-fcard h3,.ed-mini b,.ed-hero .ed-rest .ed-link{white-space:nowrap}
+@media(max-width:1100px){.ed-hero .ed-rest .ed-link{gap:16px;padding-inline:20px}}
+@media(min-width:701px) and (max-width:1100px){body.home-editorial .ed-fcard h3{font-size:clamp(18px,2.6vw,21px)!important}.ed-mini b{font-size:22px}}
+@media(max-width:700px){body.home-editorial .ed-fcard h3{font-size:clamp(20px,6.4vw,25px)!important}}
