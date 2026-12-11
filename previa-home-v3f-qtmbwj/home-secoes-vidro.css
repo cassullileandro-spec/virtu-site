@@ -246,3 +246,34 @@ body.home-editorial :is(.ed-strip-card img,.ed-ev img,.ed-ev .ed-abre:hover img)
 body.home-editorial .ed-mom2{padding-block:clamp(64px,5.2vw,84px)!important}
 @media(max-width:700px){body.home-editorial .ed-mom2{padding-block:56px!important}}
 @media(max-width:700px){body.home-editorial .ed-about .ed-wrap{padding-block:0}} /* celular: só o padding da seção (56px), sem somar outros 64px */
+
+/* 19) Rodada do Leandro (Veri #66) */
+/* 19.1 Celular: as duas faixas de fotos coladas (sem espaço entre as faixas nem entre as fotos); velocidade menor está no JS (home-v3.js, ~45%). */
+@media(max-width:700px){
+ body.home-editorial .ed-strip .ed-strip-group{gap:0!important;padding-right:0!important}
+ body.home-editorial .ed-strip .ed-strip-row+.ed-strip-row{margin-top:0!important}
+ body.home-editorial .ed-strip .ed-strip-row,body.home-editorial .ed-strip .ed-strip-track{line-height:0;font-size:0}
+ body.home-editorial .ed-strip .ed-strip-card{display:block;margin:0}
+}
+/* 19.2 Assinatura: o ROSTO (eixo entre os olhos/nariz, 60% da largura do retrato 1024×1536) fica no centro horizontal da seção, desktop e celular.
+   O retrato e a faixa do nome atrás continuam alinhados entre si (só o retrato se desloca). */
+body.home-editorial .ed-signature .ed-signature-portrait{--face-x:.61;transform:translateX(calc(var(--face-x) * -100%))!important}
+@media(max-width:700px){body.home-editorial .ed-signature-pause{top:24px!important}}
+/* 19.3 Sete momentos: sem contorno nos cartões (fundo, ícone e hover seguem). */
+body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:hover{border:0!important;box-shadow:none}
+/* 19.4 Foto-cartão no celular/tablet: foto de borda a borda da tela (sem margem vermelha nas laterais); textos abaixo mantêm o respiro lateral. */
+@media(max-width:1023px){
+ body.home-editorial .ed-viver-portrait{margin-inline:0!important}
+ body.home-editorial .ed-viver-portrait::after{border-radius:0}
+ body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--head) + var(--pop)) 0 0 0)}
+}
+/* 19.5 "Liderança transformada em" numa linha; o setor digitado embaixo, em linha de altura fixa (não pula), centralizado como o resto da seção.
+   A palavra inteira reserva a largura (parte não digitada invisível), então não treme ao digitar. */
+.home-clients-heading.is-typing{flex-direction:column!important;align-items:center;gap:4px!important}
+.home-clients-heading.is-typing .ed-typed{display:block;width:100%;height:1.2em;line-height:1.2;text-align:center;white-space:nowrap}
+.ed-typed-live{position:static!important}
+.ed-typed-live::after{content:none!important}
+.ed-typed-rest{visibility:hidden}
+.ed-typed-done{position:relative}
+.ed-typed-done::after{content:'';position:absolute;left:100%;top:.2em;margin-left:2px;width:2px;height:.82em;background:currentColor;opacity:.7;animation:ed-cursor 1.1s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){.ed-typed-done::after{animation:none}}
