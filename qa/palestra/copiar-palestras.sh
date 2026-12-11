@@ -24,3 +24,21 @@ node qa/palestra/borrar-plateia.cjs "$PL" /tmp/plateia-borrada.png 1600 6
 cwebp -quiet -q 70 /tmp/plateia-borrada.png -o "$OUT/plateia-borrada-1600.webp"
 cwebp -quiet -q 70 -resize 800 0 /tmp/plateia-borrada.png -o "$OUT/plateia-borrada-800.webp"
 ls -la "$OUT"
+
+# ---- RODADA 2 (blocos internos; Design: direcao/palestras/rodada2/DIRECAO-RODADA2.md) ----
+R2=/Users/leandrocassulli/OpenBot/Shared/prints-virtu-lote1/direcao/palestras/rodada2/assets-finais
+if [ -d "$R2" ]; then
+  for pair in "recorte-cinco-faixas-terno-branco:cinco-faixas" "recorte-cinco-cultura-terno-branco:cinco-cultura" "recorte-cinco-convite-colete-bege:cinco-convite"; do
+    src="${pair%%:*}"; dst="${pair##*:}"
+    cp "$R2/$src.webp" "$OUT/$dst-full.webp"
+    cwebp -quiet -q 80 -alpha_q 90 -resize 600 0 "$OUT/$dst-full.webp" -o "$OUT/$dst-600.webp"
+  done
+  cp "$R2/recorte-eu-convite-vestido-vermelho.webp" "$OUT/eu-convite-full.webp"   # 571 px de largura: sem versão 600 (não ampliar)
+  # plateias SEMPRE pré-desfocadas (os originais têm rostos/marcas de terceiros e nunca vão para dist/); o CSS soma o blur do Design por cima
+  for pair in "plateia-de-costas-ORIGINAL-aplicar-blur-no-css:plateia-costas" "salao-luzes-celular-ORIGINAL-aplicar-blur-no-css:salao-luzes"; do
+    src="${pair%%:*}"; dst="${pair##*:}"
+    node qa/palestra/borrar-plateia.cjs "$R2/$src.jpg" /tmp/$dst.png 1200 8
+    cwebp -quiet -q 70 /tmp/$dst.png -o "$OUT/$dst-borrado-1200.webp"
+  done
+fi
+ls -la "$OUT"

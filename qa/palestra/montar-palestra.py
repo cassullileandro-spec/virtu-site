@@ -7,7 +7,7 @@ P = pathlib.Path(__file__).resolve().parents[2]
 T = json.loads((P / 'qa/palestra/texto-palestra.json').read_text())
 e = html.escape
 ARROW = '<span class="sb-arr" aria-hidden="true">↗</span>'
-V = '20261210-4'
+V = '20261210-9'
 
 # slot de foto por página (hero provisório = capa atual; o Design entrega a composição em Shared/prints-virtu-lote1/direcao/palestras/)
 PAG = {
@@ -51,30 +51,58 @@ def montar(slug):
 <div class="pl-paineis" aria-hidden="true">{paineis}</div>
 </section>'''
 
-    tese = f'''<section class="sb-sec pl-tese" id="proposta" aria-labelledby="tese-title"><div class="sb-wrap"><div class="sb-row">
+    ci2 = ''
+    if cfg['tema'] == 'cinco':
+        ci2 = ('\n<!-- SLOT-TESE (Cinco, rodada 2): faixa vermelha + fio grafite + busto recortado (decorativo). -->\n'
+               '<div class="pl2-ci2" aria-hidden="true"><div class="pl2-cena"><div class="pl2-f pl2-ci2-verm"></div><div class="pl2-f pl2-ci2-fio"></div>'
+               '<img class="pl2-fig pl2-ci2-fig" src="assets/palestra/cinco-cultura-600.webp" srcset="assets/palestra/cinco-cultura-600.webp 600w, assets/palestra/cinco-cultura-full.webp 814w" sizes="180px" width="814" height="2000" alt="" loading="lazy" decoding="async"></div></div>')
+    tese = f'''<section class="sb-sec pl-tese pl-tese--{cfg['tema']}" id="proposta" aria-labelledby="tese-title"><div class="sb-wrap"><div class="sb-row">
 <h2 id="tese-title">{lines(ts['h'])}</h2>
-<div class="sb-txt sb-txt--rule"><p class="pl-tese-p" data-rv>{e(ts['p'], quote=False)}</p></div></div></div></section>'''
+<div class="sb-txt sb-txt--rule"><p class="pl-tese-p" data-rv>{e(ts['p'], quote=False)}</p></div></div></div>{ci2}</section>'''
 
     its = ''.join(f'<li class="pl-it" data-rv-it><span class="pl-it-n" aria-hidden="true">{e(i["n"])}</span><div class="pl-it-tx"><h3>{e(i["h"], quote=False)}</h3><p>{e(i["p"], quote=False)}</p></div></li>' for i in tm['itens'])
+    # SLOTS TROCÁVEIS (rodada 2 do Design: direcao/palestras/rodada2/DIRECAO-RODADA2.md). Cada composição é um bloco .pl2-* com camadas absolutas;
+    # trocar a foto = trocar o arquivo em dist/assets/palestra/ (nomes em qa/palestra/copiar-palestras.sh) ou o background-image da camada .pl2-foto.
+    def foto(cls, url, extra=''):
+        return f'<div class="pl2-foto {cls}" style="background-image:url({url})"{extra}></div>'
     if cfg['midia'] == 'livro':
-        midia = f'<!-- SLOT-FOTO livro (EU): figure.pl-midia--livro (proporção 448×680, como no original). Trocar o <img>. -->\n<figure class="pl-midia pl-midia--livro"><img src="{tm["img"]["src"]}" alt="{e(tm["img"]["alt"])}" width="1024" height="1536" loading="lazy" decoding="async"></figure>'
+        midia = (f'<!-- SLOT-TEMAS (EU, rodada 2): arco com plateia desfocada + livro recortado (z0 fio, z1 arco/foto, z2 sombra, z3 livro). -->\n'
+                 f'<div class="pl-midia pl2-box pl2-eu1" role="img" aria-label="{e(tm["img"]["alt"])}"><div class="pl2-cena">'
+                 f'<div class="pl2-arco-fio"></div><div class="pl2-arco-foto">{foto("pl2-foto--eu1", "assets/palestra/plateia-borrada-1600.webp")}<div class="pl2-tint"></div><div class="pl2-brilho"></div><div class="pl2-deg"></div></div>'
+                 f'<div class="pl2-sombra"></div><img class="pl2-livro" src="assets/palestra/livro-400.webp" srcset="assets/palestra/livro-400.webp 400w, assets/palestra/livro-full.webp 625w" sizes="210px" width="625" height="1057" alt="" loading="lazy" decoding="async"></div></div>')
     else:
-        midia = f'<!-- SLOT-FOTO (Cinco dimensões): figure.pl-midia--foto (proporção 600×380, como no original). Trocar o <img>. -->\n<figure class="pl-midia pl-midia--foto"><img src="{tm["img"]["src"]}" alt="{e(tm["img"]["alt"])}" width="1200" height="760" loading="lazy" decoding="async"></figure>'
+        midia = (f'<!-- SLOT-TEMAS (Cinco, rodada 2): 3 faixas diagonais (plateia de costas | vermelho | salão) + figura cruzando (z0 faixas, z3 figura). -->\n'
+                 f'<div class="pl-midia pl2-box pl2-ci1" role="img" aria-label="{e(tm["img"]["alt"])}"><div class="pl2-cena">'
+                 f'<div class="pl2-f pl2-f1">{foto("pl2-foto--costas", "assets/palestra/plateia-costas-borrado-1200.webp")}<div class="pl2-tint"></div><div class="pl2-deg"></div></div>'
+                 f'<div class="pl2-f pl2-f2"></div>'
+                 f'<div class="pl2-f pl2-f3">{foto("pl2-foto--salao", "assets/palestra/salao-luzes-borrado-1200.webp")}<div class="pl2-tint"></div><div class="pl2-deg"></div></div>'
+                 f'<img class="pl2-fig pl2-ci1-fig" src="assets/palestra/cinco-faixas-600.webp" srcset="assets/palestra/cinco-faixas-600.webp 600w, assets/palestra/cinco-faixas-full.webp 805w" sizes="270px" width="805" height="1453" alt="" loading="lazy" decoding="async"></div></div>')
     temas = f'''<section class="sb-sec pl-temas pl-temas--{cfg['tema']}" id="temas" aria-labelledby="temas-title"><div class="sb-wrap"><div class="pl-temas-grid">
 <div class="pl-temas-cab"><h2 id="temas-title">{e(tm['h'], quote=False)}</h2>
 {midia}</div>
 <ol class="pl-its pl-its--{len(tm['itens'])}">{its}</ol></div></div></section>'''
 
+    ARCOS = '''<svg class="pl2-eu3" viewBox="0 0 300 305" aria-hidden="true" focusable="false"><path class="a1" d="M0 270V150A150 150 0 0 1 300 150V270"/><path class="a2" d="M36 270V179A114 114 0 0 1 264 179V270"/><path class="a3" d="M72 270V208A78 78 0 0 1 228 208V270Z"/><circle class="pt" cx="150" cy="270" r="35"/></svg>''' if cfg['tema'] == 'eu' else ''
     blocos = ''.join(f'<div class="pl-bl" data-rv><h3>{e(b["h"], quote=False)}</h3><p>{e(b["p"], quote=False)}</p></div>' for b in co['blocos'])
     cont = f'''<section class="sb-sec pl-cont" id="continua" aria-labelledby="cont-title"><div class="sb-wrap"><div class="sb-row">
-<h2 id="cont-title">{e(co['h'], quote=False)}</h2>
+<div class="pl-cont-cab"><h2 id="cont-title">{e(co['h'], quote=False)}</h2>{ARCOS}</div>
 <div class="pl-blocos">{blocos}</div></div></div></section>'''
 
+
+    if cfg['tema'] == 'eu':
+        cta_fig = ('<!-- SLOT-CTA (EU, rodada 2): arco papel + figura de vestido vermelho (z1 fio, z2 arco, z3 figura). Desktop: metade direita; ≤1000 px: abaixo do botão. -->\n'
+                   '<div class="pl2-cta-fig pl2-eu2" aria-hidden="true"><div class="pl2-cena"><div class="pl2-eu2-fio"></div><div class="pl2-eu2-arco"></div>'
+                   '<img class="pl2-fig pl2-eu2-fig" src="assets/palestra/eu-convite-full.webp" width="571" height="1654" alt="" loading="lazy" decoding="async"></div></div>')
+    else:
+        cta_fig = ('<!-- SLOT-CTA (Cinco, rodada 2): faixa de salão + fio rosa + figura de corpo inteiro. Desktop: metade direita; ≤1000 px: abaixo do botão. -->\n'
+                   '<div class="pl2-cta-fig pl2-ci3" aria-hidden="true"><div class="pl2-cena"><div class="pl2-f pl2-ci3-faixa">'+foto("pl2-foto--salao", "assets/palestra/salao-luzes-borrado-1200.webp")+'<div class="pl2-tint"></div><div class="pl2-deg"></div></div><div class="pl2-f pl2-ci3-fio"></div>'
+                   '<img class="pl2-fig pl2-ci3-fig" src="assets/palestra/cinco-convite-600.webp" srcset="assets/palestra/cinco-convite-600.webp 600w, assets/palestra/cinco-convite-full.webp 677w" sizes="240px" width="677" height="1804" alt="" loading="lazy" decoding="async"></div></div>')
     cta = f'''<section class="sb-sec pl-cta" id="contato" aria-labelledby="cta-title">
 <!-- SLOT-CTA (PALESTRA): fundo vermelho com luz; o Design pode entregar uma figura recortada/palavra gigante no estilo do convite D do Sobre. Colocar dentro de .pl-cta-cena (aria-hidden), à direita do texto. -->
 <div class="vx-cena pl-cta-cena" aria-hidden="true"><div class="vx-camada pl-cta-luz"></div><div class="vx-camada vx-grao"></div></div>
 <div class="sb-wrap pl-cta-txt"><h2 id="cta-title">{e(ct['h'], quote=False)}</h2><p data-rv>{e(ct['p'], quote=False)}</p>
-<a class="sb-btn sb-btn--paper" href="{ct['href']}"><span>{e(ct['btn'])}</span>{ARROW}</a></div></section>'''
+<a class="sb-btn sb-btn--paper" href="{ct['href']}"><span>{e(ct['btn'])}</span>{ARROW}</a></div>
+{cta_fig}</section>'''
 
     main = '<main id="conteudo" data-molde="palestra">\n' + '\n'.join([hero, tese, temas, cont, cta]) + '\n</main>'
 
