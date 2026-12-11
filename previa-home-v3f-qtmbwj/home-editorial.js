@@ -30,7 +30,8 @@
   const signature = home.querySelector('.ed-signature');
   const signatureToggle = home.querySelector('.ed-signature-pause');
   let syncSignature = () => {};
-  signatureToggle.addEventListener('click', () => {
+  // o botão "Pausar movimento" foi retirado da home; o nome segue animado e respeita prefers-reduced-motion (CSS)
+  if (signatureToggle) signatureToggle.addEventListener('click', () => {
     const paused = signature.classList.toggle('is-paused');
     signatureToggle.setAttribute('aria-pressed', String(paused));
     signatureToggle.textContent = paused ? 'Reproduzir movimento' : 'Pausar movimento';
