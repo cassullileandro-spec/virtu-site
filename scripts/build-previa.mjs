@@ -7,6 +7,8 @@
          node scripts/build-previa.mjs --check    (só conta os links navegáveis de cada página do dist/)
    Chaves OPCIONAIS (todas desligadas por padrão):
          --titulos-dourado[=todos|1,2,..]  destaque dos títulos vermelhos → dourado (ver bloco 15 de home-secoes-vidro.css)
+         --sem-whatsapp  desliga o envio do formulário "Solicitar proposta" (home: 5566996982504; internas: 5541999693214): o clique em enviar só mostra
+                         "Prévia: envio desativado." e nenhuma aba do WhatsApp abre (injeta previa-sem-whatsapp.js)
          --sem-gravado   remove "Meta V — Acesso gravado" da home: link do menu, link do rodapé e a opção do campo "interesse" do formulário */
 import {cpSync, rmSync, readdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {join, dirname} from 'node:path';
@@ -50,9 +52,19 @@ cpSync(src, out, {recursive: true});
 let total = 0;
 const arg = name => process.argv.find(a => a === name || a.startsWith(name + '='));
 const dourado = arg('--titulos-dourado');
+const semWhats = process.argv.includes('--sem-whatsapp');
 const semGravado = process.argv.includes('--sem-gravado');
 let removidos = 0;
 const gClasses = dourado ? (dourado.includes('=') ? dourado.split('=')[1].split(',').map(k => k === 'todos' ? 'g-dourado-todos' : `g-dourado-${k.trim()}`) : ['g-dourado-todos']) : [];
+if (semWhats) writeFileSync(join(out, 'previa-sem-whatsapp.js'), `/* PRÉVIA: formulários não enviam nada nem abrem WhatsApp. */
+document.addEventListener('submit', e => {
+  e.preventDefault(); e.stopImmediatePropagation();
+  const ok = document.querySelector('#ok');
+  if (ok) { ok.hidden = false; ok.textContent = 'Prévia: envio desativado.'; }
+}, true);
+const abrir = window.open;
+window.open = function (u, ...r) { return /wa\\.me|whatsapp/i.test(String(u)) ? null : abrir.call(this, u, ...r); };
+`);
 for (const f of pages) {
   const p = join(out, f);
   let {result, n} = transform(readFileSync(p, 'utf8'));
@@ -62,10 +74,12 @@ for (const f of pages) {
                    .replace(/<option>Meta V — Acesso gravado<\/option>/g, () => { removidos++; return ''; });
   }
   if (gClasses.length && f === 'index.html') result = result.replace(/<body\b([^>]*?)class="([^"]*)"/, (m, pre, c) => `<body${pre}class="${c} ${gClasses.join(' ')}"`);
-  writeFileSync(p, result.replace('</head>', '<style data-previa>a[data-previa]{cursor:default}</style></head>'));
+  const extra = semWhats ? '<script defer src="previa-sem-whatsapp.js"></script>' : '';
+  writeFileSync(p, result.replace('</head>', '<style data-previa>a[data-previa]{cursor:default}</style>' + extra + '</head>'));
   total += n;
   console.log(f.padEnd(34), n, 'links desativados');
 }
 console.log('TOTAL', total, '→', out);
+if (semWhats) console.log('--sem-whatsapp: ligado (previa-sem-whatsapp.js)');
 if (semGravado) console.log('--sem-gravado: itens removidos na home:', removidos);
 if (gClasses.length) console.log('títulos em dourado:', gClasses.join(' '));
