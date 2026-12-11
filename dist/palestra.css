@@ -246,16 +246,16 @@
 /* convites: figura na metade direita (EU: arco papel; Cinco: faixa de salão) */
 .pl2-cta-fig{position:absolute;right:0;top:0;bottom:0;width:min(640px,44vw);container-type:size;z-index:1;pointer-events:none;overflow:hidden}
 .pl2-cta-fig .pl2-cena{--u:calc(100cqw/640)}
-.pl2-eu2-fio{left:calc(92*var(--u));top:0;width:calc(440*var(--u));height:calc(760*var(--u));border:1.5px solid rgba(255,217,220,.55);border-radius:calc(220*var(--u)) calc(220*var(--u)) 0 0;z-index:1}
-.pl2-eu2-arco{left:calc(70*var(--u));top:calc(30*var(--u));width:calc(440*var(--u));height:calc(740*var(--u));background:linear-gradient(180deg,#f3f1ec 0,#ffd9dc 80%);border-radius:calc(220*var(--u)) calc(220*var(--u)) 0 0;z-index:2}
-.pl2-eu2-fig{left:calc(183*var(--u));bottom:calc(-28*var(--u));width:calc(183*var(--u));z-index:3;filter:drop-shadow(0 18px 22px rgba(60,10,14,.30))}
+.pl2-eu2-luz{inset:0;background:radial-gradient(55% 55% at 52% 50%,rgba(255,120,128,.34),transparent);z-index:0}
+.pl2-eu2-fio{left:calc(120*var(--u));top:calc(4*var(--u));width:calc(460*var(--u));height:calc(760*var(--u));border:1.5px solid rgba(255,217,220,.55);border-radius:calc(230*var(--u)) calc(230*var(--u)) 0 0;z-index:1}
+.pl2-eu2-foto{left:calc(84*var(--u));top:calc(24*var(--u));width:calc(460*var(--u));height:calc(740*var(--u));border-radius:calc(230*var(--u)) calc(230*var(--u)) 0 0;overflow:hidden;box-shadow:0 24px 40px rgba(60,10,14,.35);background-repeat:no-repeat;background-size:calc(897*var(--u)) auto;background-position:calc(-217*var(--u)) calc(-197*var(--u));z-index:2}
 .pl2-ci3-faixa{clip-path:polygon(6% 100%,46% 100%,94% 0,54% 0)}
 .pl2-ci3 .pl2-foto--salao{filter:blur(max(8px,calc(10*var(--u)))) brightness(1.1) saturate(1.2)}
 .pl2-ci3 .pl2-tint{opacity:.30}
 .pl2-ci3 .pl2-deg{background:linear-gradient(180deg,rgba(153,13,23,0) 40%,rgba(153,13,23,.7))}
 .pl2-ci3-fio{background:var(--sb-rosa);opacity:.9;clip-path:polygon(50% 100%,53% 100%,101% 0,98% 0)}
 .pl2-ci3-fig{left:calc(246*var(--u));bottom:calc(-38*var(--u));width:calc(233*var(--u));z-index:3;filter:drop-shadow(0 18px 22px rgba(60,10,14,.35))}
-.pl-cta-cena .pl-cta-luz{background:radial-gradient(60% 90% at 82% 30%,rgba(255,120,128,.44),rgba(153,13,23,0) 70%)}
+.pl-cinco .pl-cta-cena .pl-cta-luz{background:radial-gradient(60% 90% at 82% 30%,rgba(255,120,128,.44),rgba(153,13,23,0) 70%)}
 
 /* tablet e celular: composições seguem o desenho de 390 px */
 @media(max-width:1000px){
@@ -272,9 +272,9 @@
   .pl-cta{padding-bottom:0}
   .pl2-cta-fig{position:relative;right:auto;top:auto;bottom:auto;width:100%;max-width:480px;margin:48px auto 0;aspect-ratio:390/430;container-type:inline-size;z-index:1}
   .pl2-cta-fig .pl2-cena{--u:calc(100cqw/390)}
-  .pl2-eu2-fio{left:calc(44*var(--u));top:calc(30*var(--u));width:calc(300*var(--u));height:calc(400*var(--u));border-radius:calc(150*var(--u)) calc(150*var(--u)) 0 0}
-  .pl2-eu2-arco{left:calc(24*var(--u));top:calc(50*var(--u));width:calc(300*var(--u));height:calc(380*var(--u));border-radius:calc(150*var(--u)) calc(150*var(--u)) 0 0}
-  .pl2-eu2-fig{left:calc(112*var(--u));top:calc(110*var(--u));bottom:auto;width:calc(124*var(--u))}
+  .pl2-eu2{aspect-ratio:390/440}
+  .pl2-eu2-fio{left:calc(67*var(--u));top:calc(20*var(--u));width:calc(300*var(--u));height:calc(440*var(--u));border-radius:calc(150*var(--u)) calc(150*var(--u)) 0 0}
+  .pl2-eu2-foto{left:calc(44*var(--u));top:calc(40*var(--u));width:calc(300*var(--u));height:calc(420*var(--u));border-radius:calc(150*var(--u)) calc(150*var(--u)) 0 0;background-size:calc(585*var(--u)) auto;background-position:calc(-141*var(--u)) calc(-129*var(--u))}
   .pl2-ci3{aspect-ratio:390/470}
   .pl2-ci3-faixa{clip-path:polygon(calc(207*var(--u)) 0,calc(367*var(--u)) 0,calc(178*var(--u)) 100%,calc(25*var(--u)) 100%)}
   .pl2-cta-fig{overflow:visible}

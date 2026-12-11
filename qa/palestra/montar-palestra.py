@@ -7,7 +7,9 @@ P = pathlib.Path(__file__).resolve().parents[2]
 T = json.loads((P / 'qa/palestra/texto-palestra.json').read_text())
 e = html.escape
 ARROW = '<span class="sb-arr" aria-hidden="true">↗</span>'
-V = '20261210-9'
+V = '20261210-12'
+# EU-2 (convite da EU): versão REFEITA do Design = foto original inteira dentro do arco, sem recorte (o recorte anterior foi descartado). False = volta ao convite sem figura.
+EU_CONVITE_R2 = True
 
 # slot de foto por página (hero provisório = capa atual; o Design entrega a composição em Shared/prints-virtu-lote1/direcao/palestras/)
 PAG = {
@@ -89,10 +91,12 @@ def montar(slug):
 <div class="pl-blocos">{blocos}</div></div></div></section>'''
 
 
-    if cfg['tema'] == 'eu':
-        cta_fig = ('<!-- SLOT-CTA (EU, rodada 2): arco papel + figura de vestido vermelho (z1 fio, z2 arco, z3 figura). Desktop: metade direita; ≤1000 px: abaixo do botão. -->\n'
-                   '<div class="pl2-cta-fig pl2-eu2" aria-hidden="true"><div class="pl2-cena"><div class="pl2-eu2-fio"></div><div class="pl2-eu2-arco"></div>'
-                   '<img class="pl2-fig pl2-eu2-fig" src="assets/palestra/eu-convite-full.webp" width="571" height="1654" alt="" loading="lazy" decoding="async"></div></div>')
+    if cfg['tema'] == 'eu' and not EU_CONVITE_R2:
+        cta_fig = '<!-- SLOT-CTA (EU): sem figura (EU_CONVITE_R2 = False em qa/palestra/montar-palestra.py) -->'
+    elif cfg['tema'] == 'eu':
+        cta_fig = ('<!-- SLOT-CTA (EU, rodada 2 refeita): foto ORIGINAL inteira dentro do arco papel (sem recorte). Trocar a foto = trocar assets/palestra/eu-convite-foto.webp (ajustar background-size/position em palestra.css, .pl2-eu2-foto). Desktop: metade direita; ≤1000 px: abaixo do botão. -->\n'
+                   '<div class="pl2-cta-fig pl2-eu2" aria-hidden="true"><div class="pl2-cena"><div class="pl2-eu2-luz"></div><div class="pl2-eu2-fio"></div>'
+                   '<div class="pl2-eu2-foto" style="background-image:url(assets/palestra/eu-convite-foto.webp)"></div></div></div>')
     else:
         cta_fig = ('<!-- SLOT-CTA (Cinco, rodada 2): faixa de salão + fio rosa + figura de corpo inteiro. Desktop: metade direita; ≤1000 px: abaixo do botão. -->\n'
                    '<div class="pl2-cta-fig pl2-ci3" aria-hidden="true"><div class="pl2-cena"><div class="pl2-f pl2-ci3-faixa">'+foto("pl2-foto--salao", "assets/palestra/salao-luzes-borrado-1200.webp")+'<div class="pl2-tint"></div><div class="pl2-deg"></div></div><div class="pl2-f pl2-ci3-fio"></div>'

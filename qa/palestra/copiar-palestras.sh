@@ -33,7 +33,8 @@ if [ -d "$R2" ]; then
     cp "$R2/$src.webp" "$OUT/$dst-full.webp"
     cwebp -quiet -q 80 -alpha_q 90 -resize 600 0 "$OUT/$dst-full.webp" -o "$OUT/$dst-600.webp"
   done
-  cp "$R2/recorte-eu-convite-vestido-vermelho.webp" "$OUT/eu-convite-full.webp"   # 571 px de largura: sem versão 600 (não ampliar)
+  # EU-2 (convite da EU): foto ORIGINAL inteira dentro do arco, SEM recorte (versão refeita pelo Design); reduzida, nunca ampliada (1365 px de largura)
+  cwebp -quiet -q 82 "$R2/foto-eu-convite-ORIGINAL-1365x2048.jpg" -o "$OUT/eu-convite-foto.webp"
   # plateias SEMPRE pré-desfocadas (os originais têm rostos/marcas de terceiros e nunca vão para dist/); o CSS soma o blur do Design por cima
   for pair in "plateia-de-costas-ORIGINAL-aplicar-blur-no-css:plateia-costas" "salao-luzes-celular-ORIGINAL-aplicar-blur-no-css:salao-luzes"; do
     src="${pair%%:*}"; dst="${pair##*:}"
