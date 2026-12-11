@@ -185,8 +185,8 @@ for key,sections in DATA.items():
  for a in doc.select('a[href="index.html"]'):
   if a.find_parent('footer'):a['href']='index.html'
  _dest=P/'dist'/f'{key}.html'
- if _dest.exists() and 'data-molde="sobre"' in _dest.read_text(encoding='utf-8'):
-  print('Pulou',key,'(página autoral: molde SOBRE)');continue
+ if _dest.exists() and 'data-molde="' in _dest.read_text(encoding='utf-8'):
+  print('Pulou',key,'(página autoral: molde SOBRE ou PALESTRA)');continue
  (P/'dist'/f'{key}.html').write_text(finish_typography(str(doc)),encoding='utf-8')
 print('Generated',len(DATA),'internal pages from approved source')
 

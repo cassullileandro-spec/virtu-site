@@ -48,7 +48,10 @@ forma = f'''<section class="sb-sec sb-forma" id="forma" aria-labelledby="forma-t
 
 qt = e(' '.join(T['citacao']), quote=False)
 assert 'Pessoas de valor' in qt and 'um mundo virtuoso e próspero.' in qt
-qt = qt.replace('Pessoas de valor', '<b>Pessoas de valor</b>', 1).replace('um mundo virtuoso e próspero.', '<mark>um mundo virtuoso e próspero.</mark>', 1)
+qt = qt.replace('Pessoas de valor', '<b>Pessoas de valor</b>', 1)
+# v3 do Design: a tarja papel é uma linha só, com o fecho de aspas dentro; quebras antes de "empresas de valor criam" (só desktop) e antes da tarja (todas as telas). O texto não muda (as quebras ficam ao lado dos espaços).
+qt = qt.replace('valor; empresas', 'valor;<br class="sb-br-dk"> empresas', 1).replace(' criam um mundo virtuoso e próspero.”', ' criam <br><mark>um mundo virtuoso e próspero.”</mark>', 1)
+assert '<mark>um mundo virtuoso e próspero.”</mark>' in qt
 cit = f'''<section class="sb-cit sb-cit--comp" aria-label="Citação">
 <!-- SLOT-FOTO citação = COMPOSIÇÃO F do Design: grafite com luz vermelha, figura recortada 584, nome grande NA FRENTE do corpo (z 5 > figura z 3), linha de apoio em coral, citação com destaques (coral e tarja papel). Trocar a figura: src de .sb-f-fig. Texto só do site (citação, cargo e nome já existem). -->
 <div class="vx-cena sb-f-cena"><div class="vx-camada sb-f-fundo" aria-hidden="true"></div><div class="vx-camada sb-f-luz" aria-hidden="true"></div>
@@ -145,7 +148,7 @@ doc = doc.replace('</head>', '<link as="image" fetchpriority="high" href="assets
 doc = re.sub(r'<link href="virtu-composicao\.css[^>]*/>', '', doc)
 doc = re.sub(r'<link href="sobre(?:-comp)?\.css[^>]*/>', '', doc)
 doc = re.sub(r'<script defer="" src="sobre-pilares\.js[^>]*></script>', '', doc)
-doc = doc.replace('</head>', '<link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="sobre-comp.css?v=20261210-3" rel="stylesheet"/><script defer="" src="sobre-pilares.js?v=20261210-2"></script></head>')
+doc = doc.replace('</head>', '<link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="sobre-comp.css?v=20261210-5" rel="stylesheet"/><script defer="" src="sobre-pilares.js?v=20261210-2"></script></head>')
 doc = re.sub(r'<script defer="" src="pages\.js[^"]*"></script>', '', doc)  # só serve a formulários e ao hero antigo; esta página não tem
 (P / 'dist/veridiana.html').write_text(doc)
 print('ok', len(doc))

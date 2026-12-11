@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Monta dist/palestra-eu.html e dist/palestra-cinco-dimensoes.html (molde PALESTRA) a partir de qa/palestra/texto-palestra.json
+(texto 100 % do original; gerado por extrair-texto.py de qa/palestra/orig/*.html). Só biblioteca padrão.
+Uso: python3 qa/palestra/montar-palestra.py   (reaproveita cabeçalho, menu e rodapé do original em qa/palestra/orig/)."""
+import json, re, pathlib, html
+P = pathlib.Path(__file__).resolve().parents[2]
+T = json.loads((P / 'qa/palestra/texto-palestra.json').read_text())
+e = html.escape
+ARROW = '<span class="sb-arr" aria-hidden="true">↗</span>'
+V = '20261210-4'
+
+# slot de foto por página (hero provisório = capa atual; o Design entrega a composição em Shared/prints-virtu-lote1/direcao/palestras/)
+PAG = {
+  'palestra-eu': {'tema': 'eu', 'capa': 'assets/palestra/eu-600.webp', 'midia': 'livro'},
+  'palestra-cinco-dimensoes': {'tema': 'cinco', 'capa': 'assets/palestra/cinco-600.webp', 'midia': 'foto'},
+}
+def figura(nome, cls, alt, w1, w2, sizes, extra=''):
+    return (f'<img class="vx-figura {cls}" src="assets/palestra/{nome}-{w1}.webp" srcset="assets/palestra/{nome}-{w1}.webp {w1}w, assets/palestra/{nome}-full.webp {w2}w" sizes="{sizes}" '
+            f'width="{w2}" alt="{alt}" decoding="async"{extra}>')
+
+def lines(a):
+    return ''.join(f'<span class="sb-ln">{e(s, quote=False)}</span>' + (' ' if i < len(a) - 1 else '') for i, s in enumerate(a))
+
+def montar(slug):
+    t = T[slug]; cfg = PAG[slug]; h = t['hero']; ts = t['tese']; tm = t['temas']; co = t['continua']; ct = t['cta']
+    capa = cfg['capa']
+    LEAD = e(h['p'][0], quote=False); P2 = e(h['p'][1], quote=False)
+    BTN = f'<a class="sb-btn sb-btn--red" href="{h["href"]}"><span>{e(ct["btn"])}</span>{ARROW}</a>'
+    VOLTAR = f'<a class="pl-voltar" href="palestras.html">{e(h["voltar"])}</a>'
+    if cfg['tema'] == 'eu':
+        h1 = '<h1 id="hero-title"><span class="pl-sr">EU — </span>A força inabalável de ser</h1>'
+        assert h['h1'] == 'EU — A força inabalável de ser'
+        hero = f'''<section class="hero pl-hero pl-hero--eu" id="inicio" aria-labelledby="hero-title" style="--hero-tone:rgb(27,26,25)">
+<!-- SLOT-HERO = COMPOSIÇÃO "EU" do Design (Shared/prints-virtu-lote1/direcao/palestras/DIRECAO.md §3). Camadas (z): 0 fundo grafite + foco de luz vermelho (CSS) · 1 palavra "EU" gigante (aria-hidden; o h1 leva "EU — " só para leitor de tela) · 2 faixa de plateia desfocada (arquivo já desfocado + blur CSS; NUNCA usar o original: rostos nítidos) · 3 retrato JEF02120 (recorte, rosto = mesmos pixels) · 4 livro Antifraca (recorte, 5°) · 7 texto · 9 grão. Trocar figuras: src de .pl-eu-fig / .pl-eu-livro (bash qa/palestra/copiar-palestras.sh quando o Design trocar os arquivos). -->
+<div class="vx-cena pl-cena" role="img" aria-label="{e(h['img_alt'])}"><div class="pl-scn"><div class="vx-camada pl-eu-fundo"></div><div class="vx-camada pl-eu-foco"></div></div>
+<div class="vx-palavra pl-eu-palavra">EU</div>
+<div class="pl-plateia"><div class="pl-plateia-ph"></div><div class="pl-plateia-tint"></div><div class="pl-plateia-v"></div></div>
+<div class="pl-scn">{figura('eu', 'pl-eu-fig', '', 600, 1008, '(max-width: 1000px) 260px, 500px')}{figura('livro', 'pl-eu-livro', '', 400, 625, '(max-width: 1000px) 150px, 240px')}</div>
+<div class="vx-camada vx-grao"></div></div>
+<div class="sb-wrap pl-hero-in">{VOLTAR}<p class="pl-eyebrow">{LEAD}</p>{h1}<p class="pl-p2">{P2}</p>{BTN}</div>
+</section>'''
+    else:
+        h1 = '<h1 id="hero-title"><span class="sb-ln">As cinco dimensões</span> <span class="sb-ln">da liderança</span></h1>'
+        assert h['h1'] == 'As cinco dimensões da liderança'
+        paineis = ''.join(f'<div class="pl-painel" style="--i:{k}"><span class="pl-pil">{e(it["n"])}</span><h3>{e(it["h"], quote=False)}</h3><p>{e(it["p"], quote=False)}</p></div>' for k, it in enumerate(tm['itens']))
+        hero = f'''<section class="hero pl-hero pl-hero--cinco" id="inicio" aria-labelledby="hero-title" style="--hero-tone:rgb(27,26,25)">
+<!-- SLOT-HERO = COMPOSIÇÃO "Cinco dimensões" do Design (direcao/palestras/DIRECAO.md §4). Camadas (z): 0 fundo grafite + luz coral (CSS) · 1 "5" gigante discreto · 3 retrato JEF01965 (recorte, rosto = mesmos pixels) · 6 cinco painéis de vidro escalonados (os 5 títulos/frases da lista abaixo; aria-hidden aqui para o leitor de tela ler a lista só uma vez) · 7 texto · 9 grão. Trocar a figura: src de .pl-cinco-fig. -->
+<div class="vx-cena pl-cena" role="img" aria-label="{e(h['img_alt'])}"><div class="pl-scn"><div class="vx-camada pl-cinco-fundo"></div><div class="vx-camada pl-cinco-luz"></div><div class="vx-palavra pl-cinco-5">5</div>{figura('cinco', 'pl-cinco-fig', '', 600, 1125, '(max-width: 1000px) 300px, 500px')}</div>
+<div class="vx-camada vx-grao"></div></div>
+<div class="sb-wrap pl-hero-in">{VOLTAR}{h1}<p class="pl-lead2">{LEAD}</p><p class="pl-p2">{P2}</p>{BTN}</div>
+<div class="pl-paineis" aria-hidden="true">{paineis}</div>
+</section>'''
+
+    tese = f'''<section class="sb-sec pl-tese" id="proposta" aria-labelledby="tese-title"><div class="sb-wrap"><div class="sb-row">
+<h2 id="tese-title">{lines(ts['h'])}</h2>
+<div class="sb-txt sb-txt--rule"><p class="pl-tese-p" data-rv>{e(ts['p'], quote=False)}</p></div></div></div></section>'''
+
+    its = ''.join(f'<li class="pl-it" data-rv-it><span class="pl-it-n" aria-hidden="true">{e(i["n"])}</span><div class="pl-it-tx"><h3>{e(i["h"], quote=False)}</h3><p>{e(i["p"], quote=False)}</p></div></li>' for i in tm['itens'])
+    if cfg['midia'] == 'livro':
+        midia = f'<!-- SLOT-FOTO livro (EU): figure.pl-midia--livro (proporção 448×680, como no original). Trocar o <img>. -->\n<figure class="pl-midia pl-midia--livro"><img src="{tm["img"]["src"]}" alt="{e(tm["img"]["alt"])}" width="1024" height="1536" loading="lazy" decoding="async"></figure>'
+    else:
+        midia = f'<!-- SLOT-FOTO (Cinco dimensões): figure.pl-midia--foto (proporção 600×380, como no original). Trocar o <img>. -->\n<figure class="pl-midia pl-midia--foto"><img src="{tm["img"]["src"]}" alt="{e(tm["img"]["alt"])}" width="1200" height="760" loading="lazy" decoding="async"></figure>'
+    temas = f'''<section class="sb-sec pl-temas pl-temas--{cfg['tema']}" id="temas" aria-labelledby="temas-title"><div class="sb-wrap"><div class="pl-temas-grid">
+<div class="pl-temas-cab"><h2 id="temas-title">{e(tm['h'], quote=False)}</h2>
+{midia}</div>
+<ol class="pl-its pl-its--{len(tm['itens'])}">{its}</ol></div></div></section>'''
+
+    blocos = ''.join(f'<div class="pl-bl" data-rv><h3>{e(b["h"], quote=False)}</h3><p>{e(b["p"], quote=False)}</p></div>' for b in co['blocos'])
+    cont = f'''<section class="sb-sec pl-cont" id="continua" aria-labelledby="cont-title"><div class="sb-wrap"><div class="sb-row">
+<h2 id="cont-title">{e(co['h'], quote=False)}</h2>
+<div class="pl-blocos">{blocos}</div></div></div></section>'''
+
+    cta = f'''<section class="sb-sec pl-cta" id="contato" aria-labelledby="cta-title">
+<!-- SLOT-CTA (PALESTRA): fundo vermelho com luz; o Design pode entregar uma figura recortada/palavra gigante no estilo do convite D do Sobre. Colocar dentro de .pl-cta-cena (aria-hidden), à direita do texto. -->
+<div class="vx-cena pl-cta-cena" aria-hidden="true"><div class="vx-camada pl-cta-luz"></div><div class="vx-camada vx-grao"></div></div>
+<div class="sb-wrap pl-cta-txt"><h2 id="cta-title">{e(ct['h'], quote=False)}</h2><p data-rv>{e(ct['p'], quote=False)}</p>
+<a class="sb-btn sb-btn--paper" href="{ct['href']}"><span>{e(ct['btn'])}</span>{ARROW}</a></div></section>'''
+
+    main = '<main id="conteudo" data-molde="palestra">\n' + '\n'.join([hero, tese, temas, cont, cta]) + '\n</main>'
+
+    doc = (P / 'qa/palestra/orig' / f'{slug}.html').read_text()
+    doc = re.sub(r'<main id="conteudo">.*?</main>', lambda m: main, doc, flags=re.S)
+    doc = re.sub(r'<body class="[^"]*">', f'<body class="internal page-palestra sobre-page palestra-page pl-{cfg["tema"]}">', doc)
+    # rodapé: igual ao da home v3f / Sobre (sem logo; com o nome gigante)
+    doc = re.sub(r'<div class="footer-v2-brand"><a aria-label="Virtù — início" href="index.html"><img[^>]*/?></a>', '<div class="footer-v2-brand">', doc)
+    if 'footer-v2-name' not in doc:
+        doc = doc.replace('</footer>', '<a aria-label="Virtù — início" class="footer-v2-name" href="index.html"><span aria-hidden="true" class="fn-word">Virtù</span></a></footer>')
+    # head: troca o preload da capa; remove pages.js (hero antigo / formulários; esta página não tem); acrescenta os arquivos do molde
+    doc = re.sub(r'<link as="image" fetchpriority="high" href="assets/palestra-[a-z-]*capa\.webp" rel="preload"/>', '', doc)
+    doc = re.sub(r'<script defer="" src="pages\.js[^"]*"></script>', '', doc)
+    doc = doc.replace('</head>', f'<link as="image" fetchpriority="high" href="{capa}" rel="preload"/><link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="palestra.css?v={V}" rel="stylesheet"/><script defer="" src="palestra.js?v={V}"></script></head>')
+    assert 'data-molde="palestra"' in doc
+    (P / 'dist' / f'{slug}.html').write_text(doc)
+    print('ok', slug, len(doc))
+
+for s in PAG: montar(s)

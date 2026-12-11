@@ -1,0 +1,147 @@
+{
+ "palestra-eu": {
+  "slug": "palestra-eu",
+  "title": "EU — A força inabalável de ser · Virtù",
+  "hero": {
+   "voltar": "← Palestras com Veridiana",
+   "h1": "EU — A força inabalável de ser",
+   "p": [
+    "Palestra exclusiva para elas.",
+    "Fundamentada na obra Antifraca, de Veridiana Cavalheri. Um convite à autoliderança, à coragem e à construção de uma nova relação com a própria história."
+   ],
+   "href": "contato.html?interesse=EU%20%E2%80%94%20A%20for%C3%A7a%20inabal%C3%A1vel%20de%20ser",
+   "img_mobile": "assets/mobile/palestra-eu-art-v2.jpg",
+   "img_alt": "Veridiana Cavalheri"
+  },
+  "tese": {
+   "h": [
+    "A proposta",
+    "da palestra"
+   ],
+   "p": "Fundamentada na obra \"Antifraca\", de Veridiana Cavalheri, a palestra conduz mulheres a uma jornada para resgatar a coragem, acessar a força interior e repensar a própria história. O conceito de \"antifragilidade\" aplicado ao ser orienta essa transformação de desafios em oportunidades de crescimento."
+  },
+  "temas": {
+   "h": "O que vamos colocar em conversa.",
+   "itens": [
+    {
+     "n": "01",
+     "h": "Dominar o diálogo interno",
+     "p": "Compreender como o diálogo e a força interna impactam os resultados externos."
+    },
+    {
+     "n": "02",
+     "h": "Exercer autoinfluência",
+     "p": "Ser a agente de sua própria narrativa, influenciando seus pensamentos para direcionar seus comportamentos."
+    },
+    {
+     "n": "03",
+     "h": "Ser a agente de mudança",
+     "p": "Líderes são modelos para os outros. Ao assumir o controle de sua vida, a líder inspira sua comunidade e sua região a buscarem grandeza, independentemente do cenário em que se encontram."
+    },
+    {
+     "n": "04",
+     "h": "Transcender o ego",
+     "p": "A liderança exige vulnerabilidade e a aceitação das falhas para que a autoestima e o orgulho pessoal floresçam de forma autêntica."
+    }
+   ],
+   "img": {
+    "src": "assets/fotos/livro-antifraca.jpg",
+    "alt": "Livro Antifraca, de Veridiana Cavalheri"
+   }
+  },
+  "continua": {
+   "h": "Uma conversa que continua depois do encontro.",
+   "blocos": [
+    {
+     "h": "Inspiração",
+     "p": "Conteúdo transformador, fundamentado na história pessoal de Veridiana e concebido para inspirar reflexões e mudanças significativas."
+    },
+    {
+     "h": "Ferramentas",
+     "p": "Mais do que uma palestra: ferramentas práticas que criam uma experiência de decisão e deixam um legado que vai muito além desse encontro."
+    }
+   ]
+  },
+  "cta": {
+   "h": "Vamos construir esse encontro para as mulheres do seu evento?",
+   "p": "Converse com a Virtù para alinhar o perfil das participantes, a data e as condições da proposta.",
+   "btn": "Levar esta palestra ao meu evento",
+   "href": "contato.html?interesse=EU%20%E2%80%94%20A%20for%C3%A7a%20inabal%C3%A1vel%20de%20ser"
+  }
+ },
+ "palestra-cinco-dimensoes": {
+  "slug": "palestra-cinco-dimensoes",
+  "title": "As cinco dimensões da liderança · Virtù",
+  "hero": {
+   "voltar": "← Palestras com Veridiana",
+   "h1": "As cinco dimensões da liderança",
+   "p": [
+    "A palestra que transforma potencial humano em resultados sustentáveis.",
+    "Uma jornada para líderes que precisam desenvolver pessoas, fortalecer o compromisso do time e conectar a execução ao crescimento da empresa."
+   ],
+   "href": "contato.html?interesse=As%20cinco%20dimens%C3%B5es%20da%20lideran%C3%A7a",
+   "img_mobile": "assets/mobile/palestra-cinco-dimensoes-art-v2.jpg",
+   "img_alt": "Veridiana Cavalheri"
+  },
+  "tese": {
+   "h": [
+    "Cultura",
+    "& engajamento."
+   ],
+   "p": "Como culturas fortes criam times comprometidos. Referências de empresas com resultados notáveis. O papel do líder como guardião dos valores."
+  },
+  "temas": {
+   "h": "Cinco dimensões para olhar a liderança.",
+   "itens": [
+    {
+     "n": "01",
+     "h": "Cultura",
+     "p": "Valores que se tornam comportamentos reais."
+    },
+    {
+     "n": "02",
+     "h": "Governança",
+     "p": "Princípios que orientam decisões e crescimento."
+    },
+    {
+     "n": "03",
+     "h": "Liderança",
+     "p": "Protagonismo que gera resultados sustentáveis."
+    },
+    {
+     "n": "04",
+     "h": "Engajamento",
+     "p": "Times comprometidos com o propósito da empresa."
+    },
+    {
+     "n": "05",
+     "h": "Inteligência comportamental",
+     "p": "Leitura humana que impulsiona a performance."
+    }
+   ],
+   "img": {
+    "src": "assets/fotos/palestra-cinco-dimensoes.jpg",
+    "alt": "Liderança em contexto · foto em cor"
+   }
+  },
+  "continua": {
+   "h": "Uma conversa que continua depois do encontro.",
+   "blocos": [
+    {
+     "h": "Inspiração",
+     "p": "Conteúdo concebido para inspirar reflexões e mudanças em pessoas e negócios."
+    },
+    {
+     "h": "Ferramentas",
+     "p": "Ferramentas práticas que deixam um legado muito além da experiência."
+    }
+   ]
+  },
+  "cta": {
+   "h": "Que desafio de liderança sua empresa precisa enfrentar agora?",
+   "p": "Vamos conversar sobre o contexto da sua empresa, o perfil dos participantes e a proposta para o seu evento.",
+   "btn": "Levar esta palestra ao meu evento",
+   "href": "contato.html?interesse=As%20cinco%20dimens%C3%B5es%20da%20lideran%C3%A7a"
+  }
+ }
+}
