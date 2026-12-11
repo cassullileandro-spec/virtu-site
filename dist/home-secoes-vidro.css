@@ -149,3 +149,11 @@ body.home-editorial .footer-v2-nav h3{font:400 clamp(18px,1.4vw,20px)/1.3 var(--
    (mais forte à esquerda, 22% -> 14%), sem tirar o blur nem os brancos. */
 body.home-editorial{--bar-red-a:.18}
 .home-editorial .ed-passage .home-numbers{background:linear-gradient(90deg,rgb(153 13 23 / calc(var(--bar-red-a) * 1.22)),rgb(153 13 23 / calc(var(--bar-red-a) * .78))),linear-gradient(180deg,#ffffff24,#ffffff0f)}
+
+/* 10) Botão do hero: branco/bege claro (mesmo do "Solicitar proposta agora"), texto e seta grafite; hover/foco/toque = vermelho #990d17 com texto e seta brancos. */
+body.home-editorial .ed-hero .ed-rest .ed-link{background:var(--ed-paper);border-color:var(--ed-paper);color:var(--ed-ink);min-height:56px;border-radius:var(--radius-ui,5px);transition:background .25s,color .25s,border-color .25s}
+body.home-editorial .ed-hero .ed-rest .ed-link::after{color:var(--ed-ink);transition:transform .25s,color .25s}
+body.home-editorial .ed-hero .ed-rest .ed-link:is(:hover,:focus-visible,:active){background:var(--ed-red);border-color:var(--ed-red);color:#fff}
+body.home-editorial .ed-hero .ed-rest .ed-link:is(:hover,:focus-visible,:active)::after{color:#fff}
+body.home-editorial .ed-hero .ed-rest .ed-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:700px){body.home-editorial .ed-hero .ed-rest .ed-link{min-height:48px}}
