@@ -222,3 +222,27 @@ body.home-editorial:is(.g-dourado-todos,.g-dourado-3) .ed-mom2 h2 .ed-g{color:va
 body.home-editorial:is(.g-dourado-todos,.g-dourado-4) .ed-depo>.ed-wrap>h2 .ed-g{color:var(--ed-g-4,var(--ed-gold))}
 body.home-editorial:is(.g-dourado-todos,.g-dourado-5) .ed-proof-title h3 .ed-g{color:var(--ed-g-5,var(--ed-gold))}
 body.home-editorial:is(.g-dourado-todos,.g-dourado-6) .ed-eventos h2 .ed-g{color:var(--ed-g-6,var(--ed-gold))}
+
+/* 16) Sem vazio vermelho sob o cartão (desktop ≥1024): o cartão vai do topo da seção até 56px acima da base (o texto define a altura da seção);
+   a foto é ampliada (até 1,3× a largura, cortando só as laterais) para o cartão preencher essa altura; cabeça segue acima da borda, sobre o bege.
+   Recorte e foto-base compartilham as mesmas medidas (--iw/--ih/--il/--it) e o mesmo filtro. */
+@media(min-width:1024px){
+ .ed-viver-portrait{container-type:size;align-self:stretch;aspect-ratio:auto;margin-bottom:56px;
+  --pop:clamp(64px,16cqw,110px);
+  --ih:min(max(calc((100cqh + var(--pop)) / .844), calc(100cqw * 2647 / 1800)), calc(100cqw * 1.3 * 2647 / 1800));
+  --iw:calc(var(--ih) * 1800 / 2647);--ex:max(0px,calc(var(--iw) - 100cqw));--fx:.52;
+  --ctop:calc(var(--pop) + var(--ih) * .156)}
+ .ed-viver-portrait .ed-viver-photo img{left:calc(var(--ex) * var(--fx) * -1)!important;bottom:auto!important;top:calc(var(--ctop) * -1)!important;width:var(--iw)!important;height:var(--ih)!important}
+ .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(var(--ctop) calc(var(--ex) * (1 - var(--fx))) max(0px,calc(var(--ih) - var(--ctop) - 100cqh)) calc(var(--ex) * var(--fx)) round var(--radius-ui,5px))}
+ .ed-viver-portrait .ed-viver-photo .pop-cut{clip-path:inset(-60vh calc(var(--ex) * (1 - var(--fx))) max(0px,calc(var(--ih) - var(--ctop) - 100cqh)) calc(var(--ex) * var(--fx)))}
+}
+
+/* 17) Fotos quentes (rodada 2 da Design): arquivos em cor, saturação baixa por UM token. P&B antigos em assets/home-v3/_pb-antigos/ (volta rápida: copiar de volta).
+   Copercampos e Solito seguem P&B (arquivo P&B atual): o filtro não muda nada neles. */
+:root{--photo-sat:.35}
+body.home-editorial :is(.ed-strip-card img,.ed-ev img,.ed-ev .ed-abre:hover img){filter:saturate(var(--photo-sat))!important}
+
+/* 18) Respiro igual entre seções (mesmo padding das demais seções da home: clamp(64px,5.2vw,84px) no desktop, 56px no celular). */
+body.home-editorial .ed-mom2{padding-block:clamp(64px,5.2vw,84px)!important}
+@media(max-width:700px){body.home-editorial .ed-mom2{padding-block:56px!important}}
+@media(max-width:700px){body.home-editorial .ed-about .ed-wrap{padding-block:0}} /* celular: só o padding da seção (56px), sem somar outros 64px */
