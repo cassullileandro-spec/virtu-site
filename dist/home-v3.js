@@ -48,7 +48,7 @@
     line.classList.add('ed-line');
     line.append(inner);
   });
-  const numbers = [...home.querySelectorAll('.home-numbers dt')].map(label => {
+  const numbers = [...home.querySelectorAll('.home-numbers:not(.vd-vidro) dt')].map(label => {
     const original = label.textContent;
     const [, digits, suffix] = original.match(/^([\d.]+)(.*)$/);
     const measure = document.createElement('span');
