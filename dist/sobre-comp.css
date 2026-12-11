@@ -47,8 +47,10 @@
 .sb-palco--comp::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(243,241,236,.22);z-index:7;pointer-events:none}
 .sb-b-cena{--u:calc(100cqw/1440);container-type:inline-size;--vx-w:100%;--vx-h:auto;--vx-fundo:var(--sb-cinza);width:100%;max-width:1920px;height:auto;aspect-ratio:1440/920;margin-inline:auto}
 .sb-palco--comp{background:linear-gradient(var(--sb-cinza) 0 0) top/100% min(63.89vw,1227px) no-repeat,var(--sb-papel)}
+.sb-b-fundo{z-index:0;pointer-events:none}
+.sb-b-poses{z-index:3;pointer-events:none}
 .sb-b-luz{background:radial-gradient(60% 55% at 50% 45%,rgba(153,13,23,.55),transparent 70%)}
-.sb-b-palavra{--vx-x:calc(150*var(--u));--vx-y:calc(10*var(--u));--vx-tam:calc(430*var(--u));--vx-z:2;--vx-palavra-cor:var(--sb-papel2);text-transform:capitalize}
+.sb-b-palavra{--vx-x:calc(48*var(--u));--vx-y:calc(405*var(--u));--vx-tam:calc(640*var(--u));--vx-z:2;--vx-palavra-cor:var(--sb-papel2);text-transform:capitalize}
 .sb-b-arco{--vx-x:calc(468*var(--u));--vx-y:calc(150*var(--u));--vx-w-arco:calc(504*var(--u));--vx-h-arco:calc(770*var(--u))}
 .sb-b-arco .vx-foto-fundo{--vx-foto:url(assets/sobre/vx-fundo-1175-1600.webp);--vx-zoom:1.3;background-position:46% 40%}
 .sb-b-f1{z-index:3;left:calc(25.88*var(--u));top:calc(254.84*var(--u));width:calc(464.22*var(--u))}
@@ -119,10 +121,12 @@
   .sobre-page .sb-f-quote p{font-size:calc(20*var(--u))!important;line-height:1.45!important}
 
   /* B · cena do celular (390×860) limitada a 560 px; lista em 1 coluna */
-  .sb-b-cena{--u:calc(100cqw/390);max-width:560px;aspect-ratio:390/860}
-  .sb-palco--comp{background:linear-gradient(var(--sb-cinza) 0 0) top/100% min(220.5vw,1234px) no-repeat,var(--sb-papel)}
+  /* celular/tablet: a cena ganha uma faixa de pé (140u) abaixo das poses, onde a palavra "Palco" fica legível atrás delas; as poses esmaecem para o grafite no começo da faixa */
+  .sb-b-cena{--u:calc(100cqw/390);max-width:560px;aspect-ratio:390/1000}
+  .sb-b-poses{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 88%);mask-image:linear-gradient(180deg,#000 80%,transparent 88%)}
+  .sb-palco--comp{background:linear-gradient(var(--sb-cinza) 0 0) top/100% min(256.4vw,1436px) no-repeat,var(--sb-papel)}
   .sb-b-luz{background:radial-gradient(70% 45% at 50% 55%,rgba(153,13,23,.55),transparent 70%)}
-  .sb-b-palavra{--vx-x:calc(8*var(--u));--vx-y:calc(40*var(--u));--vx-tam:calc(176*var(--u))}
+  .sb-b-palavra{--vx-x:calc(22*var(--u));--vx-y:calc(858*var(--u));--vx-tam:calc(162*var(--u))}
   .sb-b-arco{--vx-x:calc(55*var(--u));--vx-y:calc(190*var(--u));--vx-w-arco:calc(280*var(--u));--vx-h-arco:calc(670*var(--u))}
   .sb-b-arco .vx-foto-fundo{--vx-zoom:1.5}
   .sb-b-f1{left:calc(-69.88*var(--u));top:calc(373.38*var(--u));width:calc(324.95*var(--u))}

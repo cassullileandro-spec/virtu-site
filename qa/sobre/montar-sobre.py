@@ -73,11 +73,17 @@ pilares = f'''<section class="ed-momentos sb-pilares" id="pilares" aria-labelled
 pa = T['palco']
 items = ''.join(f'<li class="sb-it" data-rv><span class="sb-it-n" aria-hidden="true">{it["n"]}</span><h3>{lines(it["t"])}</h3><p>{e(it["p"], quote=False)}</p></li>' for it in pa['itens'])
 palco = f'''<section class="sb-palco sb-palco--comp" id="palco" aria-labelledby="palco-title">
-<!-- SLOT-FOTO palco = COMPOSIÇÃO B do Design: grafite + luz vermelha, palavra gigante "palco" (do título; capitalizada por CSS) atrás das figuras, arco com plateia 1175 (P&B + grade vermelha), 3 figuras recortadas (551, 538, 512 espelhada), névoa, vidro fosco com o H2, assinatura, grão. Trocar figuras: src de .sb-b-f1/.sb-b-f2/.sb-b-f3. -->
-<div class="vx-cena sb-b-cena"><div class="vx-camada sb-b-luz" aria-hidden="true"></div>
+<!-- CENA DO PALCO (composição B do Design). Camadas, de trás para a frente: 0 SLOT-CENA-FUNDO (grafite + luz vermelha + arco com plateia 1175) < 2 SLOT-PALAVRA (gigante "Palco", no PÉ da cena) < 3 SLOT-POSES (3 figuras recortadas com alfa: 551, 538, 512 espelhada) < 4 névoa < 6 vidro com o H2 < 9 grão.
+     Quando o Design entregar a CENA ÚNICA: trocar o conteúdo de .sb-b-fundo por uma <img> da cena completa de fundo (sem as poses) e o de .sb-b-poses por UMA <img> com alfa (poses juntas); a palavra continua entre as duas. -->
+<div class="vx-cena sb-b-cena">
+<!-- SLOT-CENA-FUNDO -->
+<div class="vx-camada sb-b-fundo" aria-hidden="true"><div class="vx-camada sb-b-luz"></div>
+<div class="vx-arco sb-b-arco"><div class="vx-camada vx-foto-fundo"></div><div class="vx-camada vx-grade"></div><div class="vx-camada vx-realce"></div></div></div>
+<!-- SLOT-PALAVRA: atrás das poses, à frente da plateia -->
 <div class="vx-palavra sb-b-palavra" aria-hidden="true">palco</div>
-<div class="vx-arco sb-b-arco" aria-hidden="true"><div class="vx-camada vx-foto-fundo"></div><div class="vx-camada vx-grade"></div><div class="vx-camada vx-realce"></div></div>
-{fig(551, 1600, 'sb-b-f1', 'Veridiana Cavalheri palestrando', '(max-width: 1000px) 330px, 470px')}{fig(538, 1600, 'sb-b-f2', 'Veridiana Cavalheri palestrando', '(max-width: 1000px) 560px, 560px')}{fig(512, 1600, 'sb-b-f3', 'Veridiana Cavalheri palestrando', '(max-width: 1000px) 350px, 500px', extra=' ')}
+<!-- SLOT-POSES: trocar figuras = src de .sb-b-f1/.sb-b-f2/.sb-b-f3 (ou uma única <img> com alfa) -->
+<div class="vx-camada sb-b-poses">
+{fig(551, 1600, 'sb-b-f1', 'Veridiana Cavalheri palestrando', '(max-width: 1000px) 330px, 470px')}{fig(538, 1600, 'sb-b-f2', 'Veridiana Cavalheri palestrando', '(max-width: 1000px) 560px, 560px')}{fig(512, 1600, 'sb-b-f3', 'Veridiana Cavalheri palestrando', '(max-width: 1000px) 350px, 500px', extra=' ')}</div>
 <div class="vx-camada vx-neblina sb-b-neblina" aria-hidden="true"></div>
 <div class="vx-vidro sb-b-vidro"><h2 id="palco-title">{e(pa['h'])}</h2></div>
 <div class="vx-assinatura sb-b-assin" aria-hidden="true">Veridiana Cavalheri</div>
@@ -148,7 +154,7 @@ doc = doc.replace('</head>', '<link as="image" fetchpriority="high" href="assets
 doc = re.sub(r'<link href="virtu-composicao\.css[^>]*/>', '', doc)
 doc = re.sub(r'<link href="sobre(?:-comp)?\.css[^>]*/>', '', doc)
 doc = re.sub(r'<script defer="" src="sobre-pilares\.js[^>]*></script>', '', doc)
-doc = doc.replace('</head>', '<link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="sobre-comp.css?v=20261210-6" rel="stylesheet"/><script defer="" src="sobre-pilares.js?v=20261210-2"></script></head>')
+doc = doc.replace('</head>', '<link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="sobre-comp.css?v=20261211-3" rel="stylesheet"/><script defer="" src="sobre-pilares.js?v=20261210-2"></script></head>')
 doc = re.sub(r'<script defer="" src="pages\.js[^"]*"></script>', '', doc)  # só serve a formulários e ao hero antigo; esta página não tem
 (P / 'dist/veridiana.html').write_text(doc)
 print('ok', len(doc))
