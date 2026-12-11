@@ -1,0 +1,59 @@
+/* The presentation cover owns only the home opening. */
+body:not(.internal) .cover-hero{display:block;position:relative;min-height:max(720px,100svh);height:56.25vw;max-height:none;padding:0;background:#9c9c9c;color:var(--ink);isolation:isolate}
+.cover-art{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.cover-wordmark{position:absolute;left:50%;bottom:-.4em;transform:translateX(-50%);font:400 31.5vw/1.1 var(--font-heading);letter-spacing:.059em;white-space:nowrap;color:var(--ink)}
+.cover-portrait{position:absolute;top:-3.6vw;left:16.93%;width:58.33%;height:auto;max-width:none;filter:grayscale(1) contrast(1.08);z-index:1}
+.cover-signature{position:absolute;left:39.3%;bottom:4%;font-family:var(--font-heading);font-style:italic;font-size:var(--type-subtitle);line-height:var(--line-subtitle);color:#fafafa;z-index:0}
+.cover-heading{position:absolute;top:18.33%;left:4.17%;width:29%;z-index:2}
+body:not(.internal) .cover-hero h1{font-family:var(--font-heading);font-size:var(--type-hero);line-height:var(--line-hero);font-weight:400;letter-spacing:-.025em;text-box-trim:none;text-wrap:nowrap}
+.cover-heading h1>span,.cover-heading h1>em{display:block;font-weight:400}
+.cover-copy{position:absolute;top:18.33%;right:4.17%;width:21.875%;z-index:2;font-family:Geist,Inter,sans-serif}
+.cover-copy p{font-size:var(--type-body);line-height:var(--leading-body);text-box-trim:none;text-wrap:pretty}
+.cover-copy p.cover-lead{margin-bottom:24px}
+.cover-copy .button{margin-top:28px;gap:16px;padding:16px 18px;font-family:Geist,Inter,sans-serif;font-weight:400;width:100%}
+body:not(.internal) .site-header:not(:has(.scrolled)){padding-inline:4.17%}
+body:not(.internal) .site-header:not(:has(.scrolled)) .brand img{filter:brightness(0) invert(.15)}
+body:not(.internal) .menu-toggle:not(.scrolled){right:4.17%;color:var(--ink);border-color:#26262666;background:#9c9c9c44}
+.cover-hero .scroll-cue{left:4.17%;z-index:3;color:var(--ink)}
+@media(min-width:701px) and (max-width:1100px){
+ body:not(.internal) .cover-hero{height:850px;min-height:100svh}
+ .cover-heading{top:18%;width:38%}
+ body:not(.internal) .cover-hero h1{font-size:var(--type-hero)}
+ .cover-copy{top:18%;width:29%}
+ .cover-portrait{width:85%;left:3%;top:150px}
+ .cover-wordmark{font-size:32vw;bottom:-.08em}
+}
+@media(max-width:700px){
+ body:not(.internal) .site-header:not(:has(.scrolled)){padding-inline:24px}
+ body:not(.internal) .menu-toggle:not(.scrolled){right:24px}
+ body:not(.internal) .cover-hero{display:flex;flex-direction:column;height:auto;min-height:0;padding:112px 0 0}
+ .cover-heading{position:relative;top:auto;left:auto;width:auto;margin:0 24px;order:0}
+ body:not(.internal) .cover-hero h1{font-size:var(--type-hero);line-height:var(--line-hero)}
+ .cover-art{position:relative;inset:auto;width:100%;height:118vw;max-height:640px;margin-top:20px;order:1;flex-shrink:0}
+ .cover-portrait{top:-10vw;left:-18%;width:135%;height:auto}
+ .cover-wordmark{font-size:34vw;bottom:-.12em}
+ .cover-signature{left:auto;right:24px;bottom:24px;font-size:var(--type-subtitle);z-index:2}
+ .cover-copy{position:relative;top:auto;right:auto;width:auto;margin:0;padding:32px 24px 48px;background:#fafafa;order:2}
+ .cover-copy p{max-width:36ch}
+ .cover-copy p.cover-lead{margin-bottom:24px}
+ .cover-copy .button{margin-top:24px;width:auto;max-width:100%}
+ .cover-hero .scroll-cue{display:none}
+}
+
+/* The lecture covers fill each tile; their portraits retain their original side. */
+.home-talks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-talk-card{width:100%;min-width:0;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;min-height:374px;aspect-ratio:9/5;padding:32px var(--gutter);color:#fafafa;background:var(--talk-dark);text-decoration:none}
+.home-talk-card img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:68% center;filter:none;transition:transform .4s ease}
+.home-talk-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#202124d9 0%,#20212477 48%,#20212400 100%),linear-gradient(0deg,#20212499,transparent 65%)}
+.home-talk-card-copy{display:flex;flex-direction:column;align-items:start;gap:24px;width:55%;max-width:340px}
+.home-talk-card h3{margin:0;text-wrap:balance}
+.home-talk-card .eyebrow,.home-talk-card .text-link{color:var(--talk-accent)}
+.home-talk-card .text-link{display:inline-flex;align-items:center;gap:24px;padding-top:16px;border-top:1px solid currentColor}
+.home-talk-card.theme-performance{justify-content:end}
+.home-talk-card.theme-performance img{object-position:26% center}
+.home-talk-card.theme-performance:before{background:linear-gradient(270deg,#3e0102d9 0%,#3e010277 48%,#3e010200 100%),linear-gradient(0deg,#3e010299,transparent 65%)}
+.home-talk-card:hover img{transform:scale(1.025)}
+.home-talk-card:focus-visible{outline:3px solid var(--talk-accent);outline-offset:-6px}
+@media(max-width:900px){.home-talk-card{min-height:334px;padding:24px}.home-talk-card-copy{width:72%}}
+@media(max-width:700px){.home-talks-grid{grid-template-columns:1fr}.home-talk-card{min-height:347px;aspect-ratio:6/5}.home-talk-card-copy{width:64%;max-width:300px}}
+@media(prefers-reduced-motion:reduce){.home-talk-card img{transition:none}.home-talk-card:hover img{transform:none}}

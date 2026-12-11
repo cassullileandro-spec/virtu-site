@@ -1,0 +1,14 @@
+/* PROTÓTIPO · vídeos de depoimento limpos: sem a barra de janela (3 pontinhos), só o vídeo com cantos de 5px e um play central. */
+.ed-dv .ed-browser{border-radius:var(--radius-ui,5px);border:1px solid #ffffff2e;box-shadow:none;background:#111}
+.ed-dv .ed-browser video{border-radius:calc(var(--radius-ui,5px) - 1px)}
+.ed-vplay{position:absolute;inset:50% auto auto 50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;display:grid;place-items:center;cursor:pointer;
+  color:#fff;background:#0f0e0d99;border:1px solid #ffffff59;border-radius:var(--radius-ui,5px);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);transition:background .2s,transform .2s}
+.ed-vplay svg{width:26px;height:26px;margin-left:3px;display:block;fill:currentColor}
+.ed-vplay:hover{background:var(--ed-red,#990d17);transform:scale(1.04)}
+.ed-vplay:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px #0f0e0d}
+.ed-vplay[hidden]{display:none}
+@media(max-width:700px){.ed-vplay{width:56px;height:56px;margin:-28px 0 0 -28px}.ed-vplay svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.ed-vplay{transition:none}.ed-vplay:hover{transform:none}}
+@media(prefers-reduced-transparency:reduce){.ed-vplay{background:#0f0e0df2;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ed-vplay{background:#0f0e0de6}}

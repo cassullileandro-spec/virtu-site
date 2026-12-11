@@ -1,0 +1,39 @@
+/* ===== v3f · PARTE 2 · "Sete momentos da experiência" em CAIXAS de ícone (desenho do Design, prancha-momentos.png): eyebrow · headline · subtítulo · 7 caixas
+   (4+3 no desktop com a 2ª linha centralizada, 2 colunas no tablet, 1 no celular). Sem pino, sem carrossel, sem rolagem lateral, sem autoplay. Raio = --radius-ui. ===== */
+.ed-mom2{background:var(--ed-paper,#f3f1ec);color:var(--ed-ink,#20201f);padding:88px 48px 96px}
+.ed-mom2 .mom2-wrap{width:100%;max-width:1240px;margin-inline:auto}
+.ed-mom2 .mom2-cab{max-width:760px;margin:0 auto 56px;text-align:center}
+.ed-mom2 .mom2-eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0 0 24px;font:400 12px/1.5 var(--font-body);letter-spacing:.19em;text-transform:uppercase}
+.ed-mom2 .mom2-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ed-red,#990d17)}
+body.home-editorial .ed-mom2 .mom2-title{margin:0 0 20px;font-family:var(--font-heading)!important;font-weight:400!important;font-size:clamp(34px,4.2vw,56px)!important;line-height:1.08!important;letter-spacing:-.02em!important;color:var(--ed-ink,#20201f);text-transform:none;text-wrap:balance}
+.ed-mom2 .mom2-sub{margin:0 auto;max-width:640px;font:400 18px/1.6 var(--font-body);color:#20201fb8;text-wrap:pretty}
+.ed-mom2 .mom2-grid{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:20px}
+.ed-mom2 .mom2-grid>li{grid-column:span 2;display:flex}
+.ed-mom2 .mom2-grid>li:nth-child(5){grid-column:2/span 2}
+.ed-mom2 .mom2-card{display:flex;flex-direction:column;width:100%;box-sizing:border-box;padding:28px 26px 30px;border:1px solid #20201f29;border-radius:var(--radius-ui,5px);background:#f8f6f1;transition:border-color .25s,background-color .25s,transform .25s}
+.ed-mom2 .mom2-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:34px}
+.ed-mom2 .mom2-ico{flex:none;width:44px;height:44px;color:var(--ed-ink,#20201f);transition:color .25s}
+.ed-mom2 .mom2-n{font:400 14px/1 var(--font-heading);letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--ed-red,#990d17)}
+body.home-editorial .ed-mom2 .mom2-card h3{margin:0 0 12px;font-family:var(--font-heading)!important;font-weight:400!important;font-size:24px!important;line-height:1.15!important;letter-spacing:-.01em!important;color:var(--ed-ink,#20201f)}
+body.home-editorial .ed-mom2 .mom2-card p{margin:0;font:400 15px/1.55 var(--font-body)!important;color:#20201fb8}
+.ed-mom2 .mom2-card:hover{border-color:var(--ed-red,#990d17);background:#fff;transform:translateY(-2px)}
+.ed-mom2 .mom2-card:hover .mom2-ico{color:var(--ed-red,#990d17)}
+@media(max-width:1100px){
+ .ed-mom2{padding:72px 32px 80px}
+ .ed-mom2 .mom2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ed-mom2 .mom2-grid>li,.ed-mom2 .mom2-grid>li:nth-child(5){grid-column:auto}
+ .ed-mom2 .mom2-grid>li:nth-child(7){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}
+}
+@media(max-width:640px){
+ .ed-mom2{padding:56px 20px 64px}
+ .ed-mom2 .mom2-cab{margin-bottom:36px}
+ .ed-mom2 .mom2-sub{font-size:16px}
+ .ed-mom2 .mom2-grid{grid-template-columns:1fr;gap:14px}
+ .ed-mom2 .mom2-grid>li:nth-child(7){width:auto}
+ .ed-mom2 .mom2-card{padding:22px 20px 24px}
+ .ed-mom2 .mom2-top{margin-bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){.ed-mom2 .mom2-card{transition:none}.ed-mom2 .mom2-card:hover{transform:none}}
+/* âncora/botão que leva a uma seção grande não a deixa sob o cabeçalho fixo (97 px; 80 no celular) */
+.ed-vidro .vd-secao{scroll-margin-top:97px}
+@media(max-width:767px){.ed-vidro .vd-secao{scroll-margin-top:80px}}

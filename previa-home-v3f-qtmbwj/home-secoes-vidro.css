@@ -1,0 +1,64 @@
+/* ===== v3f · PROTÓTIPO · "Por onde sua empresa precisa começar?" em 5 seções 100vw × 100vh (100svh) ===== 
+   Capa em object-fit:cover, sem faixas nem bordas; posição do recorte por capa (--pos-d desktop, --pos-p retrato).
+   A BARRA é a MESMA do hero da home (.ed-passage > .home-numbers > dl > div, regras em home-editorial.css linhas 46–55 e 75–82): vidro, borda fina, divisórias,
+   altura, largura total e encaixe rente à borda inferior. Aqui só mudam o conteúdo (título · texto · botão) e o nº de colunas.
+   Variante anterior "barra abaixo da capa": commit b9fd442 / tag home-v3f-secoes-vidro-20261211. */
+.home-editorial .ed-vidro{padding-inline:0!important;padding-bottom:0!important;background:var(--ed-paper)}
+.ed-vidro .vd-topo{padding-inline:var(--gutter,22px);max-width:none}
+body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
+.ed-vidro .vd-topo .journeys-guide{display:block!important;padding:0 0 40px;margin:0}
+.ed-vidro .vd-lista{display:block}
+.ed-vidro .vd-secao{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100vh;height:100svh;background:#151515;color:#fff;--pos-d:50%;--pos-p:50%}
+.ed-vidro .vd-capa{position:absolute;inset:0;margin:0;z-index:-1}
+.ed-vidro .vd-fundo{display:none}
+.ed-vidro .vd-capa picture{display:block;width:100%;height:100%}
+.ed-vidro .vd-capa img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos-d) 50%}
+/* véu escuro sob a barra: o hero tem a sobreposição escura do vídeo atrás do vidro; sem ele, o texto branco não passa de AA sobre capas de tom médio (Oficina, Vanguard) nem sobre a Meta V (fundo branco). Cobre só a faixa da barra e some em degradê para cima. */
+.ed-vidro .vd-secao::after{content:'';position:absolute;left:0;right:0;bottom:0;height:230px;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(15,14,13,.8) 0,rgba(15,14,13,.8) 156px,rgba(15,14,13,0) 100%)}
+@media(max-width:900px){.ed-vidro .vd-secao::after{height:350px;background:linear-gradient(0deg,rgba(15,14,13,.8) 0,rgba(15,14,13,.8) 280px,rgba(15,14,13,0) 100%)}}
+/* barra: encaixe rente à borda inferior, largura total (como .ed-passage no hero) */
+.home-editorial .ed-vidro .vd-passage{position:absolute;left:0;right:0;bottom:0;top:auto;inset:auto 0 0;z-index:2}
+.home-editorial .ed-vidro .vd-passage::before{position:absolute;left:16px;bottom:100%;margin-bottom:12px;padding:6px 10px;border-radius:99px;background:#000a;color:#fff;font:500 11px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.home-editorial .ed-vidro .vd-passage[data-provisorio]::before{content:'Capa provisória'}
+/* 3 colunas (título · texto · botão) com as mesmas divisórias do hero */
+.home-editorial .ed-vidro .home-numbers dl{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr)}
+.home-editorial .ed-vidro .home-numbers dl>div{align-items:center}
+.home-editorial .ed-vidro .home-numbers dt{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(22px,2vw,32px);line-height:1.1;letter-spacing:-.02em;white-space:normal;text-wrap:balance}
+.home-editorial .ed-vidro .home-numbers dd{max-width:520px;font-size:14px;line-height:1.45;color:#ffffffe6}
+.ed-vidro .vd-num{font:500 12px/1 var(--font-body);letter-spacing:.16em;color:#ffffffd1;font-variant-numeric:tabular-nums}
+.home-editorial .ed-vidro .home-numbers dd:has(.vd-btn){max-width:none}
+.ed-vidro .vd-vidro .button.vd-btn{width:auto;margin:0;background:var(--ed-red);border:1.5px solid #ffffff8c;color:#fff;white-space:nowrap}
+.ed-vidro .vd-vidro .button.vd-btn:hover,.ed-vidro .vd-vidro .button.vd-btn:focus-visible{background:#fff;border-color:#fff;color:var(--ed-red)}
+.ed-vidro .vd-vidro .button.vd-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* tablet/celular: as 3 partes empilham, separadas pelas mesmas divisórias */
+@media(max-width:900px){
+ .home-editorial .ed-vidro .home-numbers dl{grid-template-columns:1fr;width:100%;min-height:0}
+ .home-editorial .ed-vidro .home-numbers dl>div{min-height:0;padding:16px 20px;border-left:0}
+ .home-editorial .ed-vidro .home-numbers dl>div+div{border-top:1px solid #ffffff2e}
+ .home-editorial .ed-vidro .home-numbers dt{font-size:clamp(26px,5.5vw,34px)}
+ .home-editorial .ed-vidro .home-numbers dd{max-width:560px;font-size:14px}
+ .home-editorial .ed-vidro .home-numbers dd:has(.vd-btn){width:100%}
+ .ed-vidro .vd-vidro .button.vd-btn{width:100%;justify-content:space-between}
+}
+/* reveal discreto (só com JS e sem movimento reduzido) */
+.ed-vidro.vd-js [data-vd]{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.ed-vidro.vd-js [data-vd="vidro"]{transition-delay:.15s}
+.ed-vidro.vd-js .vd-secao.is-in [data-vd]{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.ed-vidro.vd-js [data-vd]{opacity:1!important;transform:none!important;transition:none!important}}
+/* sem suporte a backdrop-filter ou com preferência por menos transparência: fundo sólido */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.home-editorial .ed-vidro .home-numbers{background:rgba(15,14,13,.88)}}
+@media(prefers-reduced-transparency:reduce){.home-editorial .ed-vidro .home-numbers{background:rgba(15,14,13,.92);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.ed-vidro,.ed-vidro .vd-secao{scroll-snap-type:none;scroll-snap-align:none}
+
+
+/* ===== celular e tablet em pé (≤900 px de largura ou retrato): a seção NÃO ocupa 100svh. A capa 16:9 aparece INTEIRA e a barra (mesmo componente do hero) vem logo abaixo,
+   sobre uma cópia desfocada da própria capa (vidro de verdade). Sem recorte, sem véu escuro. Desktop segue 100vw × 100vh. ===== */
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ .ed-vidro .vd-secao{height:auto;display:flex;flex-direction:column}
+ .ed-vidro .vd-secao::after{display:none}
+ .ed-vidro .vd-capa{position:relative;inset:auto;z-index:auto;width:100%;height:auto;aspect-ratio:16/9}
+ .ed-vidro .vd-fundo{display:block;position:absolute;left:-8%;top:-8%;width:116%;height:116%;max-width:none;object-fit:cover;z-index:-2;filter:blur(46px) saturate(1.25) brightness(.5);transform:translateZ(0)}
+ .ed-vidro #jornada-3 .vd-fundo{filter:blur(46px) saturate(1.1) brightness(.32)}
+ .home-editorial .ed-vidro .vd-passage{position:relative;inset:auto;left:auto;right:auto;bottom:auto;top:auto}
+ .ed-vidro .vd-vidro .button.vd-btn{min-height:48px}
+}
