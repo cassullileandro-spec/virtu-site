@@ -172,22 +172,41 @@ body.home-editorial .ed-journeys.ed-vidro{padding-block:0!important;scroll-margi
 .ed-vidro .vd-vidro .button.vd-btn{justify-self:start}
 @media(min-width:901px){.home-editorial .ed-vidro .home-numbers dl>div{padding:34px 36px}}
 
-/* 13) "O que o seu público vai viver": foto ORIGINAL colorida (fundo original) em CARTÃO de cantos 5px + RECORTE (alfa) por cima, pixel a pixel, passando da borda de cima.
-   As duas <img> compartilham o MESMO palco (mesmo width/height/posição, sem filtro; se um dia houver saturação, aplicar no palco, nas duas de uma vez).
-   Medidas: o recorte vem de 1800×2647; a cabeça começa em 15,6% da altura; o cartão começa --pop abaixo do topo da cabeça. */
-.ed-viver-portrait{--pop:clamp(48px,13cqw,110px);--ar-h:calc(100cqw * 2647 / 1800);--head:calc(var(--ar-h) * .156);container-type:inline-size;overflow:visible!important;background:none!important;clip-path:none!important;height:auto!important;min-height:0!important;align-self:end}
-.ed-viver-portrait::after{inset:var(--pop) 0 0 0;border-radius:var(--radius-ui,5px)}
-.ed-viver-portrait .ed-viver-photo{position:relative!important;inset:auto!important;height:calc(var(--ar-h) - var(--head));transform:none!important;will-change:auto}
-.ed-viver-portrait .ed-viver-photo img{position:absolute!important;left:0;bottom:0;top:auto;width:100%!important;height:var(--ar-h)!important;max-width:none;object-fit:fill;object-position:0 0;transform:none!important;filter:none!important}
+/* 13) "O que o seu público vai viver": foto ORIGINAL (fundo original) em CARTÃO de cantos 5px + RECORTE (alfa) por cima, pixel a pixel.
+   O cartão começa na borda superior da seção vermelha; a cabeça sai do vermelho e invade a faixa clara da seção de cima (--pop acima da borda).
+   P&B: UM filtro no palco (.ed-viver-photo), vale para as duas camadas ao mesmo tempo (nada desalinha). Medidas do recorte 1800×2647: cabeça começa em 15,6% da altura. */
+.ed-viver-portrait{--ar-h:calc(100cqw * 2647 / 1800);--head:calc(var(--ar-h) * .156);--pop:calc(var(--ar-h) * .17);container-type:inline-size;overflow:visible!important;background:none!important;clip-path:none!important;height:auto!important;min-height:0!important;aspect-ratio:1800 / 1784;align-self:start;position:relative}
+.ed-viver-portrait::after{inset:0;border-radius:var(--radius-ui,5px)}
+.ed-viver-portrait .ed-viver-photo{position:absolute!important;inset:0!important;height:auto!important;transform:none!important;will-change:auto;filter:grayscale(1) contrast(1.06)}
+.ed-viver-portrait .ed-viver-photo img{position:absolute!important;left:0;bottom:0;top:auto;width:100%!important;height:var(--ar-h)!important;max-width:none;object-fit:fill;object-position:0 0;transform:none!important}
 .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--head) + var(--pop)) 0 0 0 round var(--radius-ui,5px))}
 .ed-viver-portrait .ed-viver-photo .pop-cut{pointer-events:none;z-index:2}
 .ed-viver-portrait .ed-viver-cap{z-index:3}
+/* espaço claro para a cabeça: a seção de cima ganha folga embaixo (≈ altura que a cabeça invade + respiro) */
+body.home-editorial .editorial-home .ed-video{padding-bottom:calc(9.6vw + 40px)}
 @media(max-width:1023px){
  .ed-viver-portrait{margin:0 clamp(16px,5vw,40px) 28px}
- .ed-viver-portrait .ed-viver-cap{top:calc(var(--pop) / 2 - 11px);left:auto;right:0;text-align:right;font-size:18px}
+ .ed-viver-portrait .ed-viver-cap{top:14px;left:auto;right:16px;text-align:right;font-size:18px}
+ body.home-editorial .editorial-home .ed-video{padding-bottom:calc(22.5vw + 36px)}
 }
 @media(min-width:1024px){
- .ed-viver-portrait{margin:0 0 clamp(28px,3.4vw,56px) clamp(20px,2.6vw,48px);padding-top:0}
+ .ed-viver-portrait{margin:0 0 clamp(28px,3.4vw,56px) clamp(20px,2.6vw,48px)}
  .ed-viver-portrait .ed-viver-cap{left:32px;bottom:28px}
 }
 @media(max-width:500px){.ed-viver-portrait .ed-viver-cap{font-size:16px}}
+
+/* 14) Ondas da proposta (NOVO 3, opção A): 2 camadas SVG em vermelhos um pouco mais claro/escuro que #990d17, deriva lenta + parallax leve.
+   Ficam atrás do conteúdo (z-index 0), embaixo da seção, sem tocar a AA do texto/formulário (branco sobre o vermelho mais claro #a8111c: ≥7:1). */
+.ed-prop{position:relative;overflow:clip;isolation:isolate}
+.ed-prop>.ed-wrap{position:relative;z-index:1}
+.ed-ondas{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;pointer-events:none;transform:translateY(var(--par,0px))}
+.ed-ondas .ond{position:absolute;left:0;bottom:0;width:200%;height:100%;display:block;will-change:auto}
+.ed-ondas .ond-a path{fill:#b3141f;fill-opacity:.55}
+.ed-ondas .ond-b path{fill:#7a0a12;fill-opacity:.5}
+.ed-ondas .ond-b{height:78%}
+.ed-ondas.is-on .ond-a{animation:ond-a 70s linear infinite}
+.ed-ondas.is-on .ond-b{animation:ond-b 110s linear infinite}
+@keyframes ond-a{to{transform:translateX(-50%)}}
+@keyframes ond-b{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:700px){.ed-ondas{height:40%}.ed-ondas .ond-b{display:none}}
+@media(prefers-reduced-motion:reduce){.ed-ondas .ond{animation:none!important}}

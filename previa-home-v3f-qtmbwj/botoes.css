@@ -1,0 +1,68 @@
+/* ============================================================================================
+   Componente ÚNICO de botão da Virtù (NOVO 13). Mesmo tamanho, fonte, padding, altura, raio, seta e transição em TODO o site;
+   as variantes mudam SÓ a cor.  Carregado por último em todas as páginas.
+   Tokens:   --btn-fs 15px | --btn-h 52px (48px no celular) | --btn-px 24px | --btn-r 5px (--radius-ui) | --btn-gap 24px | --btn-arrow 20px
+   Variantes (cor): 1 claro/bege cheio · 2 vermelho cheio #990d17 · 3 contorno vermelho (fundo claro) · 4 link com linha · 5 contorno em fundo escuro
+   Largura: natural do texto + padding; largura total só onde o layout da página já pede (formulário, coluna do hero, barras no celular).
+   ============================================================================================ */
+:root{--btn-fs:15px;--btn-lh:1.4;--btn-h:52px;--btn-px:24px;--btn-r:var(--radius-ui,5px);--btn-gap:24px;--btn-arrow:20px;
+  --btn-t:background-color .25s,color .25s,border-color .25s;--btn-red:#990d17;--btn-bege:#f3f1ec;--btn-ink:#20201f}
+@media(max-width:700px){:root{--btn-h:48px;--btn-px:20px;--btn-gap:16px}}
+
+/* ---- base: botões (variantes 1, 2, 3, 5) ---- */
+html body :is(.button,.approved-action[data-name^="Botão"],.vd-btn,.ed-link:not(.ed-fcard .ed-link)):not(#_):not(#__){
+  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:var(--btn-gap)!important;min-height:var(--btn-h)!important;padding:0 var(--btn-px)!important;border-radius:var(--btn-r)!important;
+  font:400 var(--btn-fs)/var(--btn-lh) var(--font-body,Geist,sans-serif)!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;
+  border-width:1px!important;border-style:solid!important;transition:var(--btn-t),transform .25s!important;cursor:pointer;transform:none}
+/* texto e seta com o mesmo tamanho em qualquer marcação (<span class=arrow>, <p>↗</p>, ::after) */
+html body :is(.button,.approved-action[data-name^="Botão"],.vd-btn,.ed-link:not(.ed-fcard .ed-link))>:is(p,span){font:inherit!important;line-height:inherit!important;margin:0!important;color:inherit!important}
+html body :is(.button .arrow,.vd-btn .arrow,.approved-action[data-name^="Botão"]>p:last-child,.approved-action[data-name="text-link"]>p:last-child){font-size:var(--btn-arrow)!important;line-height:1!important;flex:0 0 auto!important}
+html body .ed-link::after{font-size:var(--btn-arrow)!important;line-height:1!important}
+html body :is(.button,.approved-action,.ed-link) :is(svg,img){max-height:var(--btn-arrow)}
+
+/* ---- 2) VERMELHO CHEIO #990d17 (padrão) ---- */
+html body :is(.button,.approved-action[data-name^="Botão"],.vd-btn):not(#_):not(#__):not(#___){
+  background:var(--btn-red)!important;background-image:none!important;color:#fff!important;border-color:var(--btn-red)!important;box-shadow:none!important}
+html body :is(.button,.approved-action[data-name^="Botão"],.vd-btn):not(#_):not(#__):not(#___):is(:hover,:focus-visible){
+  background:var(--btn-bege)!important;color:var(--btn-red)!important;border-color:var(--btn-bege)!important;transform:none!important;opacity:1!important}
+html body :is(.button,.approved-action[data-name^="Botão"],.vd-btn):not(#_):not(#__):not(#___) :is(svg *){stroke:currentColor!important}
+html body .vd-btn:not(#_):not(#__):not(#___){border-color:#ffffff8c!important} /* nas barras de vidro a borda clara ajuda a leitura sobre a capa */
+html body .vd-btn:not(#_):not(#__):not(#___):is(:hover,:focus-visible){border-color:var(--btn-bege)!important}
+
+/* ---- 1) CLARO / BEGE CHEIO: botão do hero, seção vermelha de fechamento (home e internas) ---- */
+html body :is(main>section:last-of-type:has(.approved-action,.button),section.contact,.ed-prop) :is(.approved-action[data-name^="Botão"],.button,.ed-link):not(#_):not(#__):not(#___),
+html body .ed-hero .ed-rest .ed-link:not(#_):not(#__):not(#___){
+  background:var(--btn-bege)!important;background-image:none!important;color:var(--btn-ink)!important;border-color:var(--btn-bege)!important}
+html body :is(main>section:last-of-type:has(.approved-action,.button),section.contact,.ed-prop) :is(.approved-action[data-name^="Botão"],.button,.ed-link):not(#_):not(#__):not(#___):is(:hover,:focus-visible),
+html body .ed-hero .ed-rest .ed-link:not(#_):not(#__):not(#___):is(:hover,:focus-visible,:active){
+  background:var(--btn-red)!important;color:#fff!important;border-color:var(--btn-red)!important}
+html body .ed-hero .ed-rest .ed-link:not(#_):not(#__){width:100%} /* coluna do hero: largura da coluna, como aprovado */
+
+/* ---- 3) CONTORNO VERMELHO em fundo claro (home) ---- */
+html body :is(.ed-video,.ed-about) .ed-link:not(#_):not(#__):not(#___){background:transparent!important;color:var(--btn-ink)!important;border-color:var(--btn-red)!important}
+html body :is(.ed-video,.ed-about) .ed-link:not(#_):not(#__):not(#___):is(:hover,:focus-visible,:active){background:var(--btn-red)!important;color:#fff!important}
+
+/* ---- 5) CONTORNO CLARO em fundo escuro ("Ver todos os álbuns", "Conhecer o acesso gravado") ---- */
+html body :is(.ed-more-events,.approved-action[data-name^="Botão"][style*="background-color"]:not([style*="d6b477"])):not(#_):not(#__):not(#___){border-color:currentColor}
+html body .ed-more-events:not(#_):not(#__):not(#___){background:transparent!important;color:var(--btn-bege)!important;border-color:var(--btn-bege)!important}
+html body .ed-more-events:not(#_):not(#__):not(#___):is(:hover,:focus-visible){background:var(--btn-bege)!important;color:var(--btn-ink)!important}
+
+/* ---- 4) LINK com linha e seta ("Solicitar proposta", "Conheça o gravado") — mesma fonte/seta, só a linha ---- */
+html body :is(.approved-action[data-name="text-link"],.ed-fcard .ed-link):not(#_):not(#__){
+  display:inline-flex!important;align-items:center!important;justify-content:space-between!important;gap:var(--btn-gap)!important;
+  min-height:48px!important;padding:0!important;border-radius:0!important;font:400 var(--btn-fs)/var(--btn-lh) var(--font-body,Geist,sans-serif)!important;letter-spacing:0!important}
+html body .approved-action[data-name="text-link"]>p:first-child{font:inherit!important;line-height:inherit!important;margin:0!important}
+html body .ed-fcard .ed-link:not(#_):not(#__){min-height:48px!important}
+
+/* ---- foco por teclado: mesmo anel em todos ---- */
+html body :is(.button,.approved-action,.vd-btn,.ed-link):not(#_):not(#__):focus-visible{outline:2px solid currentColor!important;outline-offset:3px!important}
+
+@media(max-width:700px){
+  html body :is(.button,.approved-action[data-name^="Botão"],.vd-btn,.ed-link):not(#_):not(#__){white-space:normal!important}
+}
+@media(prefers-reduced-motion:reduce){html body :is(.button,.approved-action,.vd-btn,.ed-link):not(#_):not(#__){transition:none!important}}
+
+/* ---- 5) contorno dourado em fundo escuro (Mentoria: "Conhecer o acesso gravado"): só cor, mesmo componente ---- */
+html body .approved-action[data-name^="Botão"][style*="rgba(214,180,119"]:not(#_):not(#__):not(#___):not(#____){background:transparent!important;color:var(--btn-bege)!important;border-color:#d6b477a0!important}
+html body .approved-action[data-name^="Botão"][style*="rgba(214,180,119"]:not(#_):not(#__):not(#___):not(#____):is(:hover,:focus-visible){background:var(--btn-bege)!important;color:var(--btn-ink)!important;border-color:var(--btn-bege)!important}
