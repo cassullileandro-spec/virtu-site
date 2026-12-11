@@ -222,7 +222,9 @@
     const mm = gsap.matchMedia();
     const TOP = 48; // altura do cabeçalho fixo: o palco encosta logo abaixo dele
     const LAST = chapters.length - 1;
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+    // PARTE 2 (pedido do Leandro): o palco fixo conduzido pela rolagem foi DESATIVADO; "Sete momentos" é um carrossel simples em todos os tamanhos (bloco abaixo).
+    // O código do palco fica aqui, sem efeito ('not all' nunca casa), para voltar atrás trocando só esta consulta.
+    mm.add('not all', () => {
       // Palco sem pino: a seção tem a altura de uma tela. Quando o palco está alinhado, cada gesto
       // (roda, trackpad, teclas, toque) troca UM momento; nas pontas o gesto sai para a página, sem prender.
       momentos.classList.add('is-pinned');
@@ -440,8 +442,8 @@
       };
     });
 
-    mm.add('(max-width: 767px)', () => {
-      // Celular: o carrossel é rolagem do próprio usuário, não animação; no movimento reduzido só some a entrada e o suave.
+    mm.add('all', () => {
+      // Carrossel (todos os tamanhos): o carrossel é rolagem do próprio usuário, não animação; no movimento reduzido só some a entrada e o suave.
       const still = reduceMotion.matches;
       momentos.classList.add('is-carousel');
       list.setAttribute('role', 'group');
@@ -450,9 +452,24 @@
       const seg = Object.assign(document.createElement('div'), {className: 'mom-seg'});
       stage.append(seg);
       const buttons = buildButtons(seg);
-      const mark = index => buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
+      stage.setAttribute('aria-roledescription', 'carrossel');
+      const arrows = Object.assign(document.createElement('div'), {className: 'mom-arrows'});
+      const arrow = dir => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'mom-arrow';
+        b.setAttribute('aria-label', dir < 0 ? 'Momento anterior' : 'Próximo momento');
+        b.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
+        return b;
+      };
+      const prevB = arrow(-1), nextB = arrow(1);
+      arrows.append(prevB, nextB); stage.append(arrows);
+      const mark = index => {
+        buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
+        prevB.setAttribute('aria-disabled', String(index === 0)); nextB.setAttribute('aria-disabled', String(index === LAST));
+      };
+      const pad = () => parseFloat(getComputedStyle(list).scrollPaddingLeft) || 24;
       const nearest = () => {
-        const start = list.getBoundingClientRect().left + 24;
+        const start = list.getBoundingClientRect().left + pad();
         let best = 0, bestDistance = Infinity;
         chapters.forEach((chapter, i) => {
           const distance = Math.abs(chapter.getBoundingClientRect().left - start);
@@ -462,8 +479,35 @@
       };
       const onScroll = () => mark(nearest());
       list.addEventListener('scroll', onScroll, {passive: true});
-      const leftOf = i => list.scrollLeft + chapters[i].getBoundingClientRect().left - list.getBoundingClientRect().left - 24;
+      const leftOf = i => list.scrollLeft + chapters[i].getBoundingClientRect().left - list.getBoundingClientRect().left - pad();
       buttons.forEach((button, i) => button.addEventListener('click', () => list.scrollTo({left: leftOf(i), behavior: still ? 'auto' : 'smooth'})));
+      const go = i => list.scrollTo({left: leftOf(clamp(i, 0, LAST)), behavior: still ? 'auto' : 'smooth'});
+      const onPrev = () => go(nearest() - 1), onNext = () => go(nearest() + 1);
+      prevB.addEventListener('click', onPrev); nextB.addEventListener('click', onNext);
+      const onKey = e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); onNext(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); onPrev(); }
+        else if (e.key === 'Home') { e.preventDefault(); go(0); }
+        else if (e.key === 'End') { e.preventDefault(); go(LAST); }
+      };
+      list.addEventListener('keydown', onKey);
+      // arrastar com o mouse (toque já é nativo): só o gesto horizontal; a roda vertical segue para a página
+      let drag = null;
+      const onDown = e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = {x: e.clientX, left: list.scrollLeft, from: nearest(), moved: false}; };
+      const onMove = e => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        if (!drag.moved && Math.abs(dx) < 5) return;
+        drag.moved = true; list.classList.add('is-dragging'); list.scrollLeft = drag.left - dx;
+      };
+      const onUp = e => {
+        if (!drag) return;
+        const d = drag, dx = e.clientX - d.x; drag = null; list.classList.remove('is-dragging');
+        if (d.moved) go(dx < -60 ? d.from + 1 : dx > 60 ? d.from - 1 : d.from);
+      };
+      list.addEventListener('pointerdown', onDown); addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp);
+      const onDragStart = e => e.preventDefault();
+      list.addEventListener('dragstart', onDragStart);
       // um gesto = um cartão: o toque decide o cartão seguinte (ou anterior) e a rolagem vai só até ele
       let t0 = null;
       const onTouchStart = e => { t0 = e.touches.length === 1 ? {x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp, i: nearest()} : null; };
@@ -483,6 +527,9 @@
       return () => {
         list.removeEventListener('scroll', onScroll);
         list.removeEventListener('touchstart', onTouchStart); list.removeEventListener('touchend', onTouchEnd);
+        list.removeEventListener('keydown', onKey); list.removeEventListener('pointerdown', onDown); list.removeEventListener('dragstart', onDragStart);
+        removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
+        arrows.remove(); stage.removeAttribute('aria-roledescription');
         if (entry) { entry.scrollTrigger && entry.scrollTrigger.kill(); entry.kill(); }
         gsap.set(chapters[0], {clearProps: 'all'});
         seg.remove();

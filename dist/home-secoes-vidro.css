@@ -10,9 +10,9 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
 .ed-vidro .vd-lista{display:block}
 .ed-vidro .vd-secao{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100vh;height:100svh;background:#151515;color:#fff;--pos-d:50%;--pos-p:50%}
 .ed-vidro .vd-capa{position:absolute;inset:0;margin:0;z-index:-1}
+.ed-vidro .vd-fundo{display:none}
 .ed-vidro .vd-capa picture{display:block;width:100%;height:100%}
 .ed-vidro .vd-capa img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos-d) 50%}
-@media(max-aspect-ratio:1/1){.ed-vidro .vd-capa img{object-position:var(--pos-p) 50%}}
 /* véu escuro sob a barra: o hero tem a sobreposição escura do vídeo atrás do vidro; sem ele, o texto branco não passa de AA sobre capas de tom médio (Oficina, Vanguard) nem sobre a Meta V (fundo branco). Cobre só a faixa da barra e some em degradê para cima. */
 .ed-vidro .vd-secao::after{content:'';position:absolute;left:0;right:0;bottom:0;height:230px;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(15,14,13,.8) 0,rgba(15,14,13,.8) 156px,rgba(15,14,13,0) 100%)}
 @media(max-width:900px){.ed-vidro .vd-secao::after{height:350px;background:linear-gradient(0deg,rgba(15,14,13,.8) 0,rgba(15,14,13,.8) 280px,rgba(15,14,13,0) 100%)}}
@@ -20,8 +20,6 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
 .home-editorial .ed-vidro .vd-passage{position:absolute;left:0;right:0;bottom:0;top:auto;inset:auto 0 0;z-index:2}
 .home-editorial .ed-vidro .vd-passage::before{position:absolute;left:16px;bottom:100%;margin-bottom:12px;padding:6px 10px;border-radius:99px;background:#000a;color:#fff;font:500 11px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
 .home-editorial .ed-vidro .vd-passage[data-provisorio]::before{content:'Capa provisória'}
-@media(max-aspect-ratio:1/1){.home-editorial .ed-vidro .vd-passage::before{content:'Recorte provisório · arte vertical em produção'}.home-editorial .ed-vidro .vd-passage[data-provisorio]::before{content:'Capa provisória · recorte provisório'}}
-@media(max-aspect-ratio:1/1){.home-editorial .ed-vidro .vd-passage[data-vertical]::before{display:none}}
 /* 3 colunas (título · texto · botão) com as mesmas divisórias do hero */
 .home-editorial .ed-vidro .home-numbers dl{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr)}
 .home-editorial .ed-vidro .home-numbers dl>div{align-items:center}
@@ -52,3 +50,15 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
 @media(prefers-reduced-transparency:reduce){.home-editorial .ed-vidro .home-numbers{background:rgba(15,14,13,.92);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .ed-vidro,.ed-vidro .vd-secao{scroll-snap-type:none;scroll-snap-align:none}
 
+
+/* ===== celular e tablet em pé (≤900 px de largura ou retrato): a seção NÃO ocupa 100svh. A capa 16:9 aparece INTEIRA e a barra (mesmo componente do hero) vem logo abaixo,
+   sobre uma cópia desfocada da própria capa (vidro de verdade). Sem recorte, sem véu escuro. Desktop segue 100vw × 100vh. ===== */
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ .ed-vidro .vd-secao{height:auto;display:flex;flex-direction:column}
+ .ed-vidro .vd-secao::after{display:none}
+ .ed-vidro .vd-capa{position:relative;inset:auto;z-index:auto;width:100%;height:auto;aspect-ratio:16/9}
+ .ed-vidro .vd-fundo{display:block;position:absolute;left:-8%;top:-8%;width:116%;height:116%;max-width:none;object-fit:cover;z-index:-2;filter:blur(46px) saturate(1.25) brightness(.5);transform:translateZ(0)}
+ .ed-vidro #jornada-3 .vd-fundo{filter:blur(46px) saturate(1.1) brightness(.32)}
+ .home-editorial .ed-vidro .vd-passage{position:relative;inset:auto;left:auto;right:auto;bottom:auto;top:auto}
+ .ed-vidro .vd-vidro .button.vd-btn{min-height:48px}
+}
