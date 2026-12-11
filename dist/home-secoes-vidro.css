@@ -210,3 +210,15 @@ body.home-editorial .editorial-home .ed-video{padding-bottom:calc(9.6vw + 40px)}
 @keyframes ond-b{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:700px){.ed-ondas{height:40%}.ed-ondas .ond-b{display:none}}
 @media(prefers-reduced-motion:reduce){.ed-ondas .ond{animation:none!important}}
+
+/* 15) VARIANTE (desligada por padrão): destaque .ed-g dos títulos em DOURADO. Uma chave por título, classes no <body>:
+   g-dourado-1 "O que acontece quando a Veridiana sobe ao palco?" (bege → #a67c32) · g-dourado-2 "O que o seu público vai viver" (vermelho → #d6b477, 4,4:1, título grande)
+   g-dourado-3 "07 momentos que conduzem a plateia" (bege → #a67c32) · g-dourado-4 "Histórias que vão além do palco" (escuro → #d6b477)
+   g-dourado-5 "Depoimentos em vídeo" (escuro → #d6b477) · g-dourado-6 "Onde a Veridiana esteve este ano" (escuro → #d6b477) · g-dourado-todos liga os 6.
+   Uma variável por título: --ed-g-1 … --ed-g-6. Sem a classe nada muda. Ligar na prévia: node scripts/build-previa.mjs --titulos-dourado[=todos|1,3,5] */
+body.home-editorial:is(.g-dourado-todos,.g-dourado-1) .ed-video h2 .ed-g{color:var(--ed-g-1,var(--ed-gold-claro))}
+body.home-editorial:is(.g-dourado-todos,.g-dourado-2) .ed-viver h2 .ed-g{color:var(--ed-g-2,var(--ed-gold))}
+body.home-editorial:is(.g-dourado-todos,.g-dourado-3) .ed-mom2 h2 .ed-g{color:var(--ed-g-3,var(--ed-gold-claro))}
+body.home-editorial:is(.g-dourado-todos,.g-dourado-4) .ed-depo>.ed-wrap>h2 .ed-g{color:var(--ed-g-4,var(--ed-gold))}
+body.home-editorial:is(.g-dourado-todos,.g-dourado-5) .ed-proof-title h3 .ed-g{color:var(--ed-g-5,var(--ed-gold))}
+body.home-editorial:is(.g-dourado-todos,.g-dourado-6) .ed-eventos h2 .ed-g{color:var(--ed-g-6,var(--ed-gold))}

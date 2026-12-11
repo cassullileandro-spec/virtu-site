@@ -4,7 +4,9 @@
    tabindex="0" e aria-disabled="true". Aparência, hover e foco continuam iguais (o CSS não depende de href). noindex,nofollow é mantido.
    Código-fonte (dist/, sources/) NÃO é alterado. Voltar = publicar o dist/ normal.
    Uso:  node scripts/build-previa.mjs            (gera ./dist-previa)
-         node scripts/build-previa.mjs --check    (só conta os links navegáveis de cada página do dist/) */
+         node scripts/build-previa.mjs --check    (só conta os links navegáveis de cada página do dist/)
+   Chaves OPCIONAIS (todas desligadas por padrão):
+         --titulos-dourado[=todos|1,2,..]  destaque dos títulos vermelhos → dourado (ver bloco 15 de home-secoes-vidro.css) */
 import {cpSync, rmSync, readdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -45,11 +47,16 @@ if (process.argv.includes('--check')) {
 if (existsSync(out)) rmSync(out, {recursive: true, force: true});
 cpSync(src, out, {recursive: true});
 let total = 0;
+const arg = name => process.argv.find(a => a === name || a.startsWith(name + '='));
+const dourado = arg('--titulos-dourado');
+const gClasses = dourado ? (dourado.includes('=') ? dourado.split('=')[1].split(',').map(k => k === 'todos' ? 'g-dourado-todos' : `g-dourado-${k.trim()}`) : ['g-dourado-todos']) : [];
 for (const f of pages) {
   const p = join(out, f);
-  const {result, n} = transform(readFileSync(p, 'utf8'));
+  let {result, n} = transform(readFileSync(p, 'utf8'));
+  if (gClasses.length && f === 'index.html') result = result.replace(/<body\b([^>]*?)class="([^"]*)"/, (m, pre, c) => `<body${pre}class="${c} ${gClasses.join(' ')}"`);
   writeFileSync(p, result.replace('</head>', '<style data-previa>a[data-previa]{cursor:default}</style></head>'));
   total += n;
   console.log(f.padEnd(34), n, 'links desativados');
 }
 console.log('TOTAL', total, '→', out);
+if (gClasses.length) console.log('títulos em dourado:', gClasses.join(' '));
