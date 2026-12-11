@@ -1,0 +1,47 @@
+/* ===== v3f · PROTÓTIPO · "Por onde sua empresa precisa começar?" em 5 seções grandes com barra de vidro ===== */
+.home-editorial .ed-vidro{padding-inline:0!important;padding-bottom:0!important;background:var(--ed-paper)}
+.ed-vidro .vd-topo{padding-inline:var(--gutter,22px);max-width:none}
+body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
+.ed-vidro .vd-topo .journeys-guide{display:block!important;padding:0 0 40px;margin:0}
+.ed-vidro .vd-lista{display:block}
+.ed-vidro .vd-secao{--vd-tint:#0f0e0d;--vd-tint-a:.68;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px var(--gutter,22px) 28px;background:#151515;color:#fff;
+ --vd-w:100%}
+.ed-vidro .vd-fundo{position:absolute;inset:-8%;width:116%;height:116%;max-width:none;object-fit:cover;z-index:-1;filter:blur(46px) saturate(1.25) brightness(.55);transform:translateZ(0)}
+.ed-vidro .vd-capa{margin:0;position:relative;width:var(--vd-w);aspect-ratio:16/9;background:#1c1c1c;box-shadow:0 18px 60px #0007;overflow:hidden}
+.ed-vidro .vd-capa img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+.ed-vidro .vd-vidro{position:relative;width:var(--vd-w);display:grid;grid-template-columns:1fr;gap:12px;padding:22px 24px 24px;color:#fff;border:1px solid #ffffff59;border-radius:20px;
+ background:color-mix(in srgb,var(--vd-tint) calc(var(--vd-tint-a)*100%),transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff33,0 10px 40px #0005}
+.ed-vidro .vd-num{font:500 13px/1 var(--font-body);letter-spacing:.16em;color:#ffffffd9;font-variant-numeric:tabular-nums}
+body.home-editorial .ed-vidro .vd-vidro h3{margin:0;font-family:var(--font-heading)!important;font-size:clamp(26px,2.6vw,36px)!important;line-height:1.1!important;letter-spacing:-.02em!important;font-weight:400!important;color:#fff}
+.ed-vidro .vd-vidro p{margin:0;font-size:16px;line-height:1.55;color:#fff;max-width:62ch}
+.ed-vidro .vd-vidro .button.vd-btn{width:auto;margin:0;justify-self:start;background:var(--ed-red);border:1.5px solid #ffffff8c;color:#fff;white-space:nowrap}
+.ed-vidro .vd-vidro .button.vd-btn:hover,.ed-vidro .vd-vidro .button.vd-btn:focus-visible{background:#fff;border-color:#fff;color:var(--ed-red)}
+.ed-vidro .vd-vidro .button.vd-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ed-vidro .vd-secao[data-provisorio] .vd-capa::before{content:'Foto provisória';position:absolute;z-index:2;top:12px;left:12px;padding:6px 10px;border-radius:99px;background:#000a;color:#fff;font:500 11px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase}
+/* capa clara (Meta V): vidro um pouco mais escuro para manter o contraste */
+.ed-vidro #jornada-3{--vd-tint-a:.74}
+@media(min-width:1024px){
+ .ed-vidro .vd-secao{min-height:100svh;justify-content:center;gap:18px;padding-block:72px 28px;--vd-w:min(100%,calc((100svh - 72px - 28px - 18px - 150px)*16/9))}
+ .ed-vidro .vd-vidro{grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr) auto;grid-template-areas:"num p btn" "h3 p btn";column-gap:36px;row-gap:6px;align-items:center;padding:20px 28px}
+ .ed-vidro .vd-num{grid-area:num;align-self:end}
+ .ed-vidro .vd-vidro h3{grid-area:h3;align-self:start}
+ .ed-vidro .vd-vidro p{grid-area:p}
+ .ed-vidro .vd-vidro .button.vd-btn{grid-area:btn;justify-self:end}
+}
+@media(max-width:700px){.ed-vidro .vd-secao{padding:12px 14px 22px;gap:12px}.ed-vidro .vd-vidro{padding:18px 18px 20px;border-radius:16px}.ed-vidro .vd-vidro .button.vd-btn{width:100%;justify-content:space-between}.ed-vidro .vd-secao[data-provisorio] .vd-capa::before{top:8px;left:8px}}
+/* reveal discreto (só com JS e sem movimento reduzido) */
+.ed-vidro.vd-js [data-vd]{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.ed-vidro.vd-js [data-vd="vidro"]{transition-delay:.15s}
+.ed-vidro.vd-js .vd-secao.is-in [data-vd]{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.ed-vidro.vd-js [data-vd]{opacity:1!important;transform:none!important;transition:none!important}}
+.ed-vidro #jornada-3 .vd-fundo{filter:blur(46px) saturate(1.1) brightness(.34)}
+
+/* celular: sem vidro; capa inteira e bloco título/texto/botão logo abaixo, no mesmo fundo escuro (nota do Design) */
+@media(max-width:767px){.ed-vidro .vd-vidro{background:transparent;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 6px 6px}}
+/* sem suporte a backdrop-filter ou com preferência por menos transparência: fundo sólido */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ed-vidro .vd-vidro{background:rgba(15,14,13,.88)}}
+@media(prefers-reduced-transparency:reduce){.ed-vidro .vd-vidro{background:rgba(15,14,13,.92);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* sem scroll-snap (nota do Design) */
+.ed-vidro,.ed-vidro .vd-secao{scroll-snap-type:none;scroll-snap-align:none}
+
+.ed-vidro .vd-secao[data-provisorio="b"] .vd-capa::before{content:'Opção (b) · capa nova'}
