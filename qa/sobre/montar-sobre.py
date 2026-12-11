@@ -148,7 +148,7 @@ doc = doc.replace('</head>', '<link as="image" fetchpriority="high" href="assets
 doc = re.sub(r'<link href="virtu-composicao\.css[^>]*/>', '', doc)
 doc = re.sub(r'<link href="sobre(?:-comp)?\.css[^>]*/>', '', doc)
 doc = re.sub(r'<script defer="" src="sobre-pilares\.js[^>]*></script>', '', doc)
-doc = doc.replace('</head>', '<link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="sobre-comp.css?v=20261210-5" rel="stylesheet"/><script defer="" src="sobre-pilares.js?v=20261210-2"></script></head>')
+doc = doc.replace('</head>', '<link href="virtu-composicao.css?v=20261210-2" rel="stylesheet"/><link href="sobre.css?v=20261210-2" rel="stylesheet"/><link href="sobre-comp.css?v=20261210-6" rel="stylesheet"/><script defer="" src="sobre-pilares.js?v=20261210-2"></script></head>')
 doc = re.sub(r'<script defer="" src="pages\.js[^"]*"></script>', '', doc)  # só serve a formulários e ao hero antigo; esta página não tem
 (P / 'dist/veridiana.html').write_text(doc)
 print('ok', len(doc))

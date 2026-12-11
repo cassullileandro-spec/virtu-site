@@ -96,7 +96,7 @@
   .sb-hero-media{position:relative;inset:auto;flex:none;height:calc(var(--hh)*.76);overflow:hidden}
   .sb-vinheta{background:linear-gradient(0deg,var(--sb-preto) 0,rgba(15,14,13,.9) 14%,rgba(15,14,13,0) 42%),linear-gradient(180deg,rgba(15,14,13,.5),rgba(15,14,13,0) 30%)}
   /* palavra vertical: no Design ocupa a tela até y≈600; aqui o parágrafo do hero (texto que o Design omitiu) sobe o bloco, então a palavra encolhe para terminar acima do título */
-  .sb-palavra{--vx-x:-8px;--vx-y:calc(var(--hh)*.63);--vx-tam:min(27vw,calc((var(--hh)*.63 - 112px)/3.9));transform-origin:left top;transform:rotate(-90deg)}
+  .sb-palavra{--vx-x:calc(var(--sb-m) - .06*var(--vx-tam));--vx-y:calc(var(--hh)*.63);--vx-tam:min(27vw,calc((var(--hh)*.63 - 112px)/3.9));transform-origin:left top;transform:rotate(-90deg)}
   .sb-neblina{background:radial-gradient(60% 30% at 62% 74%,rgba(255,235,230,.4),transparent 70%)}
   .sb-figura{--hb:calc(var(--hh)*.83);left:calc(100%*.667 - var(--hb)*.3988);top:calc(var(--hh)*1.02 - var(--hb)*1.1768)}
   .sb-assinatura{display:none}
