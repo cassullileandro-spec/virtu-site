@@ -248,13 +248,12 @@ body.home-editorial .ed-mom2{padding-block:clamp(64px,5.2vw,84px)!important}
 @media(max-width:700px){body.home-editorial .ed-about .ed-wrap{padding-block:0}} /* celular: só o padding da seção (56px), sem somar outros 64px */
 
 /* 19) Rodada do Leandro (Veri #66) */
-/* 19.1 Celular: as duas faixas de fotos coladas (sem espaço entre as faixas nem entre as fotos); velocidade menor está no JS (home-v3.js, ~45%). */
-@media(max-width:700px){
- body.home-editorial .ed-strip .ed-strip-group{gap:0!important;padding-right:0!important}
- body.home-editorial .ed-strip .ed-strip-row+.ed-strip-row{margin-top:0!important}
- body.home-editorial .ed-strip .ed-strip-row,body.home-editorial .ed-strip .ed-strip-track{line-height:0;font-size:0}
- body.home-editorial .ed-strip .ed-strip-card{display:block;margin:0}
-}
+/* 19.1 Faixas de fotos coladas em TODAS as larguras (Veri #66): sem espaço entre as fotos nem entre as fileiras; velocidade menor do celular está no JS (home-v3.js).
+   Cada foto entra 1px sob a próxima (margin-right:-1px) para não aparecer filete escuro (sub-pixel) na emenda, nem na repetição do loop (grupo e cópia usam a mesma largura). */
+body.home-editorial .ed-strip .ed-strip-group{gap:0!important;padding-right:0!important}
+body.home-editorial .ed-strip .ed-strip-row+.ed-strip-row{margin-top:0!important}
+body.home-editorial .ed-strip .ed-strip-row,body.home-editorial .ed-strip .ed-strip-track{line-height:0;font-size:0}
+body.home-editorial .ed-strip .ed-strip-card{display:block;margin:0 -1px 0 0;border-radius:0}
 /* 19.2 Assinatura: o ROSTO (eixo entre os olhos/nariz, 60% da largura do retrato 1024×1536) fica no centro horizontal da seção, desktop e celular.
    O retrato e a faixa do nome atrás continuam alinhados entre si (só o retrato se desloca). */
 body.home-editorial .ed-signature .ed-signature-portrait{--face-x:.61;transform:translateX(calc(var(--face-x) * -100%))!important}
@@ -303,9 +302,9 @@ body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:
  body.home-editorial .ed-viver-portrait{--ih:min(max(calc((100cqh + var(--pop)) / .844), calc(100cqw * 2647 / 1800)), calc(100cqw * 2 * 2647 / 1800))}
 }
 
-/* 21) Cartões dos "07 momentos" em vidro fosco (ordem do Leandro, Veri #66): fundo branco 5% + blur de 14px (a "07" gigante e o arco atrás é que aparecem desfocados),
-   sem borda e sem sombra. Hover só clareia (branco 10%) e sobe 2px; nunca vira branco sólido. Ícone, número e textos como estavam. */
-body.home-editorial .ed-mom2 .mom2-card{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0!important;box-shadow:none;transition:background-color .25s,transform .25s}
-body.home-editorial .ed-mom2 .mom2-card:hover{background:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-red);outline-offset:3px;background:rgba(255,255,255,.10)}
+/* 21) Cartões dos "07 momentos" em vidro fosco (ordem do Leandro, Veri #66): fundo branco 2% (Leandro pediu ainda menos opacidade) + blur de 14px (a "07" gigante e o arco atrás é que aparecem desfocados),
+   sem borda e sem sombra. Hover só clareia (branco 5%) e sobe 2px; nunca vira branco sólido. Ícone, número e textos como estavam. */
+body.home-editorial .ed-mom2 .mom2-card{background:rgba(255,255,255,.02);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0!important;box-shadow:none;transition:background-color .25s,transform .25s}
+body.home-editorial .ed-mom2 .mom2-card:hover{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-red);outline-offset:3px;background:rgba(255,255,255,.05)}
 @media(prefers-reduced-motion:reduce){body.home-editorial .ed-mom2 .mom2-card{transition:none}}
