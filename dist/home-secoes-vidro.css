@@ -258,14 +258,13 @@ body.home-editorial .ed-mom2{padding-block:clamp(64px,5.2vw,84px)!important}
 /* 19.2 Assinatura: o ROSTO (eixo entre os olhos/nariz, 60% da largura do retrato 1024×1536) fica no centro horizontal da seção, desktop e celular.
    O retrato e a faixa do nome atrás continuam alinhados entre si (só o retrato se desloca). */
 body.home-editorial .ed-signature .ed-signature-portrait{--face-x:.61;transform:translateX(calc(var(--face-x) * -100%))!important}
-@media(max-width:700px){body.home-editorial .ed-signature-pause{top:24px!important}}
 /* 19.3 Sete momentos: sem contorno nos cartões (fundo, ícone e hover seguem). */
 body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:hover{border:0!important;box-shadow:none}
 /* 19.4 Foto-cartão no celular/tablet: foto de borda a borda da tela (sem margem vermelha nas laterais); textos abaixo mantêm o respiro lateral. */
 @media(max-width:1023px){
  body.home-editorial .ed-viver-portrait{margin-inline:0!important}
  body.home-editorial .ed-viver-portrait::after{border-radius:0}
- body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--head) + var(--pop)) 0 0 0)}
+ body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--head) + var(--pop) - 1px) 0 0 0)}
 }
 /* 19.5 "Liderança transformada em <setor digitado>" (Veri #66): DESKTOP (≥701px) tudo na mesma linha, largura reservada pela maior palavra (o texto fixo não anda);
    CELULAR (≤700px, mesmo corte das duas faixas de fotos) em duas linhas exatas: "Liderança transformada" / "em <setor>", centralizado, altura fixa (não pula).
@@ -296,10 +295,17 @@ body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:
 @media(min-width:1024px){
  body.home-editorial .ed-viver-portrait{margin:0!important}
  body.home-editorial .ed-viver-portrait::after{border-radius:0}
- body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(var(--ctop) calc(var(--ex) * (1 - var(--fx))) max(0px,calc(var(--ih) - var(--ctop) - 100cqh)) calc(var(--ex) * var(--fx)))}
+ body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--ctop) - 1px) calc(var(--ex) * (1 - var(--fx))) max(0px,calc(var(--ih) - var(--ctop) - 100cqh)) calc(var(--ex) * var(--fx)))} /* -1px: cobre a emenda fracionária com o bege (linha rosa de ~1 px) */
 }
 
 /* 20.1) Em larguras estreitas do desktop (1024–1500) a foto sozinha não alcança a altura da seção com o limite de 1,3×: sobe o limite para 2× (corta só as laterais) para NÃO sobrar faixa vermelha embaixo. */
 @media(min-width:1024px){
  body.home-editorial .ed-viver-portrait{--ih:min(max(calc((100cqh + var(--pop)) / .844), calc(100cqw * 2647 / 1800)), calc(100cqw * 2 * 2647 / 1800))}
 }
+
+/* 21) Cartões dos "07 momentos" em vidro fosco (ordem do Leandro, Veri #66): fundo branco 5% + blur de 14px (a "07" gigante e o arco atrás é que aparecem desfocados),
+   sem borda e sem sombra. Hover só clareia (branco 10%) e sobe 2px; nunca vira branco sólido. Ícone, número e textos como estavam. */
+body.home-editorial .ed-mom2 .mom2-card{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0!important;box-shadow:none;transition:background-color .25s,transform .25s}
+body.home-editorial .ed-mom2 .mom2-card:hover{background:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-red);outline-offset:3px;background:rgba(255,255,255,.10)}
+@media(prefers-reduced-motion:reduce){body.home-editorial .ed-mom2 .mom2-card{transition:none}}
