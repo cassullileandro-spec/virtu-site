@@ -267,13 +267,39 @@ body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:
  body.home-editorial .ed-viver-portrait::after{border-radius:0}
  body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--head) + var(--pop)) 0 0 0)}
 }
-/* 19.5 "Liderança transformada em" numa linha; o setor digitado embaixo, em linha de altura fixa (não pula), centralizado como o resto da seção.
+/* 19.5 "Liderança transformada em <setor digitado>" (Veri #66): DESKTOP (≥701px) tudo na mesma linha, largura reservada pela maior palavra (o texto fixo não anda);
+   CELULAR (≤700px, mesmo corte das duas faixas de fotos) em duas linhas exatas: "Liderança transformada" / "em <setor>", centralizado, altura fixa (não pula).
    A palavra inteira reserva a largura (parte não digitada invisível), então não treme ao digitar. */
-.home-clients-heading.is-typing{flex-direction:column!important;align-items:center;gap:4px!important}
-.home-clients-heading.is-typing .ed-typed{display:block;width:100%;height:1.2em;line-height:1.2;text-align:center;white-space:nowrap}
-.ed-typed-live{position:static!important}
-.ed-typed-live::after{content:none!important}
+.ed-typed-em{display:none}
 .ed-typed-rest{visibility:hidden}
 .ed-typed-done{position:relative}
 .ed-typed-done::after{content:'';position:absolute;left:100%;top:.2em;margin-left:2px;width:2px;height:.82em;background:currentColor;opacity:.7;animation:ed-cursor 1.1s steps(1) infinite}
+.ed-typed-live::after{content:none!important}
 @media(prefers-reduced-motion:reduce){.ed-typed-done::after{animation:none}}
+@media(min-width:701px){
+ .home-clients-heading.is-typing{flex-direction:row!important;align-items:baseline;gap:.3em!important}
+ .home-clients-heading.is-typing .ed-typed{display:inline-grid;width:auto;height:auto;text-align:left;line-height:1.2}
+ .home-clients-heading.is-typing .ed-typed-live{position:absolute!important;left:0;top:0;white-space:nowrap}
+}
+@media(max-width:700px){
+ .home-clients-heading.is-typing{flex-direction:column!important;align-items:center;gap:2px!important}
+ .home-clients-heading.is-typing .ed-typed{display:block;width:100%;height:1.2em;line-height:1.2;text-align:center;white-space:nowrap}
+ .home-clients-heading.is-typing .ed-typed-sz{display:none}
+ .home-clients-heading.is-typing .ed-typed-em{display:inline;color:var(--ed-ink)}
+ .home-clients-heading.is-typing .ed-typed-live{position:static!important}
+ .home-clients-heading.is-typing .ed-h-em{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+
+/* 20) Desktop: a foto-cartão também vai de borda a borda da sua coluna (Veri #66, correção do Leandro): encosta na borda esquerda da tela,
+   no topo e na base da seção (sem faixa vermelha embaixo, sem margem à esquerda), sem cantos arredondados. Só o texto mantém padding.
+   Vale para todas as larguras ≥1024 (a coluna do texto começa exatamente onde a foto termina). */
+@media(min-width:1024px){
+ body.home-editorial .ed-viver-portrait{margin:0!important}
+ body.home-editorial .ed-viver-portrait::after{border-radius:0}
+ body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(var(--ctop) calc(var(--ex) * (1 - var(--fx))) max(0px,calc(var(--ih) - var(--ctop) - 100cqh)) calc(var(--ex) * var(--fx)))}
+}
+
+/* 20.1) Em larguras estreitas do desktop (1024–1500) a foto sozinha não alcança a altura da seção com o limite de 1,3×: sobe o limite para 2× (corta só as laterais) para NÃO sobrar faixa vermelha embaixo. */
+@media(min-width:1024px){
+ body.home-editorial .ed-viver-portrait{--ih:min(max(calc((100cqh + var(--pop)) / .844), calc(100cqw * 2647 / 1800)), calc(100cqw * 2 * 2647 / 1800))}
+}
