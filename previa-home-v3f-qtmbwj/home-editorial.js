@@ -4,39 +4,22 @@
   if (!home) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const heroFilm = home.querySelector('.ed-hero-film');
-  const heroToggle = home.querySelector('.ed-video-toggle');
-  let userPaused = false, heroVisible = true, reducedPlayback = false;
+  let heroVisible = true;
+  // Sem botão de pausa: o vídeo do hero toca sozinho; para só com prefers-reduced-motion, aba oculta ou hero fora da tela.
   const syncHero = () => {
-    const paused = (motion.matches && !reducedPlayback) || userPaused || document.hidden || !heroVisible;
+    const paused = motion.matches || document.hidden || !heroVisible;
     if (paused) heroFilm.pause();
     else heroFilm.play().catch(() => {});
-    if (heroToggle) { // o botão "Pausar vídeo" foi retirado da home; o vídeo segue tocando e respeita prefers-reduced-motion
-      heroToggle.textContent = paused ? 'Reproduzir vídeo' : 'Pausar vídeo';
-      heroToggle.setAttribute('aria-pressed', String(paused));
-    }
   };
-  if (heroToggle) heroToggle.addEventListener('click', () => {
-    userPaused = !heroFilm.paused;
-    reducedPlayback = !userPaused;
-    syncHero();
-  });
   // Native autoplay can start after the observer has already paused an off-screen film.
   heroFilm.addEventListener('play', syncHero);
-  motion.addEventListener('change', () => { reducedPlayback = false; syncHero(); });
+  motion.addEventListener('change', syncHero);
   document.addEventListener('visibilitychange', syncHero);
   new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncHero(); }).observe(home.querySelector('.ed-opening'));
   syncHero();
 
   const signature = home.querySelector('.ed-signature');
-  const signatureToggle = home.querySelector('.ed-signature-pause');
   let syncSignature = () => {};
-  // o botão "Pausar movimento" foi retirado da home; o nome segue animado e respeita prefers-reduced-motion (CSS)
-  if (signatureToggle) signatureToggle.addEventListener('click', () => {
-    const paused = signature.classList.toggle('is-paused');
-    signatureToggle.setAttribute('aria-pressed', String(paused));
-    signatureToggle.textContent = paused ? 'Reproduzir movimento' : 'Pausar movimento';
-    syncSignature();
-  });
   new IntersectionObserver(([entry]) => {
     signature.classList.toggle('is-visible', entry.isIntersecting);
     syncSignature();
@@ -199,7 +182,7 @@
       drift.timeScale(drift.timeScale() + (target - drift.timeScale()) * (1 - Math.exp(-delta / 220)));
     };
     syncSignature = () => {
-      const active = signature.classList.contains('is-visible') && !signature.classList.contains('is-paused') && !document.hidden;
+      const active = signature.classList.contains('is-visible') && !document.hidden;
       drift.paused(!active);
       gsap.ticker.remove(followScroll);
       if (active) gsap.ticker.add(followScroll);
@@ -219,7 +202,7 @@
     const setScale = gsap.quickSetter(scene, 'scale');
     let target = 0, current = 0;
     const trigger = ScrollTrigger.create({trigger:signature, start:'top top', end:'bottom bottom', onUpdate:self => {
-      if (!signature.classList.contains('is-paused')) target = self.progress;
+      target = self.progress;
     }});
     target = current = trigger.progress;
     const distance = () => Math.max(0, track.scrollWidth - window.innerWidth * .94);
