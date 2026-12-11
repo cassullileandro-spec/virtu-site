@@ -194,3 +194,19 @@ body.home-editorial .editorial-home .ed-video{padding-bottom:calc(9.6vw + 40px)}
  .ed-viver-portrait .ed-viver-cap{left:32px;bottom:28px}
 }
 @media(max-width:500px){.ed-viver-portrait .ed-viver-cap{font-size:16px}}
+
+/* 14) Ondas da proposta (NOVO 3, opção A): 2 camadas SVG em vermelhos um pouco mais claro/escuro que #990d17, deriva lenta + parallax leve.
+   Ficam atrás do conteúdo (z-index 0), embaixo da seção, sem tocar a AA do texto/formulário (branco sobre o vermelho mais claro #a8111c: ≥7:1). */
+.ed-prop{position:relative;overflow:clip;isolation:isolate}
+.ed-prop>.ed-wrap{position:relative;z-index:1}
+.ed-ondas{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:0;pointer-events:none;transform:translateY(var(--par,0px))}
+.ed-ondas .ond{position:absolute;left:0;bottom:0;width:200%;height:100%;display:block;will-change:auto}
+.ed-ondas .ond-a path{fill:#b3141f;fill-opacity:.55}
+.ed-ondas .ond-b path{fill:#7a0a12;fill-opacity:.5}
+.ed-ondas .ond-b{height:78%}
+.ed-ondas.is-on .ond-a{animation:ond-a 70s linear infinite}
+.ed-ondas.is-on .ond-b{animation:ond-b 110s linear infinite}
+@keyframes ond-a{to{transform:translateX(-50%)}}
+@keyframes ond-b{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:700px){.ed-ondas{height:40%}.ed-ondas .ond-b{display:none}}
+@media(prefers-reduced-motion:reduce){.ed-ondas .ond{animation:none!important}}
