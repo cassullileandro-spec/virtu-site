@@ -70,3 +70,124 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
 @media(max-width:1100px){.ed-hero .ed-rest .ed-link{gap:16px;padding-inline:20px}}
 @media(min-width:701px) and (max-width:1100px){body.home-editorial .ed-fcard h3{font-size:clamp(18px,2.6vw,21px)!important}.ed-mini b{font-size:22px}}
 @media(max-width:700px){body.home-editorial .ed-fcard h3{font-size:clamp(20px,6.4vw,25px)!important}}
+
+/* ===== Ajustes finais pedidos pelo Leandro (11/12) ===== */
+/* 1) palavra órfã: o navegador equilibra a última linha dos parágrafos (e "decidir e agir." leva espaços sem quebra no HTML) */
+.editorial-home :is(p,dd,li,figcaption){text-wrap:pretty}
+.editorial-home :is(.ed-fcard p,.ed-about p,.ed-pcard p,.mom2-card p,.ed-form-note,.ed-vhead>p,.ed-viver p){text-wrap:balance}
+
+/* 2) DOURADO da paleta (acento das páginas Acesso gravado/Mentoria, design-system extraído): #d6b477 sobre fundo escuro (9,8:1);
+   sobre bege usa o MESMO dourado mais escuro #a67c32 (3,0:1 no bege mais escuro #e8e5de, 3,3:1 no #f3f1ec), senão falha 3:1 (o #d6b477 dá 1,75:1).
+   Para voltar os números/ícones ao vermelho: --stat-color:var(--ed-red) e --icon-color:var(--ed-red) (as duas linhas abaixo). */
+body.home-editorial{--ed-gold:#d6b477;--ed-gold-claro:#a67c32;--stat-color:var(--ed-gold-claro);--icon-color:var(--ed-gold-claro)}
+.ed-mini b{color:var(--stat-color)}
+body.home-editorial .ed-mom2 .mom2-ico{color:var(--icon-color)}
+body.home-editorial .ed-mom2 .mom2-card:hover .mom2-ico{color:var(--ed-red)}
+body.home-editorial .ed-about h2 .ed-gold{color:var(--ed-gold-claro)}
+.ed-depo .ed-autor-txt b{color:var(--ed-gold);font-weight:700}
+.ed-ev figcaption b{color:var(--ed-gold)}
+/* botões de contorno em fundo claro e links com linha + seta: contorno e seta vermelhos; hover, foco por teclado e toque = preenchimento vermelho com texto e seta brancos */
+body.home-editorial :is(.ed-video,.ed-about) .ed-link{border-color:var(--ed-red)}
+body.home-editorial .ed-fcard .ed-link{border-bottom-color:var(--ed-red)}
+body.home-editorial .editorial-home :is(.ed-video,.ed-about,.ed-fcard) .ed-link::after{color:var(--ed-red);transition:transform .25s,color .25s}
+body.home-editorial :is(.ed-video,.ed-about,.ed-fcard) .ed-link:is(:hover,:focus-visible,:active){background:var(--ed-red);border-color:var(--ed-red);color:#fff}
+body.home-editorial .editorial-home :is(.ed-video,.ed-about,.ed-fcard) .ed-link:is(:hover,:focus-visible,:active)::after{color:#fff}
+body.home-editorial .ed-fcard .ed-link:is(:hover,:focus-visible,:active){box-shadow:-14px 0 0 var(--ed-red),14px 0 0 var(--ed-red)}
+.editorial-home .ed-link:focus-visible{outline:2px solid var(--ed-red);outline-offset:4px}
+.editorial-home .ed-link:focus-visible::after,.editorial-home .ed-link:active::after{transform:translate(3px,-3px)}
+.ed-hero .ed-rest .ed-link:is(:focus-visible,:active){background:#b51020}
+@media(max-width:700px){.editorial-home .ed-link{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.editorial-home .ed-link,.editorial-home .ed-link::after{transition:none!important}.editorial-home .ed-link:is(:hover,:focus-visible,:active)::after{transform:none}}
+
+/* 3) "Liderança transformada em" vira título; os setores são digitados (home-setores.js). Sem JS ou com movimento reduzido: lista estática como antes. */
+body.home-editorial .editorial-home .home-clients-heading h2{font:400 clamp(30px,3.4vw,50px)/1.2 var(--font-heading)!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--ed-ink);margin:0;text-align:center}
+.home-clients-heading.is-typing{display:flex;justify-content:center;align-items:baseline;gap:.3em;font:400 clamp(30px,3.4vw,50px)/1.2 var(--font-heading)}
+.home-clients-heading.is-typing>p{position:absolute!important;width:1px;height:1px;margin:-1px!important;padding:0!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ed-typed{display:inline-grid;position:relative;color:var(--ed-red);letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.ed-typed-sz>span{grid-area:1/1;visibility:hidden}
+.ed-typed-sz{display:inline-grid}
+.ed-typed-live{position:absolute;left:0;top:0}
+.ed-typed-live::after{content:'';display:inline-block;width:2px;height:.82em;margin-left:3px;background:currentColor;vertical-align:-.04em;opacity:.7;animation:ed-cursor 1.1s steps(1) infinite}
+@keyframes ed-cursor{50%{opacity:0}}
+@media(max-width:700px){
+ body.home-editorial .editorial-home .home-clients-heading h2{font-size:clamp(24px,7vw,30px)!important}
+ .home-clients-heading.is-typing{flex-direction:column;align-items:center;gap:2px;font-size:clamp(24px,7vw,30px)}
+}
+
+/* 4) seção "A palestra": título em uma linha no desktop, parágrafo em duas, pilares alinhados pelo topo */
+@media(min-width:1024px){
+ .ed-viver-reading{container-type:inline-size}
+ body.home-editorial .editorial-home .ed-viver .ed-vhead h2{font-size:min(56px,calc(min(100cqw,900px) / 12.4))!important;line-height:1.1!important;white-space:nowrap;text-wrap:nowrap}
+ body.home-editorial .editorial-home .ed-viver .ed-vhead h2 .ed-g{display:inline}
+ .ed-vhead>p{max-width:none;text-wrap:balance;font-size:clamp(15px,calc(100cqw / 37),19px)!important}
+}
+.ed-pcard>div{align-items:start!important}
+.ed-pcard h3,.ed-pcard p{text-box:trim-start cap}
+
+/* 5) "Depoimentos em vídeo": título na fonte de títulos, maior, como a H2 da seção */
+body.home-editorial .editorial-home .ed-proof-title h3{font:400 clamp(26px,2.7vw,40px)/1.18 var(--font-heading)!important;letter-spacing:-.02em!important;color:#f3f1ec;margin:0}
+body.home-editorial .editorial-home .ed-proof-title h3 .ed-g{color:#f1656b}
+
+/* 6) Sete momentos: "07" gigante de fundo (branco sutil, relevo leve para aparecer sobre o bege), sem rolagem lateral */
+.ed-mom2{position:relative;overflow:clip;isolation:isolate}
+.ed-mom2::before{content:'07';position:absolute;z-index:-1;left:50%;top:46%;transform:translate(-50%,-50%);font:400 clamp(300px,52vw,820px)/.8 var(--font-heading);letter-spacing:-.04em;color:#fbfaf7;text-shadow:0 2px 4px #20201f1f,0 -1px 0 #ffffff;pointer-events:none;user-select:none;white-space:nowrap}
+.ed-mom2 .mom2-wrap{position:relative;z-index:1}
+
+/* 7) Rodapé "Desenvolvimento humano e organizacional." e a frase ao lado: uma linha cada no desktop (título em cima, frase embaixo, largura toda).
+   Tamanho do título = largura do container / 18,9 (medido), no máximo 64px. Tablet e celular quebram naturalmente. */
+@media(min-width:1024px){
+ body.home-editorial .footer-v2-brand{container-type:inline-size;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+ body.home-editorial .footer-v2-brand h2{font-size:min(64px,calc(100cqw / 19))!important;line-height:1.1!important;max-width:none;white-space:nowrap;text-wrap:nowrap}
+ body.home-editorial .footer-v2-brand p{max-width:none;white-space:nowrap}
+}
+@media(max-width:1023px){body.home-editorial .footer-v2-brand :is(h2,p){text-wrap:balance}}
+
+/* 8) Rodapé: os 4 títulos das colunas ("CONHEÇA A VIRTÙ" etc.) em dourado e na fonte dos títulos */
+body.home-editorial .footer-v2-nav h3{font:400 clamp(18px,1.4vw,20px)/1.3 var(--font-heading)!important;letter-spacing:0!important;text-transform:none!important;text-wrap:balance;color:var(--ed-gold)}
+
+/* 9) Barra de vidro dos números (hero e 5 seções grandes: mesmo componente): véu vermelho #990d17 por trás do vidro, token único --bar-red-a
+   (mais forte à esquerda, 22% -> 14%), sem tirar o blur nem os brancos. */
+body.home-editorial{--bar-red-a:.18}
+.home-editorial .ed-passage .home-numbers{background:linear-gradient(90deg,rgb(153 13 23 / calc(var(--bar-red-a) * 1.22)),rgb(153 13 23 / calc(var(--bar-red-a) * .78))),linear-gradient(180deg,#ffffff24,#ffffff0f)}
+
+/* 10) Botão do hero: branco/bege claro (mesmo do "Solicitar proposta agora"), texto e seta grafite; hover/foco/toque = vermelho #990d17 com texto e seta brancos. */
+body.home-editorial .ed-hero .ed-rest .ed-link{background:var(--ed-paper);border-color:var(--ed-paper);color:var(--ed-ink);min-height:56px;border-radius:var(--radius-ui,5px);transition:background .25s,color .25s,border-color .25s}
+body.home-editorial .ed-hero .ed-rest .ed-link::after{color:var(--ed-ink);transition:transform .25s,color .25s}
+body.home-editorial .ed-hero .ed-rest .ed-link:is(:hover,:focus-visible,:active){background:var(--ed-red);border-color:var(--ed-red);color:#fff}
+body.home-editorial .ed-hero .ed-rest .ed-link:is(:hover,:focus-visible,:active)::after{color:#fff}
+body.home-editorial .ed-hero .ed-rest .ed-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:700px){body.home-editorial .ed-hero .ed-rest .ed-link{min-height:48px}}
+
+/* 11) Faixa de título "Por onde sua empresa precisa começar?" removida (HTML guardado em sources/removido-home-faixa-jornadas.html):
+   as 5 seções grandes começam logo após "O que o seu público vai viver", sem padding/margem sobrando; #jornadas leva à 1ª seção. */
+body.home-editorial .ed-journeys.ed-vidro{padding-block:0!important;scroll-margin-top:9px}
+@media(max-width:767px){body.home-editorial .ed-journeys.ed-vidro{scroll-margin-top:-8px}}
+
+/* 12) Barras de vidro das 5 seções grandes: tudo alinhado à ESQUERDA (título, texto e botão, cada um colado à esquerda da própria coluna),
+   topo dos três blocos na mesma linha (cap-height, como nos pilares); sem o número pequeno 01…05 (removido do HTML; guardado só nos commits). Hero NÃO muda. */
+.home-editorial .ed-vidro .home-numbers dl>div{align-items:flex-start;justify-content:flex-start;text-align:left}
+.home-editorial .ed-vidro .home-numbers dt{align-items:flex-start;text-align:left;text-wrap:pretty}
+.home-editorial .ed-vidro .home-numbers dt,.home-editorial .ed-vidro .home-numbers dd:not(:has(.vd-btn)){text-box:trim-start cap}
+.home-editorial .ed-vidro .home-numbers dd{text-align:left;max-width:560px}
+.ed-vidro .vd-vidro .button.vd-btn{justify-self:start}
+@media(min-width:901px){.home-editorial .ed-vidro .home-numbers dl>div{padding:34px 36px}}
+
+/* 13) "O que o seu público vai viver": foto ORIGINAL colorida (fundo original) em CARTÃO de cantos 5px + RECORTE (alfa) por cima, pixel a pixel, passando da borda de cima.
+   As duas <img> compartilham o MESMO palco (mesmo width/height/posição, sem filtro; se um dia houver saturação, aplicar no palco, nas duas de uma vez).
+   Medidas: o recorte vem de 1800×2647; a cabeça começa em 15,6% da altura; o cartão começa --pop abaixo do topo da cabeça. */
+.ed-viver-portrait{--pop:clamp(48px,13cqw,110px);--ar-h:calc(100cqw * 2647 / 1800);--head:calc(var(--ar-h) * .156);container-type:inline-size;overflow:visible!important;background:none!important;clip-path:none!important;height:auto!important;min-height:0!important;align-self:end}
+.ed-viver-portrait::after{inset:var(--pop) 0 0 0;border-radius:var(--radius-ui,5px)}
+.ed-viver-portrait .ed-viver-photo{position:relative!important;inset:auto!important;height:calc(var(--ar-h) - var(--head));transform:none!important;will-change:auto}
+.ed-viver-portrait .ed-viver-photo img{position:absolute!important;left:0;bottom:0;top:auto;width:100%!important;height:var(--ar-h)!important;max-width:none;object-fit:fill;object-position:0 0;transform:none!important;filter:none!important}
+.ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--head) + var(--pop)) 0 0 0 round var(--radius-ui,5px))}
+.ed-viver-portrait .ed-viver-photo .pop-cut{pointer-events:none;z-index:2}
+.ed-viver-portrait .ed-viver-cap{z-index:3}
+@media(max-width:1023px){
+ .ed-viver-portrait{margin:0 clamp(16px,5vw,40px) 28px}
+ .ed-viver-portrait .ed-viver-cap{top:calc(var(--pop) / 2 - 11px);left:auto;right:0;text-align:right;font-size:18px}
+}
+@media(min-width:1024px){
+ .ed-viver-portrait{margin:0 0 clamp(28px,3.4vw,56px) clamp(20px,2.6vw,48px);padding-top:0}
+ .ed-viver-portrait .ed-viver-cap{left:32px;bottom:28px}
+}
+@media(max-width:500px){.ed-viver-portrait .ed-viver-cap{font-size:16px}}
