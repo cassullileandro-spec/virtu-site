@@ -162,3 +162,12 @@ body.home-editorial .ed-hero .ed-rest .ed-link:focus-visible{outline:2px solid #
    as 5 seções grandes começam logo após "O que o seu público vai viver", sem padding/margem sobrando; #jornadas leva à 1ª seção. */
 body.home-editorial .ed-journeys.ed-vidro{padding-block:0!important;scroll-margin-top:9px}
 @media(max-width:767px){body.home-editorial .ed-journeys.ed-vidro{scroll-margin-top:-8px}}
+
+/* 12) Barras de vidro das 5 seções grandes: tudo alinhado à ESQUERDA (título, texto e botão, cada um colado à esquerda da própria coluna),
+   topo dos três blocos na mesma linha (cap-height, como nos pilares); sem o número pequeno 01…05 (removido do HTML; guardado só nos commits). Hero NÃO muda. */
+.home-editorial .ed-vidro .home-numbers dl>div{align-items:flex-start;justify-content:flex-start;text-align:left}
+.home-editorial .ed-vidro .home-numbers dt{align-items:flex-start;text-align:left;text-wrap:pretty}
+.home-editorial .ed-vidro .home-numbers dt,.home-editorial .ed-vidro .home-numbers dd:not(:has(.vd-btn)){text-box:trim-start cap}
+.home-editorial .ed-vidro .home-numbers dd{text-align:left;max-width:560px}
+.ed-vidro .vd-vidro .button.vd-btn{justify-self:start}
+@media(min-width:901px){.home-editorial .ed-vidro .home-numbers dl>div{padding:34px 36px}}
