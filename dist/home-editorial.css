@@ -765,3 +765,12 @@ body.home-editorial .footer-v2-name:focus-visible{outline:2px solid #f3f1ec;outl
 }
 @media(max-width:700px){.ed-journeys .journey-thumb:not(.mobile-art-directed){width:76px;height:43px;aspect-ratio:16/9;align-self:center}.ed-journeys .journey-thumb:not(.mobile-art-directed) img{width:100%;height:100%;object-fit:cover}}
 .ed-journeys .ed-jcover::after{content:'';position:absolute;inset:0;border:1px solid #20201f1f;pointer-events:none}
+
+/* ===== v3f · raio único da interface: --radius-ui (5px). Vale para cards, vídeo, fotos e botões da home; avatares (círculo), pontos e o mockup do laptop ficam como estão. Barra de vidro (hero e seções grandes) = raio 0 de propósito. ===== */
+body.home-editorial{--radius-ui:5px}
+html body.home-editorial main :is(.button,.approved-action):not(.carousel-button):not([class*=play]){border-radius:var(--radius-ui)!important}
+.ed-browser{border-radius:var(--radius-ui)}
+.ed-browser-bar{border-radius:calc(var(--radius-ui) - 1px)}
+.ed-browser-bar::after{border-radius:calc(var(--radius-ui) - 2px)}
+.ed-quotes blockquote,.ed-quotes .ed-citacao{border-radius:var(--radius-ui)}
+.ed-play,.ed-signature-pause{border-radius:var(--radius-ui)}
