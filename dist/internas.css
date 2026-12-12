@@ -38,3 +38,19 @@
 .page-veridiana .approved-hero .hero-portrait{left:0;width:100%;bottom:auto;height:min(600px,86vw);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 .page-veridiana .approved-hero .internal-hero-content{width:100%;min-height:0;padding:calc(min(600px,86vw) - 24px) var(--gutter) 64px;gap:24px;justify-content:flex-start}
 }
+
+/* lote 4: empresas, trabalhe e contato — mesma cor (token) em todas as larguras (o approved.css forçava filter:none só ≤900 px). */
+:is(.page-empresas,.page-trabalhe,.page-contato) .approved-hero .hero-image{filter:saturate(var(--photo-sat))!important}
+/* trabalhe e contato: o Design entregou o retrato em caixa 4:5 à direita (45%/55%); com a imagem esticada na largura toda o rosto era cortado. */
+.page-trabalhe .internal-hero.approved-hero .hero-image,.page-contato .internal-hero.approved-hero .hero-image{object-position:50% 25%!important}
+@media(min-width:901px){
+:is(.page-trabalhe,.page-contato) .approved-hero .hero-portrait{left:45%;width:55%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+:is(.page-trabalhe,.page-contato) .approved-hero:before{background:linear-gradient(90deg,#0b0b0be6 0%,#0b0b0ba6 30%,#0b0b0b26 48%,transparent 62%)}
+}
+@media(min-width:701px) and (max-width:900px){
+:is(.page-trabalhe,.page-contato) .internal-hero.approved-hero{display:block;min-height:0;padding:0}
+:is(.page-trabalhe,.page-contato) .approved-hero .hero-portrait{left:0;width:100%;bottom:auto;height:min(600px,86vw);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+:is(.page-trabalhe,.page-contato) .approved-hero .internal-hero-content{width:100%;min-height:0;padding:calc(min(600px,86vw) - 24px) var(--gutter) 64px;gap:24px;justify-content:flex-start}
+}
+/* foto clara sob o logo/menu no celular e tablet: mesmo véu de topo que a página de palestras já usa */
+@media(max-width:900px){:is(.page-trabalhe,.page-contato) .approved-hero:before{display:block;inset:0 0 auto;height:110px;background:linear-gradient(180deg,#0b0b0be6,#0b0b0bcc 65%,transparent)}}
