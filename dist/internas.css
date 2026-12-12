@@ -54,3 +54,7 @@
 }
 /* foto clara sob o logo/menu no celular e tablet: mesmo véu de topo que a página de palestras já usa */
 @media(max-width:900px){:is(.page-trabalhe,.page-contato) .approved-hero:before{display:block;inset:0 0 auto;height:110px;background:linear-gradient(180deg,#0b0b0be6,#0b0b0bcc 65%,transparent)}}
+
+/* empresas: os cards de jornada eram P&B por CSS (cor só no hover); agora em cor com o token e, no hover, cor original (como antes). */
+.page-empresas #jornadas .approved-landscape-photo .approved-art img{filter:saturate(var(--photo-sat))!important}
+.page-empresas #jornadas .approved-landscape-photo:is(:hover,:focus-within) .approved-art img{filter:none!important}
