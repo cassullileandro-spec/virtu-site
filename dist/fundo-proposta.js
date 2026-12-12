@@ -5,6 +5,7 @@
    - prefers-reduced-motion: um quadro parado (nada se mexe); se mudar a preferência, liga/desliga na hora;
    - sem botão de pausa; pausa sozinho fora da tela e com a aba oculta;
    - sem WebGL2 (ou se o contexto cair): nenhum canvas, fica o vermelho sólido #990d17 da seção;
+   - símbolo da Virtù (assets/simbolo-virtu.svg, extraído do SVG oficial da logo): aparece nas cristas da onda, dentro do próprio shader; parado/sem WebGL2 fica estático e discreto;
    - custo: dpr até 1,5 (1 no celular), menos passos no celular e resolução que baixa sozinha se o aparelho não sustentar ~30 fps. */
 (() => {
   const section = document.querySelector('.ed-prop');
@@ -46,6 +47,10 @@ uniform float uRelief;
 uniform float uSheen;
 uniform float uSteps;
 uniform float uStride;
+uniform sampler2D uMask;
+uniform vec4 uLogo;
+uniform float uLogoOn;
+uniform float uLogoMin;
 out vec4 outColor;
 const float FAR = 4000.0;
 float hash(vec2 p){
@@ -115,7 +120,22 @@ void main(){
   vec3 col = clamp(mix(lit, uHorizon, smoothstep(0.0, 1.0, haze)) * 0.85 * uBrightness, 0.0, 1.0);
   float grain = (hash(gl_FragCoord.xy + fract(uClock) * 64.0) - 0.5) * uGrain;
   alpha = clamp(alpha * (1.0 + grain), 0.0, 1.0);
-  outColor = vec4(mix(uBackground, col, alpha), 1.0);
+  vec3 outRgb = mix(uBackground, col, alpha);
+  if (uLogoOn > 0.5) {
+    // símbolo da logo como máscara: a luz da onda o revela (cristas) e a inclinação da superfície o ondula levemente
+    vec2 frag = vec2(gl_FragCoord.x, uResolution.y - gl_FragCoord.y);
+    vec2 luv = (frag - uLogo.xy) / uLogo.zw;
+    vec2 gx = dFdx(luv), gy = dFdy(luv); // derivadas fora do if (mipmap correto)
+    vec2 wuv = luv + normal.xy * 0.03;
+    if (luv.x > 0.0 && luv.y > 0.0 && luv.x < 1.0 && luv.y < 1.0) {
+      float m = textureGrad(uMask, clamp(wuv, 0.0, 1.0), gx, gy).a;
+      float lit2 = smoothstep(0.30, 0.92, crest * 0.55 + lightness * 0.5);
+      float k = m * mix(uLogoMin, 0.80, lit2);
+      vec3 tint = vec3(0.98, 0.90, 0.74);
+      outRgb = 1.0 - (1.0 - outRgb) * (1.0 - tint * k); // mescla tipo "screen"
+    }
+  }
+  outColor = vec4(outRgb, 1.0);
 }`;
 
   const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
@@ -125,10 +145,42 @@ void main(){
   const box = document.createElement('div');
   box.className = 'ed-fundo';
   box.setAttribute('aria-hidden', 'true');
+  section.prepend(box);
   const canvas = document.createElement('canvas');
   canvas.className = 'ed-fundo-canvas';
+  // símbolo estático (fallback sem WebGL2 e luz parada); no shader ele é desenhado dentro da onda
+  const sim = document.createElement('div');
+  sim.className = 'ed-simbolo';
+  box.append(sim);
+
+  // posição do símbolo: coluna do texto, abaixo do parágrafo (desktop, 2 colunas); no celular, no pé da seção, depois do formulário
+  const SYM_AR = 320 / 248;
+  const logo = {x: 0, y: 0, w: 0, h: 0, on: false};
+  let onBoxResize = null;
+  const place = () => {
+    const col = section.querySelector('.ed-wrap > div'), form = section.querySelector('form'), p = col && col.querySelector('p');
+    if (!col || !form || !p) return;
+    const sr = section.getBoundingClientRect(), cr = col.getBoundingClientRect(), fr = form.getBoundingClientRect(), pr = p.getBoundingClientRect();
+    const stacked = fr.left < cr.right - 8; // formulário abaixo do texto
+    let x, y, w;
+    if (stacked) { w = Math.min(cr.width * 0.62, 260); x = cr.left - sr.left; y = fr.bottom - sr.top + 40; }
+    else {
+      x = cr.left - sr.left; y = pr.bottom - sr.top + 40;
+      w = Math.min(cr.width, (sr.height - 48 - y) * SYM_AR, 380);
+    }
+    const on = w >= 120;
+    const h = on ? w / SYM_AR : 0;
+    const pad = on && stacked ? Math.round(h + 40 + 8) : 0; // espaço extra no pé da seção só no celular
+    if (section.style.getPropertyValue('--ed-simbolo-pad') !== pad + 'px') section.style.setProperty('--ed-simbolo-pad', pad + 'px');
+    section.classList.toggle('ed-com-simbolo', on);
+    logo.x = x; logo.y = y; logo.w = w; logo.h = h; logo.on = on;
+    sim.style.cssText = on ? `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px` : 'display:none';
+  };
+  new ResizeObserver(() => { place(); if (onBoxResize) onBoxResize(); }).observe(box);
+  place();
+
   const gl = canvas.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power'});
-  if (!gl) return; // sem WebGL2: vermelho sólido da seção
+  if (!gl) return; // sem WebGL2: vermelho sólido da seção + símbolo estático suave
 
   const compile = (type, src) => {
     const sh = gl.createShader(type);
@@ -148,12 +200,11 @@ void main(){
   gl.deleteShader(fs);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
 
-  box.append(canvas);
-  section.prepend(box);
+  box.prepend(canvas);
 
   const u = {};
   ['uResolution', 'uTime', 'uClock', 'uAmplitude', 'uWaveScale', 'uWaveRatio', 'uSwell', 'uTurbulence', 'uHeight', 'uTilt', 'uZoom',
-    'uFogDepth', 'uBrightness', 'uGrain', 'uHorizon', 'uWave', 'uCrest', 'uBackground', 'uSun', 'uRelief', 'uSheen', 'uSteps', 'uStride']
+    'uFogDepth', 'uBrightness', 'uGrain', 'uHorizon', 'uWave', 'uCrest', 'uBackground', 'uSun', 'uRelief', 'uSheen', 'uSteps', 'uStride', 'uMask', 'uLogo', 'uLogoOn', 'uLogoMin']
     .forEach(n => { u[n] = gl.getUniformLocation(program, n); });
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
@@ -187,7 +238,35 @@ void main(){
   gl.uniform1f(u.uSheen, P.sheen);
   gl.uniform1f(u.uStride, 0.9 / Math.max(1, slope / 1.5));
 
-  const st = {w: 0, h: 0, cssW: 0, cssH: 0, time: 0, clock: 0, last: 0, raf: 0, visible: false, scale: 1, slow: 0, frames: 0, dead: false, drawn: false};
+  // textura do símbolo: o SVG oficial rasterizado (512 px) vira máscara de alfa
+  const tex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+  gl.uniform1i(u.uMask, 0);
+  gl.uniform1f(u.uLogoMin, 0.2);
+  gl.uniform1f(u.uLogoOn, 0);
+  const symImg = new Image();
+  symImg.onload = () => {
+    if (st.dead) return;
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = Math.round(512 / SYM_AR);
+    c.getContext('2d').drawImage(symImg, 0, 0, c.width, c.height);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    st.logoReady = true;
+    box.classList.add('ed-sim-gl'); // o shader assume o símbolo; o estático some
+    st.drawn = false;
+    if (st.cssW && (st.visible || reduceQuery.matches)) draw();
+  };
+  symImg.src = new URL('assets/simbolo-virtu.svg', document.baseURI).href;
+
+  const st = {w: 0, h: 0, cssW: 0, cssH: 0, time: 0, clock: 0, last: 0, raf: 0, visible: false, scale: 1, slow: 0, frames: 0, dead: false, drawn: false, logoReady: false};
 
   const fit = () => {
     const mobile = mobileQuery.matches;
@@ -202,6 +281,9 @@ void main(){
     gl.uniform2f(u.uResolution, st.w, st.h);
     gl.uniform1f(u.uTime, st.time);
     gl.uniform1f(u.uClock, st.clock);
+    const r = st.w / Math.max(1, st.cssW);
+    gl.uniform1f(u.uLogoOn, st.logoReady && logo.on ? 1 : 0);
+    gl.uniform4f(u.uLogo, logo.x * r, logo.y * r, logo.w * r, logo.h * r);
     gl.uniform1f(u.uSteps, mobileQuery.matches ? 56 : 84); // 'low' no celular, 'medium' no desktop
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     st.drawn = true;
@@ -243,7 +325,7 @@ void main(){
   };
 
   new IntersectionObserver(es => { st.visible = es.some(e => e.isIntersecting); if (st.visible && !st.drawn && st.cssW) draw(); wake(); }, {rootMargin: '120px'}).observe(section);
-  new ResizeObserver(measure).observe(box);
+  onBoxResize = measure;
   document.addEventListener('visibilitychange', wake);
   reduceQuery.addEventListener('change', () => { if (!reduceQuery.matches) { st.dead = false; st.scale = 1; st.frames = 0; } wake(); if (reduceQuery.matches && st.cssW) draw(); });
   mobileQuery.addEventListener('change', () => { st.scale = 1; st.frames = 0; measure(); });

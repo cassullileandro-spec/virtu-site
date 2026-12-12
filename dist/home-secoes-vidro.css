@@ -302,3 +302,9 @@ body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-
 
 /* 22) Capa PALESTRAS v3 vertical (Design) no celular (≤700 px): arte 9:16 inteira (PALES/TRAS atrás dela); acima de 700 px segue a 16:9 inteira. */
 @media(max-width:700px){.ed-vidro #jornada-0 .vd-capa{aspect-ratio:941/1672}.ed-vidro #jornada-0 .vd-capa img{object-position:50% 50%}}
+
+/* 23) Símbolo da Virtù no fundo de ondas da proposta (fundo-proposta.js). Estático e suave quando não há WebGL2 ou a luz está parada;
+   com WebGL2 o símbolo é desenhado dentro da onda (nas cristas) e este elemento some. Fica na coluna do texto, nunca atrás do formulário. */
+.ed-fundo .ed-simbolo{position:absolute;pointer-events:none;background:#fff;opacity:.14;-webkit-mask:url(assets/simbolo-virtu.svg) center/contain no-repeat;mask:url(assets/simbolo-virtu.svg) center/contain no-repeat}
+.ed-fundo.ed-sim-gl .ed-simbolo{display:none}
+.ed-prop.ed-com-simbolo::after{content:"";display:block;height:var(--ed-simbolo-pad,0px)}
