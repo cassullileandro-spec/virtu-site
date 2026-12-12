@@ -71,7 +71,7 @@ for (const f of pages) {
   if (semGravado) { // home e as 15 internas: menu, rodapé e <option> do formulário
     const before = result.length;
     result = result.replace(/<a\b[^>]*>Meta V — Acesso gravado<\/a>/g, () => { removidos++; return ''; })
-                   .replace(/<option>Meta V — Acesso gravado<\/option>/g, () => { removidos++; return ''; });
+                   .replace(/<option>Meta V (?:— Acesso gravado|gravado)<\/option>/g, () => { removidos++; return ''; });
   }
   if (gClasses.length && f === 'index.html') result = result.replace(/<body\b([^>]*?)class="([^"]*)"/, (m, pre, c) => `<body${pre}class="${c} ${gClasses.join(' ')}"`);
   const extra = semWhats ? '<script defer src="previa-sem-whatsapp.js"></script>' : '';
