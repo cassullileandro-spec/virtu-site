@@ -65,6 +65,31 @@ document.addEventListener('submit', e => {
 const abrir = window.open;
 window.open = function (u, ...r) { return /wa\\.me|whatsapp/i.test(String(u)) ? null : abrir.call(this, u, ...r); };
 `);
+/* --sem-gravado: também esconde a OFERTA "gravado" que aparece no corpo (decisão Coord, Veri #70): o banner de empresas.html e o botão da mentoria.html.
+   Os textos de conteúdo que apenas citam o acesso gravado (corpo, FAQ, alt) ficam como estão. */
+function removerDivBalanceado(html, ini) {
+  const re = /<div\b|<\/div>/g; re.lastIndex = ini; let nivel = 0, m;
+  while ((m = re.exec(html))) { nivel += m[0] === '</div>' ? -1 : 1; if (nivel === 0) return html.slice(0, ini) + html.slice(m.index + m[0].length); }
+  return html;
+}
+function removerOfertaGravado(html, f) {
+  if (f === 'mentoria.html') {
+    html = html.replace(/<a\b[^>]*data-name="Botão · Conhecer o acesso gravado"[^>]*>[\s\S]*?<\/a>/g, () => { removidos++; return ''; });
+  }
+  if (f === 'empresas.html') {
+    const i = html.indexOf('data-name="Banner · META V&nbsp;— ACESSO');
+    if (i > 0) {
+      html = removerDivBalanceado(html, html.lastIndexOf('<div', i)); removidos++;
+      // sobram duas jornadas: renumera 02→01 e 03→02 e fecha o espaço (2 colunas no desktop)
+      const o = html.indexOf('data-name="Banner · OFICINA'); const n2 = html.indexOf('>02</p>', o);
+      if (o > 0 && n2 > 0) html = html.slice(0, n2) + '>01</p>' + html.slice(n2 + 7);
+      const m = html.indexOf('data-name="Banner · MENTORIA'); const n3 = html.indexOf('>03</p>', m);
+      if (m > 0 && n3 > 0) html = html.slice(0, n3) + '>02</p>' + html.slice(n3 + 7);
+      html = html.replace('</head>', '<style data-previa-gravado>@media(min-width:901px){.page-empresas #jornadas [data-name^="Jornadas"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style></head>');
+    }
+  }
+  return html;
+}
 for (const f of pages) {
   const p = join(out, f);
   let {result, n} = transform(readFileSync(p, 'utf8'));
@@ -73,6 +98,7 @@ for (const f of pages) {
     result = result.replace(/<a\b[^>]*>Meta V — Acesso gravado<\/a>/g, () => { removidos++; return ''; })
                    .replace(/<option>Meta V (?:— Acesso gravado|gravado)<\/option>/g, () => { removidos++; return ''; });
   }
+  if (semGravado) result = removerOfertaGravado(result, f);
   if (gClasses.length && f === 'index.html') result = result.replace(/<body\b([^>]*?)class="([^"]*)"/, (m, pre, c) => `<body${pre}class="${c} ${gClasses.join(' ')}"`);
   const extra = semWhats ? '<script defer src="previa-sem-whatsapp.js"></script>' : '';
   writeFileSync(p, result.replace('</head>', '<style data-previa>a[data-previa]{cursor:default}</style>' + extra + '</head>'));
