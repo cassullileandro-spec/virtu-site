@@ -2,4 +2,6 @@
    Fotos em cor com saturação baixa por UM token (igual à home): --photo-sat. As fotos entregues pelo Design já são coloridas. */
 :root{--photo-sat:.35}
 /* virtu: o hero era P&B por CSS (approved.css); agora em cor, com o mesmo brilho */
-.page-virtu .approved-hero .hero-image,.page-palestras .approved-hero .hero-image{filter:saturate(var(--photo-sat)) brightness(1.12)}
+.page-virtu .approved-hero .hero-image{filter:saturate(var(--photo-sat)) brightness(1.12)}
+/* palestras: capa v3 do Design já vem tratada; só a saturação do token */
+.page-palestras .approved-hero .hero-image{filter:saturate(var(--photo-sat))}
