@@ -294,9 +294,9 @@ body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:
 }
 
 /* 21) Cartões dos "07 momentos" em vidro fosco (ordem do Leandro, Veri #66): fundo branco 2% (Leandro pediu ainda menos opacidade) + blur de 14px (a "07" gigante e o arco atrás é que aparecem desfocados),
-   sem borda e sem sombra. Hover só clareia (branco 5%) e sobe 2px; nunca vira branco sólido. Ícone, número e textos como estavam. */
-body.home-editorial .ed-mom2 .mom2-card{background:rgba(255,255,255,.02);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0!important;box-shadow:none;transition:background-color .25s,transform .25s}
-body.home-editorial .ed-mom2 .mom2-card:hover{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+   borda fina branca de 1px (Leandro, Veri #66: "bordinha branca") + anel quase imperceptível para existir sobre o bege. Hover só clareia (branco 5%) e sobe 2px; nunca vira branco sólido. Ícone, número e textos como estavam. */
+body.home-editorial .ed-mom2 .mom2-card{background:rgba(255,255,255,.02);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9)!important;border-radius:var(--radius-ui,5px);box-shadow:0 0 0 1px rgba(15,14,13,.04);transition:background-color .25s,border-color .25s,transform .25s}
+body.home-editorial .ed-mom2 .mom2-card:hover{background:rgba(255,255,255,.05);border-color:#fff!important;box-shadow:0 0 0 1px rgba(15,14,13,.07),0 1px 2px rgba(15,14,13,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-red);outline-offset:3px;background:rgba(255,255,255,.05)}
 @media(prefers-reduced-motion:reduce){body.home-editorial .ed-mom2 .mom2-card{transition:none}}
 

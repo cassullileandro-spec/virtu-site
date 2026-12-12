@@ -2,4 +2,39 @@
    Fotos em cor com saturação baixa por UM token (igual à home): --photo-sat. As fotos entregues pelo Design já são coloridas. */
 :root{--photo-sat:.35}
 /* virtu: o hero era P&B por CSS (approved.css); agora em cor, com o mesmo brilho */
-.page-virtu .approved-hero .hero-image,.page-palestras .approved-hero .hero-image{filter:saturate(var(--photo-sat)) brightness(1.12)}
+/* MESMA cor em desktop e celular (o approved.css forçava filter:none!important só ≤900 px, e o celular saía mais colorido que o desktop): token único, com !important para vencer */
+.page-veridiana .approved-hero .hero-image{filter:saturate(var(--photo-sat))!important}
+.page-virtu .approved-hero .hero-image{filter:saturate(var(--photo-sat)) brightness(1.12)!important}
+/* palestras: capa v3 do Design já vem tratada; só a saturação do token */
+.page-palestras .approved-hero .hero-image{filter:saturate(var(--photo-sat))!important}
+/* palestras (índice), lote 2b: a capa v3 do Design (16:9) traz a palavra PALESTRAS inteira, sem recuo nem máscara.
+   Texto NUNCA sobre a palavra: ≥1280 título em cima e parágrafo+botão embaixo, com a palavra no meio (altura do hero = 16:9);
+   701–1279 a arte vai inteira no topo e o texto desce abaixo dela (mesmo princípio do mobile). */
+@media(min-width:701px){
+.page-palestras .approved-hero .hero-portrait{left:0;width:100%;mask-image:none;-webkit-mask-image:none}
+.page-palestras .approved-hero:before{display:none}
+}
+@media(min-width:701px) and (max-width:1279px){
+.page-palestras .internal-hero.approved-hero{display:block;min-height:0;padding:0}
+.page-palestras .approved-hero .hero-portrait{bottom:auto;height:56.25vw;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.page-palestras .approved-hero .internal-hero-content{width:100%;min-height:0;padding:calc(56.25vw + 8px) var(--gutter) 64px;gap:24px;justify-content:flex-start}
+}
+@media(min-width:1280px){
+.page-palestras .internal-hero.approved-hero{min-height:56.25vw}
+.page-palestras .approved-hero .internal-hero-content{width:100%;min-height:56.25vw;padding:120px var(--gutter) 44px;justify-content:space-between}
+.page-palestras .approved-hero .internal-hero-content h1{max-width:min(900px,62vw)}
+.page-palestras .approved-hero .internal-hero-bottom{max-width:620px}
+}
+
+/* veridiana: o retrato novo é vertical 4:5 (cabeça inteira). O approved.css centrava em 22% da altura (feito para a foto horizontal antiga) e cortava testa e cabelo.
+   Desktop: retrato à direita (58% da largura), ancorado no TOPO; ≤900 px: faixa no topo, ancorada no topo. */
+.page-veridiana .internal-hero.approved-hero .hero-image[src*="veridiana-hero"]{object-position:50% 0!important}
+@media(min-width:901px){
+.page-veridiana .approved-hero .hero-portrait{left:42%;width:58%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.page-veridiana .approved-hero:before{background:linear-gradient(90deg,#0b0b0be6 0%,#0b0b0ba6 30%,#0b0b0b26 48%,transparent 62%)}
+}
+@media(min-width:701px) and (max-width:900px){
+.page-veridiana .internal-hero.approved-hero{display:block;min-height:0;padding:0}
+.page-veridiana .approved-hero .hero-portrait{left:0;width:100%;bottom:auto;height:min(600px,86vw);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.page-veridiana .approved-hero .internal-hero-content{width:100%;min-height:0;padding:calc(min(600px,86vw) - 24px) var(--gutter) 64px;gap:24px;justify-content:flex-start}
+}
