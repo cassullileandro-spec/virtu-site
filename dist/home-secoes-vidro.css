@@ -299,3 +299,6 @@ body.home-editorial .ed-mom2 .mom2-card{background:rgba(255,255,255,.02);-webkit
 body.home-editorial .ed-mom2 .mom2-card:hover{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-red);outline-offset:3px;background:rgba(255,255,255,.05)}
 @media(prefers-reduced-motion:reduce){body.home-editorial .ed-mom2 .mom2-card{transition:none}}
+
+/* 22) Capa PALESTRAS v3 vertical (Design) no celular (≤700 px): arte 9:16 inteira (PALES/TRAS atrás dela); acima de 700 px segue a 16:9 inteira. */
+@media(max-width:700px){.ed-vidro #jornada-0 .vd-capa{aspect-ratio:941/1672}.ed-vidro #jornada-0 .vd-capa img{object-position:50% 50%}}

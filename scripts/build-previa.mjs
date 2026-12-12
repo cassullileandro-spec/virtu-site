@@ -9,7 +9,7 @@
          --titulos-dourado[=todos|1,2,..]  destaque dos títulos vermelhos → dourado (ver bloco 15 de home-secoes-vidro.css)
          --sem-whatsapp  desliga o envio do formulário "Solicitar proposta" (home: 5566996982504; internas: 5541999693214): o clique em enviar só mostra
                          "Prévia: envio desativado." e nenhuma aba do WhatsApp abre (injeta previa-sem-whatsapp.js)
-         --sem-gravado   remove "Meta V — Acesso gravado" da home: link do menu, link do rodapé e a opção do campo "interesse" do formulário */
+         --sem-gravado   remove "Meta V — Acesso gravado" de todas as páginas: link do menu, link do rodapé e a opção do campo "interesse" do formulário */
 import {cpSync, rmSync, readdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -68,7 +68,7 @@ window.open = function (u, ...r) { return /wa\\.me|whatsapp/i.test(String(u)) ? 
 for (const f of pages) {
   const p = join(out, f);
   let {result, n} = transform(readFileSync(p, 'utf8'));
-  if (semGravado && f === 'index.html') {
+  if (semGravado) { // home e as 15 internas: menu, rodapé e <option> do formulário
     const before = result.length;
     result = result.replace(/<a\b[^>]*>Meta V — Acesso gravado<\/a>/g, () => { removidos++; return ''; })
                    .replace(/<option>Meta V — Acesso gravado<\/option>/g, () => { removidos++; return ''; });
@@ -81,5 +81,5 @@ for (const f of pages) {
 }
 console.log('TOTAL', total, '→', out);
 if (semWhats) console.log('--sem-whatsapp: ligado (previa-sem-whatsapp.js)');
-if (semGravado) console.log('--sem-gravado: itens removidos na home:', removidos);
+if (semGravado) console.log('--sem-gravado: itens removidos (home + internas):', removidos);
 if (gClasses.length) console.log('títulos em dourado:', gClasses.join(' '));

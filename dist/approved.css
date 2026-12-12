@@ -593,3 +593,6 @@ html body [data-name="Repertório · duas colunas"]:not(#_){gap:32px!important}
 @media(max-width:900px){.home-numbers dl{grid-template-columns:repeat(2,minmax(0,1fr))}.home-numbers dl>div{padding:32px 16px}.home-numbers dl>div:nth-child(3){border-left:0}.home-numbers dl>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:700px){.home-numbers dl>div{padding:28px 10px}.home-numbers dt{font-size:32px}.home-numbers dd{font-size:12px;margin-top:12px}.home-clients-group{gap:32px;padding-right:32px}.home-clients-group img{width:128px;height:56px}.home-clients-heading p span{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){.home-clients-track{animation:none}.home-clients-group[aria-hidden]{display:none}}
+
+/* Barra de progresso de leitura (linha vermelha de 3 px no topo da tela, até a % rolada): retirada por ser vista como defeito (Veri #66). */
+.reading-progress{display:none!important}
