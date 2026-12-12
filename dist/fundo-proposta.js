@@ -122,15 +122,15 @@ void main(){
   alpha = clamp(alpha * (1.0 + grain), 0.0, 1.0);
   vec3 outRgb = mix(uBackground, col, alpha);
   if (uLogoOn > 0.5) {
-    // símbolo da logo como máscara: a luz da onda o revela (cristas) e a inclinação da superfície o ondula levemente
+    // símbolo da logo como máscara: a luz da onda o revela (cristas) e só a luz (cristas) decide o quanto aparece; o contorno fica nítido
     vec2 frag = vec2(gl_FragCoord.x, uResolution.y - gl_FragCoord.y);
     vec2 luv = (frag - uLogo.xy) / uLogo.zw;
     vec2 gx = dFdx(luv), gy = dFdy(luv); // derivadas fora do if (mipmap correto)
-    vec2 wuv = luv + normal.xy * 0.03;
+    vec2 wuv = luv; // sem ondulação da máscara: a normal da onda salta nas silhuetas e serrilhava/rasgava o contorno; o símbolo só aparece/some com a luz
     if (luv.x > 0.0 && luv.y > 0.0 && luv.x < 1.0 && luv.y < 1.0) {
       float m = textureGrad(uMask, clamp(wuv, 0.0, 1.0), gx, gy).a;
       float lit2 = smoothstep(0.30, 0.92, crest * 0.55 + lightness * 0.5);
-      float k = m * mix(uLogoMin, 0.80, lit2);
+      float k = m * mix(uLogoMin, 0.85, lit2);
       vec3 tint = vec3(0.98, 0.90, 0.74);
       outRgb = 1.0 - (1.0 - outRgb) * (1.0 - tint * k); // mescla tipo "screen"
     }
@@ -154,7 +154,7 @@ void main(){
   box.append(sim);
 
   // posição do símbolo: coluna do texto, abaixo do parágrafo (desktop, 2 colunas); no celular, no pé da seção, depois do formulário
-  const SYM_AR = 320 / 248;
+  const SYM_AR = 320 / 248, SYM_PAD = 0.12; // SYM_PAD: folga da máscara em volta do símbolo (fração do tamanho)
   const logo = {x: 0, y: 0, w: 0, h: 0, on: false};
   let onBoxResize = null;
   const place = () => {
@@ -178,6 +178,9 @@ void main(){
   };
   new ResizeObserver(() => { place(); if (onBoxResize) onBoxResize(); }).observe(box);
   place();
+  const replace = () => { place(); if (onBoxResize) onBoxResize(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(replace);
+  addEventListener('load', replace);
 
   const gl = canvas.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power'});
   if (!gl) return; // sem WebGL2: vermelho sólido da seção + símbolo estático suave
@@ -244,14 +247,18 @@ void main(){
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
   gl.uniform1i(u.uMask, 0);
-  gl.uniform1f(u.uLogoMin, 0.2);
+  gl.uniform1f(u.uLogoMin, 0.34);
   gl.uniform1f(u.uLogoOn, 0);
   const symImg = new Image();
   symImg.onload = () => {
     if (st.dead) return;
+    // folga de 12% em cada lado (a ondulação desloca a amostra; sem folga o V e os floreios eram recortados na borda da textura)
+    const sw = 512, sh = Math.round(512 / SYM_AR), pw = Math.round(sw * SYM_PAD), ph = Math.round(sh * SYM_PAD);
     const c = document.createElement('canvas');
-    c.width = 512; c.height = Math.round(512 / SYM_AR);
-    c.getContext('2d').drawImage(symImg, 0, 0, c.width, c.height);
+    c.width = sw + 2 * pw; c.height = sh + 2 * ph;
+    const cx = c.getContext('2d');
+    cx.imageSmoothingQuality = 'high';
+    cx.drawImage(symImg, pw, ph, sw, sh);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
     gl.generateMipmap(gl.TEXTURE_2D);
@@ -260,7 +267,7 @@ void main(){
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     st.logoReady = true;
-    box.classList.add('ed-sim-gl'); // o shader assume o símbolo; o estático some
+    box.classList.add('ed-sim-gl'); // o shader soma o realce; o símbolo estático continua como piso visível
     st.drawn = false;
     if (st.cssW && (st.visible || reduceQuery.matches)) draw();
   };
@@ -283,7 +290,8 @@ void main(){
     gl.uniform1f(u.uClock, st.clock);
     const r = st.w / Math.max(1, st.cssW);
     gl.uniform1f(u.uLogoOn, st.logoReady && logo.on ? 1 : 0);
-    gl.uniform4f(u.uLogo, logo.x * r, logo.y * r, logo.w * r, logo.h * r);
+    const px = logo.w * SYM_PAD, py = logo.h * SYM_PAD; // a área do shader inclui a folga
+    gl.uniform4f(u.uLogo, (logo.x - px) * r, (logo.y - py) * r, (logo.w + 2 * px) * r, (logo.h + 2 * py) * r);
     gl.uniform1f(u.uSteps, mobileQuery.matches ? 56 : 84); // 'low' no celular, 'medium' no desktop
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     st.drawn = true;
