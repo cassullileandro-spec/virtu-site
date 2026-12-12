@@ -76,6 +76,18 @@ function removerOfertaGravado(html, f) {
   if (f === 'mentoria.html') {
     html = html.replace(/<a\b[^>]*data-name="Botão · Conhecer o acesso gravado"[^>]*>[\s\S]*?<\/a>/g, () => { removidos++; return ''; });
   }
+  // Texto corrido (ordem do Leandro, Veri #70): some a menção ao acesso gravado; gravado.html não é tocada.
+  if (f === 'virtu.html') {
+    html = html.replace(/Acesso\s+gravado\s+Meta\s+V,\s+oficina(\s+Super\s+Humanos)/g, (m, r) => { removidos++; return 'Oficina' + r; });
+  }
+  if (f === 'oficina.html') { // item inteiro da FAQ + contador "N perguntas"
+    html = html.replace(/<details class="faq"[^>]*><summary><h3>A\s+oficina\s+é\s+igual\s+ao\s+acesso\s+gravado\?<\/h3>[\s\S]*?<\/details>/g, () => { removidos++; return ''; })
+               .replace(/>3(\s+perguntas\s+frequentes)</, (m, r) => '>2' + r + '<');
+  }
+  if (f === 'mentoria.html') {
+    html = html.replace(/(data-name|alt)="Fotografia — acesso\s+gravado"/g, (m, k) => { removidos++; return `${k}="Fotografia — encontros da mentoria"`; })
+               .replace(/<p\b[^>]*>Se a prioridade é estudar o conteúdo de maneira flexível, conheça o Meta\s+V\s+gravado\.<\/p>/g, () => { removidos++; return ''; });
+  }
   if (f === 'empresas.html') {
     const i = html.indexOf('data-name="Banner · META V&nbsp;— ACESSO');
     if (i > 0) {
