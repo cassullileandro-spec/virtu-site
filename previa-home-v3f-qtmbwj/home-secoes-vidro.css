@@ -304,7 +304,7 @@ body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-
 @media(max-width:700px){.ed-vidro #jornada-0 .vd-capa{aspect-ratio:941/1672}.ed-vidro #jornada-0 .vd-capa img{object-position:50% 50%}}
 
 /* 23) Símbolo da Virtù no fundo de ondas da proposta (fundo-proposta.js). Estático e suave quando não há WebGL2 ou a luz está parada;
-   com WebGL2 o símbolo é desenhado dentro da onda (nas cristas) e este elemento some. Fica na coluna do texto, nunca atrás do formulário. */
+   com WebGL2 o realce é desenhado dentro da onda (nas cristas) e este elemento fica como piso visível (10%). Fica na coluna do texto, nunca atrás do formulário. */
 .ed-fundo .ed-simbolo{position:absolute;pointer-events:none;background:#fff;opacity:.14;-webkit-mask:url(assets/simbolo-virtu.svg) center/contain no-repeat;mask:url(assets/simbolo-virtu.svg) center/contain no-repeat}
-.ed-fundo.ed-sim-gl .ed-simbolo{display:none}
+.ed-fundo.ed-sim-gl .ed-simbolo{opacity:.1} /* sob o shader o estático vira piso: o símbolo nunca some (mesmo com a onda escura ou sem a GPU desenhar a máscara) */
 .ed-prop.ed-com-simbolo::after{content:"";display:block;height:var(--ed-simbolo-pad,0px)}
