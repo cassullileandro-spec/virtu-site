@@ -1,13 +1,9 @@
-/* ===== v3f · PROTÓTIPO · "Por onde sua empresa precisa começar?" em 5 seções 100vw × 100vh (100svh) ===== 
-   Capa em object-fit:cover, sem faixas nem bordas; posição do recorte por capa (--pos-d desktop, --pos-p retrato).
-   A BARRA é a MESMA do hero da home (.ed-passage > .home-numbers > dl > div, regras em home-editorial.css linhas 46–55 e 75–82): vidro, borda fina, divisórias,
-   altura, largura total e encaixe rente à borda inferior. Aqui só mudam o conteúdo (título · texto · botão) e o nº de colunas.
-   Variante anterior "barra abaixo da capa": commit b9fd442 / tag home-v3f-secoes-vidro-20261211. */
+
 .home-editorial .ed-vidro{padding-inline:0!important;padding-bottom:0!important;background:var(--ed-paper)}
 .ed-vidro .vd-topo{padding-inline:var(--gutter,22px);max-width:none}
 body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
 .ed-vidro .vd-topo .journeys-guide{display:block!important;padding:0 0 40px;margin:0;white-space:nowrap}
-/* "Encontre sua jornada. ↘" numa linha só; a seta fica ao lado do texto, não embaixo */
+
 .ed-vidro .vd-topo .journeys-guide span{display:inline-block!important;margin:0 0 0 .35em!important;font-size:1.5em;line-height:1;vertical-align:-.12em}
 .ed-vidro .vd-lista{display:block}
 .ed-vidro .vd-secao{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100vh;height:100svh;background:#151515;color:#fff;--pos-d:50%;--pos-p:50%}
@@ -15,14 +11,14 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
 .ed-vidro .vd-fundo{display:none}
 .ed-vidro .vd-capa picture{display:block;width:100%;height:100%}
 .ed-vidro .vd-capa img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos-d) 50%}
-/* véu escuro sob a barra: o hero tem a sobreposição escura do vídeo atrás do vidro; sem ele, o texto branco não passa de AA sobre capas de tom médio (Oficina, Vanguard) nem sobre a Meta V (fundo branco). Cobre só a faixa da barra e some em degradê para cima. */
+
 .ed-vidro .vd-secao::after{content:'';position:absolute;left:0;right:0;bottom:0;height:230px;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(15,14,13,.8) 0,rgba(15,14,13,.8) 156px,rgba(15,14,13,0) 100%)}
 @media(max-width:900px){.ed-vidro .vd-secao::after{height:350px;background:linear-gradient(0deg,rgba(15,14,13,.8) 0,rgba(15,14,13,.8) 280px,rgba(15,14,13,0) 100%)}}
-/* barra: encaixe rente à borda inferior, largura total (como .ed-passage no hero) */
+
 .home-editorial .ed-vidro .vd-passage{position:absolute;left:0;right:0;bottom:0;top:auto;inset:auto 0 0;z-index:2}
 .home-editorial .ed-vidro .vd-passage::before{position:absolute;left:16px;bottom:100%;margin-bottom:12px;padding:6px 10px;border-radius:99px;background:#000a;color:#fff;font:500 11px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
 .home-editorial .ed-vidro .vd-passage[data-provisorio]::before{content:'Capa provisória'}
-/* 3 colunas (título · texto · botão) com as mesmas divisórias do hero */
+
 .home-editorial .ed-vidro .home-numbers dl{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr)}
 .home-editorial .ed-vidro .home-numbers dl>div{align-items:center}
 .home-editorial .ed-vidro .home-numbers dt{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(22px,2vw,32px);line-height:1.1;letter-spacing:-.02em;white-space:normal;text-wrap:balance}
@@ -32,7 +28,7 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
 .ed-vidro .vd-vidro .button.vd-btn{width:auto;margin:0;background:var(--ed-red);border:1.5px solid #ffffff8c;color:#fff;white-space:nowrap}
 .ed-vidro .vd-vidro .button.vd-btn:hover,.ed-vidro .vd-vidro .button.vd-btn:focus-visible{background:#fff;border-color:#fff;color:var(--ed-red)}
 .ed-vidro .vd-vidro .button.vd-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* tablet/celular: as 3 partes empilham, separadas pelas mesmas divisórias */
+
 @media(max-width:900px){
  .home-editorial .ed-vidro .home-numbers dl{grid-template-columns:1fr;width:100%;min-height:0}
  .home-editorial .ed-vidro .home-numbers dl>div{min-height:0;padding:16px 20px;border-left:0}
@@ -42,19 +38,18 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
  .home-editorial .ed-vidro .home-numbers dd:has(.vd-btn){width:100%}
  .ed-vidro .vd-vidro .button.vd-btn{width:100%;justify-content:space-between}
 }
-/* reveal discreto (só com JS e sem movimento reduzido) */
+
 .ed-vidro.vd-js [data-vd]{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .ed-vidro.vd-js [data-vd="vidro"]{transition-delay:.15s}
 .ed-vidro.vd-js .vd-secao.is-in [data-vd]{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.ed-vidro.vd-js [data-vd]{opacity:1!important;transform:none!important;transition:none!important}}
-/* sem suporte a backdrop-filter ou com preferência por menos transparência: fundo sólido */
+
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.home-editorial .ed-vidro .home-numbers{background:rgba(15,14,13,.88)}}
 @media(prefers-reduced-transparency:reduce){.home-editorial .ed-vidro .home-numbers{background:rgba(15,14,13,.92);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .ed-vidro,.ed-vidro .vd-secao{scroll-snap-type:none;scroll-snap-align:none}
 
 
-/* ===== celular e tablet em pé (≤900 px de largura ou retrato): a seção NÃO ocupa 100svh. A capa 16:9 aparece INTEIRA e a barra (mesmo componente do hero) vem logo abaixo,
-   sobre uma cópia desfocada da própria capa (vidro de verdade). Sem recorte, sem véu escuro. Desktop segue 100vw × 100vh. ===== */
+
 @media(max-width:900px),(max-aspect-ratio:1/1){
  .ed-vidro .vd-secao{height:auto;display:flex;flex-direction:column}
  .ed-vidro .vd-secao::after{display:none}
@@ -65,20 +60,18 @@ body.home-editorial .ed-vidro .vd-topo>h2.display{margin-bottom:20px}
  .ed-vidro .vd-vidro .button.vd-btn{min-height:48px}
 }
 
-/* Textos curtos que quebravam em duas linhas à toa (pedido do Leandro): ficam em uma linha, sem cortar. */
+
 .ed-fcard h3,.ed-mini b,.ed-hero .ed-rest .ed-link{white-space:nowrap}
 @media(max-width:1100px){.ed-hero .ed-rest .ed-link{gap:16px;padding-inline:20px}}
 @media(min-width:701px) and (max-width:1100px){body.home-editorial .ed-fcard h3{font-size:clamp(18px,2.6vw,21px)!important}.ed-mini b{font-size:22px}}
 @media(max-width:700px){body.home-editorial .ed-fcard h3{font-size:clamp(20px,6.4vw,25px)!important}}
 
-/* ===== Ajustes finais pedidos pelo Leandro (11/12) ===== */
-/* 1) palavra órfã: o navegador equilibra a última linha dos parágrafos (e "decidir e agir." leva espaços sem quebra no HTML) */
+
+
 .editorial-home :is(p,dd,li,figcaption){text-wrap:pretty}
 .editorial-home :is(.ed-fcard p,.ed-about p,.ed-pcard p,.mom2-card p,.ed-form-note,.ed-vhead>p,.ed-viver p){text-wrap:balance}
 
-/* 2) DOURADO da paleta (acento das páginas Acesso gravado/Mentoria, design-system extraído): #d6b477 sobre fundo escuro (9,8:1);
-   sobre bege usa o MESMO dourado mais escuro #a67c32 (3,0:1 no bege mais escuro #e8e5de, 3,3:1 no #f3f1ec), senão falha 3:1 (o #d6b477 dá 1,75:1).
-   Para voltar os números/ícones ao vermelho: --stat-color:var(--ed-red) e --icon-color:var(--ed-red) (as duas linhas abaixo). */
+
 body.home-editorial{--ed-gold:#d6b477;--ed-gold-claro:#a67c32;--stat-color:var(--ed-gold-claro);--icon-color:var(--ed-gold-claro)}
 .ed-mini b{color:var(--stat-color)}
 body.home-editorial .ed-mom2 .mom2-ico{color:var(--icon-color)}
@@ -86,7 +79,7 @@ body.home-editorial .ed-mom2 .mom2-card:hover .mom2-ico{color:var(--ed-red)}
 body.home-editorial .ed-about h2 .ed-gold{color:var(--ed-gold-claro)}
 .ed-depo .ed-autor-txt b{color:var(--ed-gold);font-weight:700}
 .ed-ev figcaption b{color:var(--ed-gold)}
-/* botões de contorno em fundo claro e links com linha + seta: contorno e seta vermelhos; hover, foco por teclado e toque = preenchimento vermelho com texto e seta brancos */
+
 body.home-editorial :is(.ed-video,.ed-about) .ed-link{border-color:var(--ed-red)}
 body.home-editorial .ed-fcard .ed-link{border-bottom-color:var(--ed-red)}
 body.home-editorial .editorial-home :is(.ed-video,.ed-about,.ed-fcard) .ed-link::after{color:var(--ed-red);transition:transform .25s,color .25s}
@@ -99,7 +92,7 @@ body.home-editorial .ed-fcard .ed-link:is(:hover,:focus-visible,:active){box-sha
 @media(max-width:700px){.editorial-home .ed-link{min-height:48px}}
 @media(prefers-reduced-motion:reduce){.editorial-home .ed-link,.editorial-home .ed-link::after{transition:none!important}.editorial-home .ed-link:is(:hover,:focus-visible,:active)::after{transform:none}}
 
-/* 3) "Liderança transformada em" vira título; os setores são digitados (home-setores.js). Sem JS ou com movimento reduzido: lista estática como antes. */
+
 body.home-editorial .editorial-home .home-clients-heading h2{font:400 clamp(30px,3.4vw,50px)/1.2 var(--font-heading)!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--ed-ink);margin:0;text-align:center}
 .home-clients-heading.is-typing{display:flex;justify-content:center;align-items:baseline;gap:.3em;font:400 clamp(30px,3.4vw,50px)/1.2 var(--font-heading)}
 .home-clients-heading.is-typing>p{position:absolute!important;width:1px;height:1px;margin:-1px!important;padding:0!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -114,7 +107,7 @@ body.home-editorial .editorial-home .home-clients-heading h2{font:400 clamp(30px
  .home-clients-heading.is-typing{flex-direction:column;align-items:center;gap:2px;font-size:clamp(24px,7vw,30px)}
 }
 
-/* 4) seção "A palestra": título em uma linha no desktop, parágrafo em duas, pilares alinhados pelo topo */
+
 @media(min-width:1024px){
  .ed-viver-reading{container-type:inline-size}
  body.home-editorial .editorial-home .ed-viver .ed-vhead h2{font-size:min(56px,calc(min(100cqw,900px) / 12.4))!important;line-height:1.1!important;white-space:nowrap;text-wrap:nowrap}
@@ -124,17 +117,16 @@ body.home-editorial .editorial-home .home-clients-heading h2{font:400 clamp(30px
 .ed-pcard>div{align-items:start!important}
 .ed-pcard h3,.ed-pcard p{text-box:trim-start cap}
 
-/* 5) "Depoimentos em vídeo": título na fonte de títulos, maior, como a H2 da seção */
+
 body.home-editorial .editorial-home .ed-proof-title h3{font:400 clamp(26px,2.7vw,40px)/1.18 var(--font-heading)!important;letter-spacing:-.02em!important;color:#f3f1ec;margin:0}
 body.home-editorial .editorial-home .ed-proof-title h3 .ed-g{color:#f1656b}
 
-/* 6) Sete momentos: "07" gigante de fundo (branco sutil, relevo leve para aparecer sobre o bege), sem rolagem lateral */
+
 .ed-mom2{position:relative;overflow:clip;isolation:isolate}
 .ed-mom2::before{content:'07';position:absolute;z-index:-1;left:50%;top:46%;transform:translate(-50%,-50%);font:400 clamp(300px,52vw,820px)/.8 var(--font-heading);letter-spacing:-.04em;color:#fbfaf7;text-shadow:0 2px 4px #20201f1f,0 -1px 0 #ffffff;pointer-events:none;user-select:none;white-space:nowrap}
 .ed-mom2 .mom2-wrap{position:relative;z-index:1}
 
-/* 7) Rodapé "Desenvolvimento humano e organizacional." e a frase ao lado: uma linha cada no desktop (título em cima, frase embaixo, largura toda).
-   Tamanho do título = largura do container / 18,9 (medido), no máximo 64px. Tablet e celular quebram naturalmente. */
+
 @media(min-width:1024px){
  body.home-editorial .footer-v2-brand{container-type:inline-size;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
  body.home-editorial .footer-v2-brand h2{font-size:min(64px,calc(100cqw / 19))!important;line-height:1.1!important;max-width:none;white-space:nowrap;text-wrap:nowrap}
@@ -142,15 +134,14 @@ body.home-editorial .editorial-home .ed-proof-title h3 .ed-g{color:#f1656b}
 }
 @media(max-width:1023px){body.home-editorial .footer-v2-brand :is(h2,p){text-wrap:balance}}
 
-/* 8) Rodapé: os 4 títulos das colunas ("CONHEÇA A VIRTÙ" etc.) em dourado e na fonte dos títulos */
+
 body.home-editorial .footer-v2-nav h3{font:400 clamp(18px,1.4vw,20px)/1.3 var(--font-heading)!important;letter-spacing:0!important;text-transform:none!important;text-wrap:balance;color:var(--ed-gold)}
 
-/* 9) Barra de vidro dos números (hero e 5 seções grandes: mesmo componente): véu vermelho #990d17 por trás do vidro, token único --bar-red-a
-   (mais forte à esquerda, 22% -> 14%), sem tirar o blur nem os brancos. */
+
 body.home-editorial{--bar-red-a:.18}
 .home-editorial .ed-passage .home-numbers{background:linear-gradient(90deg,rgb(153 13 23 / calc(var(--bar-red-a) * 1.22)),rgb(153 13 23 / calc(var(--bar-red-a) * .78))),linear-gradient(180deg,#ffffff24,#ffffff0f)}
 
-/* 10) Botão do hero: branco/bege claro (mesmo do "Solicitar proposta agora"), texto e seta grafite; hover/foco/toque = vermelho #990d17 com texto e seta brancos. */
+
 body.home-editorial .ed-hero .ed-rest .ed-link{background:var(--ed-paper);border-color:var(--ed-paper);color:var(--ed-ink);min-height:56px;border-radius:var(--radius-ui,5px);transition:background .25s,color .25s,border-color .25s}
 body.home-editorial .ed-hero .ed-rest .ed-link::after{color:var(--ed-ink);transition:transform .25s,color .25s}
 body.home-editorial .ed-hero .ed-rest .ed-link:is(:hover,:focus-visible,:active){background:var(--ed-red);border-color:var(--ed-red);color:#fff}
@@ -158,13 +149,11 @@ body.home-editorial .ed-hero .ed-rest .ed-link:is(:hover,:focus-visible,:active)
 body.home-editorial .ed-hero .ed-rest .ed-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:700px){body.home-editorial .ed-hero .ed-rest .ed-link{min-height:48px}}
 
-/* 11) Faixa de título "Por onde sua empresa precisa começar?" removida (HTML guardado em sources/removido-home-faixa-jornadas.html):
-   as 5 seções grandes começam logo após "O que o seu público vai viver", sem padding/margem sobrando; #jornadas leva à 1ª seção. */
+
 body.home-editorial .ed-journeys.ed-vidro{padding-block:0!important;scroll-margin-top:9px}
 @media(max-width:767px){body.home-editorial .ed-journeys.ed-vidro{scroll-margin-top:-8px}}
 
-/* 12) Barras de vidro das 5 seções grandes: tudo alinhado à ESQUERDA (título, texto e botão, cada um colado à esquerda da própria coluna),
-   topo dos três blocos na mesma linha (cap-height, como nos pilares); sem o número pequeno 01…05 (removido do HTML; guardado só nos commits). Hero NÃO muda. */
+
 .home-editorial .ed-vidro .home-numbers dl>div{align-items:flex-start;justify-content:flex-start;text-align:left}
 .home-editorial .ed-vidro .home-numbers dt{align-items:flex-start;text-align:left;text-wrap:pretty}
 .home-editorial .ed-vidro .home-numbers dt,.home-editorial .ed-vidro .home-numbers dd:not(:has(.vd-btn)){text-box:trim-start cap}
@@ -172,17 +161,15 @@ body.home-editorial .ed-journeys.ed-vidro{padding-block:0!important;scroll-margi
 .ed-vidro .vd-vidro .button.vd-btn{justify-self:start}
 @media(min-width:901px){.home-editorial .ed-vidro .home-numbers dl>div{padding:34px 36px}}
 
-/* 13) "O que o seu público vai viver": foto ORIGINAL (fundo original) em CARTÃO de cantos 5px + RECORTE (alfa) por cima, pixel a pixel.
-   O cartão começa na borda superior da seção vermelha; a cabeça sai do vermelho e invade a faixa clara da seção de cima (--pop acima da borda).
-   P&B: UM filtro no palco (.ed-viver-photo), vale para as duas camadas ao mesmo tempo (nada desalinha). Medidas do recorte 1800×2647: cabeça começa em 15,6% da altura. */
+
 .ed-viver-portrait{--ar-h:calc(100cqw * 2647 / 1800);--head:calc(var(--ar-h) * .156);--pop:calc(var(--ar-h) * .17);container-type:inline-size;overflow:visible!important;background:none!important;clip-path:none!important;height:auto!important;min-height:0!important;aspect-ratio:1800 / 1784;align-self:start;position:relative}
 .ed-viver-portrait::after{inset:0;border-radius:var(--radius-ui,5px)}
 .ed-viver-portrait .ed-viver-photo{position:absolute!important;inset:0!important;height:auto!important;transform:none!important;will-change:auto;filter:grayscale(1) contrast(1.06)}
 .ed-viver-portrait .ed-viver-photo img{position:absolute!important;left:0;bottom:0;top:auto;width:100%!important;height:var(--ar-h)!important;max-width:none;object-fit:fill;object-position:0 0;transform:none!important}
 .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--head) + var(--pop)) 0 0 0 round var(--radius-ui,5px))}
 .ed-viver-portrait .ed-viver-photo .pop-cut{pointer-events:none;z-index:2}
-.ed-viver-portrait .ed-viver-cap{z-index:3}
-/* espaço claro para a cabeça: a seção de cima ganha folga embaixo (≈ altura que a cabeça invade + respiro) */
+.ed-viver-portrait .ed-viver-cap{z-index:3;text-shadow:0 1px 2px rgba(15,14,13,.65),0 0 10px rgba(15,14,13,.6),0 0 24px rgba(15,14,13,.45)}
+
 body.home-editorial .editorial-home .ed-video{padding-bottom:calc(9.6vw + 40px)}
 @media(max-width:1023px){
  .ed-viver-portrait{margin:0 clamp(16px,5vw,40px) 28px}
@@ -195,18 +182,13 @@ body.home-editorial .editorial-home .ed-video{padding-bottom:calc(9.6vw + 40px)}
 }
 @media(max-width:500px){.ed-viver-portrait .ed-viver-cap{font-size:16px}}
 
-/* 14) Fundo da proposta (Gradient Waves, WebGL2 em fundo-proposta.js): canvas atrás do texto e do formulário (z-index 0; o conteúdo fica em z-index 1).
-   Sem WebGL2 (ou reduced-motion sem quadro) a seção continua vermelho sólido #990d17. As ondas SVG antigas (tag home-v3f-faixa-colada-20261211) foram retiradas: o novo cobre o mesmo papel. */
+
 .ed-prop{position:relative;overflow:clip;isolation:isolate}
 .ed-prop>.ed-wrap{position:relative;z-index:1}
 .ed-fundo{position:absolute;inset:0;z-index:0;pointer-events:none;background:#990d17}
 .ed-fundo-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 
-/* 15) VARIANTE (desligada por padrão): destaque .ed-g dos títulos em DOURADO. Uma chave por título, classes no <body>:
-   g-dourado-1 "O que acontece quando a Veridiana sobe ao palco?" (bege → #a67c32) · g-dourado-2 "O que o seu público vai viver" (vermelho → #d6b477, 4,4:1, título grande)
-   g-dourado-3 "07 momentos que conduzem a plateia" (bege → #a67c32) · g-dourado-4 "Histórias que vão além do palco" (escuro → #d6b477)
-   g-dourado-5 "Depoimentos em vídeo" (escuro → #d6b477) · g-dourado-6 "Onde a Veridiana esteve este ano" (escuro → #d6b477) · g-dourado-todos liga os 6.
-   Uma variável por título: --ed-g-1 … --ed-g-6. Sem a classe nada muda. Ligar na prévia: node scripts/build-previa.mjs --titulos-dourado[=todos|1,3,5] */
+
 body.home-editorial:is(.g-dourado-todos,.g-dourado-1) .ed-video h2 .ed-g{color:var(--ed-g-1,var(--ed-gold-claro))}
 body.home-editorial:is(.g-dourado-todos,.g-dourado-2) .ed-viver h2 .ed-g{color:var(--ed-g-2,var(--ed-gold))}
 body.home-editorial:is(.g-dourado-todos,.g-dourado-3) .ed-mom2 h2 .ed-g{color:var(--ed-g-3,var(--ed-gold-claro))}
@@ -214,9 +196,7 @@ body.home-editorial:is(.g-dourado-todos,.g-dourado-4) .ed-depo>.ed-wrap>h2 .ed-g
 body.home-editorial:is(.g-dourado-todos,.g-dourado-5) .ed-proof-title h3 .ed-g{color:var(--ed-g-5,var(--ed-gold))}
 body.home-editorial:is(.g-dourado-todos,.g-dourado-6) .ed-eventos h2 .ed-g{color:var(--ed-g-6,var(--ed-gold))}
 
-/* 16) Sem vazio vermelho sob o cartão (desktop ≥1024): o cartão vai do topo da seção até 56px acima da base (o texto define a altura da seção);
-   a foto é ampliada (até 1,3× a largura, cortando só as laterais) para o cartão preencher essa altura; cabeça segue acima da borda, sobre o bege.
-   Recorte e foto-base compartilham as mesmas medidas (--iw/--ih/--il/--it) e o mesmo filtro. */
+
 @media(min-width:1024px){
  .ed-viver-portrait{container-type:size;align-self:stretch;aspect-ratio:auto;margin-bottom:56px;
   --pop:clamp(64px,16cqw,110px);
@@ -228,37 +208,32 @@ body.home-editorial:is(.g-dourado-todos,.g-dourado-6) .ed-eventos h2 .ed-g{color
  .ed-viver-portrait .ed-viver-photo .pop-cut{clip-path:inset(-60vh calc(var(--ex) * (1 - var(--fx))) max(0px,calc(var(--ih) - var(--ctop) - 100cqh)) calc(var(--ex) * var(--fx)))}
 }
 
-/* 17) Fotos quentes (rodada 2 da Design): arquivos em cor, saturação baixa por UM token. P&B antigos em assets/home-v3/_pb-antigos/ (volta rápida: copiar de volta).
-   Copercampos e Solito seguem P&B (arquivo P&B atual): o filtro não muda nada neles. */
+
 :root{--photo-sat:.35}
 body.home-editorial :is(.ed-strip-card img,.ed-ev img,.ed-ev .ed-abre:hover img){filter:saturate(var(--photo-sat))!important}
 
-/* 18) Respiro igual entre seções (mesmo padding das demais seções da home: clamp(64px,5.2vw,84px) no desktop, 56px no celular). */
+
 body.home-editorial .ed-mom2{padding-block:clamp(64px,5.2vw,84px)!important}
 @media(max-width:700px){body.home-editorial .ed-mom2{padding-block:56px!important}}
-@media(max-width:700px){body.home-editorial .ed-about .ed-wrap{padding-block:0}} /* celular: só o padding da seção (56px), sem somar outros 64px */
+@media(max-width:700px){body.home-editorial .ed-about .ed-wrap{padding-block:0}} 
 
-/* 19) Rodada do Leandro (Veri #66) */
-/* 19.1 Faixas de fotos coladas em TODAS as larguras (Veri #66): sem espaço entre as fotos nem entre as fileiras; velocidade menor do celular está no JS (home-v3.js).
-   Cada foto entra 1px sob a próxima (margin-right:-1px) para não aparecer filete escuro (sub-pixel) na emenda, nem na repetição do loop (grupo e cópia usam a mesma largura). */
+
+
 body.home-editorial .ed-strip .ed-strip-group{gap:0!important;padding-right:0!important}
 body.home-editorial .ed-strip .ed-strip-row+.ed-strip-row{margin-top:0!important}
 body.home-editorial .ed-strip .ed-strip-row,body.home-editorial .ed-strip .ed-strip-track{line-height:0;font-size:0}
 body.home-editorial .ed-strip .ed-strip-card{display:block;margin:0 -1px 0 0;border-radius:0}
-/* 19.2 Assinatura: o ROSTO (eixo entre os olhos/nariz, 60% da largura do retrato 1024×1536) fica no centro horizontal da seção, desktop e celular.
-   O retrato e a faixa do nome atrás continuam alinhados entre si (só o retrato se desloca). */
-body.home-editorial .ed-signature .ed-signature-portrait{--face-x:.61;transform:translateX(calc(var(--face-x) * -100%))!important}
-/* 19.3 Sete momentos: sem contorno nos cartões (fundo, ícone e hover seguem). */
+
+body.home-editorial .ed-signature .ed-signature-portrait{--face-x:.478;transform:translateX(calc(var(--face-x) * -100%))!important}
+
 body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:hover{border:0!important;box-shadow:none}
-/* 19.4 Foto-cartão no celular/tablet: foto de borda a borda da tela (sem margem vermelha nas laterais); textos abaixo mantêm o respiro lateral. */
+
 @media(max-width:1023px){
  body.home-editorial .ed-viver-portrait{margin-inline:0!important}
  body.home-editorial .ed-viver-portrait::after{border-radius:0}
  body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--head) + var(--pop) - 1px) 0 0 0)}
 }
-/* 19.5 "Liderança transformada em <setor digitado>" (Veri #66): DESKTOP (≥701px) tudo na mesma linha, largura reservada pela maior palavra (o texto fixo não anda);
-   CELULAR (≤700px, mesmo corte das duas faixas de fotos) em duas linhas exatas: "Liderança transformada" / "em <setor>", centralizado, altura fixa (não pula).
-   A palavra inteira reserva a largura (parte não digitada invisível), então não treme ao digitar. */
+
 .ed-typed-em{display:none}
 .ed-typed-rest{visibility:hidden}
 .ed-typed-done{position:relative}
@@ -279,40 +254,34 @@ body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:
  .home-clients-heading.is-typing .ed-h-em{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 
-/* 20) Desktop: a foto-cartão também vai de borda a borda da sua coluna (Veri #66, correção do Leandro): encosta na borda esquerda da tela,
-   no topo e na base da seção (sem faixa vermelha embaixo, sem margem à esquerda), sem cantos arredondados. Só o texto mantém padding.
-   Vale para todas as larguras ≥1024 (a coluna do texto começa exatamente onde a foto termina). */
+
 @media(min-width:1024px){
  body.home-editorial .ed-viver-portrait{margin:0!important}
  body.home-editorial .ed-viver-portrait::after{border-radius:0}
- body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--ctop) - 1px) calc(var(--ex) * (1 - var(--fx))) max(0px,calc(var(--ih) - var(--ctop) - 100cqh)) calc(var(--ex) * var(--fx)))} /* -1px: cobre a emenda fracionária com o bege (linha rosa de ~1 px) */
+ body.home-editorial .ed-viver-portrait .ed-viver-photo .pop-base{clip-path:inset(calc(var(--ctop) - 1px) calc(var(--ex) * (1 - var(--fx))) max(0px,calc(var(--ih) - var(--ctop) - 100cqh)) calc(var(--ex) * var(--fx)))} 
 }
 
-/* 20.1) Em larguras estreitas do desktop (1024–1500) a foto sozinha não alcança a altura da seção com o limite de 1,3×: sobe o limite para 2× (corta só as laterais) para NÃO sobrar faixa vermelha embaixo. */
+
 @media(min-width:1024px){
  body.home-editorial .ed-viver-portrait{--ih:min(max(calc((100cqh + var(--pop)) / .844), calc(100cqw * 2647 / 1800)), calc(100cqw * 2 * 2647 / 1800))}
 }
 
-/* 21) Cartões dos "07 momentos" em vidro fosco (ordem do Leandro, Veri #66): fundo branco 2% (Leandro pediu ainda menos opacidade) + blur de 14px (a "07" gigante e o arco atrás é que aparecem desfocados),
-   borda fina branca de 1px (Leandro, Veri #66: "bordinha branca") + anel quase imperceptível para existir sobre o bege. Hover só clareia (branco 5%) e sobe 2px; nunca vira branco sólido. Ícone, número e textos como estavam. */
+
 body.home-editorial .ed-mom2 .mom2-card{background:rgba(255,255,255,.02);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9)!important;border-radius:var(--radius-ui,5px);box-shadow:0 0 0 1px rgba(15,14,13,.04);transition:background-color .25s,border-color .25s,transform .25s}
 body.home-editorial .ed-mom2 .mom2-card:hover{background:rgba(255,255,255,.05);border-color:#fff!important;box-shadow:0 0 0 1px rgba(15,14,13,.07),0 1px 2px rgba(15,14,13,.05);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-red);outline-offset:3px;background:rgba(255,255,255,.05)}
 @media(prefers-reduced-motion:reduce){body.home-editorial .ed-mom2 .mom2-card{transition:none}}
 
-/* 22) Capa PALESTRAS v3 vertical (Design) no celular (≤700 px): arte 9:16 inteira (PALES/TRAS atrás dela); acima de 700 px segue a 16:9 inteira. */
+
 @media(max-width:700px){.ed-vidro #jornada-0 .vd-capa{aspect-ratio:941/1672}.ed-vidro #jornada-0 .vd-capa img{object-position:50% 50%}}
 
-/* 23) Símbolo da Virtù no fundo de ondas da proposta (fundo-proposta.js). Estático e suave quando não há WebGL2 ou a luz está parada;
-   com WebGL2 o realce é desenhado dentro da onda (nas cristas) e este elemento fica como piso visível (10%). Fica na coluna do texto, nunca atrás do formulário. */
-.ed-fundo .ed-simbolo{position:absolute;pointer-events:none;background:#fff;opacity:.14;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;transition:opacity .5s ease} /* a imagem da máscara é posta pelo JS (data URI), sem requisição de rede */
-.ed-fundo.ed-sim-gl .ed-simbolo{opacity:.1} /* sob o shader o estático vira piso: o símbolo nunca some (mesmo com a onda escura ou sem a GPU desenhar a máscara) */
+
+.ed-fundo .ed-simbolo{position:absolute;pointer-events:none;background:#fff;opacity:.14;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;transition:opacity .5s ease} 
+.ed-fundo.ed-sim-gl .ed-simbolo{opacity:.1} 
 @media (prefers-reduced-motion:reduce){.ed-fundo .ed-simbolo{transition:none}}
 .ed-prop.ed-com-simbolo::after{content:"";display:block;height:var(--ed-simbolo-pad,0px)}
 
-/* 24) Depoimentos escritos em MURAL (pedido do Leandro, #78): cartões de alturas diferentes (masonry em colunas CSS: 3 no desktop, 2 no tablet),
-   avatar redondo + nome + cargo no topo, aspas decorativas discretas no canto superior direito, texto embaixo. Vidro escuro sobre #0f0e0d, raio
-   var(--radius-ui) (5px). A ordem do HTML (blockquote > p + footer) não muda; o rodapé sobe só visualmente (order). Celular: segue o trilho .ed-rail. Vídeos intactos. */
+
 .ed-depo{--depo-gap:clamp(20px,2.2vw,32px)}
 .ed-depo .ed-quotes.ed-mural blockquote{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;gap:22px;margin:0;padding:26px 26px 28px;border:1px solid #ffffff26;border-radius:var(--radius-ui,5px);background:linear-gradient(135deg,#ffffff1f 0%,#ffffff0a 52%,#ffffff14 100%);box-shadow:inset 0 1px 0 #ffffff1f}
 .ed-depo .ed-quotes.ed-mural blockquote::after{content:"\201C";content:"\201C" / "";position:absolute;top:14px;right:22px;font:400 64px/1 var(--font-heading,Georgia,serif);color:#d6b47759;pointer-events:none}
@@ -322,12 +291,11 @@ body.home-editorial .ed-mom2 .mom2-card:focus-within{outline:2px solid var(--ed-
 body.home-editorial .editorial-home .ed-quotes.ed-mural blockquote p{font:400 16px/1.65 var(--font-body)!important;letter-spacing:0!important;color:#ece9e2}
 .ed-depo .ed-quotes.ed-mural .ed-avatar{width:44px;height:44px;font-size:14px}
 .ed-depo .ed-quotes.ed-mural .ed-autor{gap:12px;align-items:center}
-/* destaque: Maxwell Lage (Grupo Mult), o maior do mural */
+
 .ed-depo .ed-quotes.ed-mural .ed-citacao{max-width:none;padding:32px 28px 32px;border-color:#d6b47766;background:linear-gradient(135deg,#990d1747 0%,#ffffff0d 58%,#ffffff17 100%),#ffffff06}
 .ed-depo .ed-quotes.ed-mural .ed-citacao::after{font-size:84px;top:14px;color:#d6b47780}
 body.home-editorial .editorial-home .ed-quotes.ed-mural .ed-citacao p{font:400 clamp(19px,1.65vw,22px)/1.55 var(--font-body)!important;letter-spacing:-.005em!important;color:#f3f1ec}
-/* Grade bento (desktop 3 colunas x 3 linhas, tablet 2 colunas x 4 linhas: Microlins em 3 linhas à esquerda, Maxwell + 2 cartões à direita, 2 cartões na última linha): módulos de largura igual; linhas com altura mínima padrão que cresce
-   só se o texto precisar (nunca corta); cartões da mesma linha esticam juntos. Fecha o retângulo sem buracos. */
+
 @media(min-width:701px){
  .ed-depo .ed-quotes.ed-mural{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(232px,auto);gap:var(--depo-gap);margin-bottom:var(--depo-gap)}
  .ed-depo .ed-quotes.ed-mural>blockquote{margin:0;grid-column:auto;grid-row:auto;min-width:0}
@@ -343,7 +311,7 @@ body.home-editorial .editorial-home .ed-quotes.ed-mural .ed-citacao p{font:400 c
  .ed-depo .ed-quotes.ed-mural>blockquote:nth-child(5){grid-column:3;grid-row:2}
  .ed-depo .ed-quotes.ed-mural>blockquote:nth-child(6){grid-column:3;grid-row:3}
 }
-/* cartão Microlins com foto da palestra no topo, sangrando até as bordas e esmaecendo para o vidro do cartão */
+
 .ed-depo .ed-quotes.ed-mural .ed-microlins{overflow:hidden}
 .ed-depo .ed-quotes.ed-mural .ed-microlins-foto{order:-2;display:block;flex:1 1 0;min-height:300px;width:calc(100% + 52px);max-width:none;height:0;margin:-26px -26px -6px;object-fit:cover;object-position:28% 0;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 100%)}
 .ed-depo .ed-quotes.ed-mural .ed-microlins::after{z-index:2;color:#d6b477a6}
@@ -358,5 +326,5 @@ body.home-editorial .editorial-home .ed-quotes.ed-mural .ed-citacao p{font:400 c
  body.home-editorial .editorial-home .ed-quotes.ed-mural blockquote p{font-size:16px!important}
  body.home-editorial .editorial-home .ed-quotes.ed-mural .ed-citacao p{font-size:19px!important;line-height:1.55!important}
 }
-/* sem o traço fino entre o mural e "Depoimentos em vídeo" (pedido do Leandro); o respiro (padding) continua */
+
 body.home-editorial .editorial-home .ed-depo .ed-proof-title{border-top:0}

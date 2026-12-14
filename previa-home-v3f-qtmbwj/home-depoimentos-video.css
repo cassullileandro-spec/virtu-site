@@ -1,4 +1,4 @@
-/* PROTÓTIPO · vídeos de depoimento limpos: sem a barra de janela (3 pontinhos), só o vídeo com cantos de 5px e um play central. */
+
 .ed-dv .ed-browser{border-radius:var(--radius-ui,5px);border:1px solid #ffffff2e;box-shadow:none;background:#111}
 .ed-dv .ed-browser video{border-radius:calc(var(--radius-ui,5px) - 1px)}
 .ed-vplay{position:absolute;inset:50% auto auto 50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;display:grid;place-items:center;cursor:pointer;

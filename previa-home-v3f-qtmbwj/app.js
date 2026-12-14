@@ -51,7 +51,6 @@ $('[data-video]')?.addEventListener('click', e => {
   openDialog(videoDialog, e.currentTarget);
   video.play().catch(() => { /* Browser may require a second click on native play. */ });
 });
-// The native details remain usable when JavaScript or animation is unavailable.
 $$('.journey, .faq, .topic').forEach(details => {
   details.addEventListener('toggle', () => {
     if(details.open) {
@@ -100,7 +99,6 @@ if(window.gsap && window.ScrollTrigger && !gridReview) {
     intro.from('.cover-portrait', {scale: 1.035, duration: 1.8})
       .from('.cover-heading h1 > *', {yPercent: 110, duration: 1.15, stagger: .12}, .2)
       .from('.cover-copy', {autoAlpha: 0, y: 20, duration: .8}, .65);
-    // Different motion serves different content: editorial text, photo reveals and a film parallax.
     gsap.from('.statement', {y: 35, autoAlpha: 0, duration: 1.05, scrollTrigger: {trigger: '.statement', start: 'top 92%', once: true}});
     $$('.reveal-image').forEach(frame => gsap.from($('img', frame), {scale: 1.09, duration: 1.5, ease: 'power2.out', scrollTrigger: {trigger: frame, start: 'top 85%', once: true}}));
     gsap.from('.journey summary', {autoAlpha: 0, y: 15, duration: .65, stagger: .08, scrollTrigger: {trigger: '.journeys-list', start: 'top 85%', once: true}});
@@ -115,7 +113,6 @@ if(window.gsap && window.ScrollTrigger && !gridReview) {
 
 }
 
-// Review guides use the same margins and gutters as the page layout.
 const gridGuides = document.createElement('div');
 gridGuides.className = 'review-grid';
 gridGuides.id = 'review-grid';

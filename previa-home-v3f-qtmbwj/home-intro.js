@@ -28,7 +28,6 @@
       .to('.virtu-intro-word', {opacity:0, duration:.4}, .65)
       .to('.virtu-intro-white', {opacity:0, duration:.55}, .9)
       .to('.virtu-intro-cutout', {opacity:1, duration:.55}, .9)
-      // Zoom through the solid lower stroke of the original V, so its aperture fills every corner.
       .to('.virtu-intro-zoom', {scale:120, svgOrigin:'0 56.64', duration:2, ease:'power3.in'}, 1.65);
   };
   intro.addEventListener('cancel', event => {event.preventDefault();finish();});
@@ -41,7 +40,6 @@
     if (film.readyState >= 2) start();
     else {
       film.addEventListener('loadeddata', start, {once:true});
-      // The hero poster is the fallback on slow connections; never wait indefinitely for video.
       wait = setTimeout(start, 1400);
     }
   } catch {finish();}

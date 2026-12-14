@@ -1,16 +1,9 @@
 'use strict';
-// Home v3 · gestos de movimento da direção do Design (qa/home-v3-agente/DIRECAO-V3.md, seção 9).
-// Tudo respeita prefers-reduced-motion: sem animação, estado final.
 (() => {
   const home = document.querySelector('.editorial-home');
   if (!home) return;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  // ======================================================================================
-  // AJUSTE FINO DA ROLAGEM DOS "SETE MOMENTOS" — é só mexer nestes números (tempos em ms, distâncias em px).
-  // Mais "duro": suba LIMIAR_INTENCAO_PX e TRAVA_TROCA_MS. Mais "solto": desça os dois.
-  // ======================================================================================
   const MOMENTOS = {
-    // --- o que conta como um gesto de verdade ---
     LIMIAR_INTENCAO_PX: 16,      // quanto o dedo/roda precisa andar (soma de deltaY dentro da janela) para trocar UM momento. Menor = mais sensível
     JANELA_INTENCAO_MS: 300,     // essa soma só vale se acontecer dentro deste tempo (gesto com velocidade; gotejar devagar não troca)
     LIMITE_GESTO_FRACO_PX: 4,    // o gesto precisa ter pelo menos um evento deste tamanho; só eventos de 1–3 px é toque/cauda residual e não troca
@@ -22,7 +15,6 @@
     LIMITE_CAUDA_INERCIA_PX: 4,  // delta igual ou abaixo disso é cauda de inércia: nunca troca e libera a retomada
     RETOMADA_MIN_PX: 12,         // só um delta deste tamanho, depois que a inércia caiu, começa gesto novo sem pausa
     REVERSAO_MIN_PX: 12,         // inversão de sentido com delta deste tamanho (ou mais) começa gesto novo sem pausa
-    // --- animação da troca ---
     DURACAO_DESLIZE_MS: 700,     // v3f-slides: tempo do slide lateral de um momento para o outro (cada slide traz o próprio fundo)
     DESLOC_NUMERO_PCT: 22,       // parallax: o número gigante chega deslocado tanto (% da largura dele) e assenta; o texto vai mais devagar
     DESLOC_TEXTO_PX: 90,         // parallax: o texto chega deslocado tantos px e assenta
@@ -32,7 +24,6 @@
     ATRASO_ENTRADA_MS: 140,      // (reserva da v3e) o novo entra este tempo depois do antigo começar a sair
     DURACAO_FUNDO_MS: 500,       // (reserva da v3e) fundo papel <-> vermelho
     DURACAO_LINHA_MS: 550,       // preenchimento da linha do tempo
-    // --- toque (tablet) e alinhamento ---
     TOQUE_MIN_PX: 30,            // deslocamento mínimo de um toque para trocar um momento
     ALINHAR_MIN_MS: 350, ALINHAR_MAX_MS: 800  // rolagem suave que encaixa o palco ao entrar
   };
@@ -88,7 +79,6 @@
       if (document.documentElement.classList.contains('intro-pending')) document.addEventListener('virtu:intro-complete', start, {once: true});
       else Promise.resolve(document.fonts.ready).then(start);
       if (!mobile) {
-        // rolagem: vídeo cresce e desce um pouco, texto sobe e some; a faixa sai junto com a hero
         gsap.timeline({scrollTrigger: {trigger: '.ed-hero', start: 'top top', end: 'bottom top', scrub: .7}})
           .fromTo('.ed-hero-film', {scale: 1, y: 0}, {scale: 1.1, y: '6vh', ease: 'none', duration: 1}, 0)
           .to('.ed-hero .ed-wrap', {y: '-10vh', ease: 'none', duration: .65}, 0)
@@ -142,7 +132,6 @@
     return {row, track, group, x: 0, dir};
   };
   const buildStrip = () => {
-    // celular: segunda linha em sentido oposto, com as mesmas fotos começando em outro ponto
     const second = rowOne.cloneNode(true);
     second.classList.add('ed-strip-row-2');
     const cards = [...second.querySelectorAll('.ed-strip-card')];
@@ -223,8 +212,6 @@
     const TOP = 48; // altura do cabeçalho fixo: o palco encosta logo abaixo dele
     const LAST = chapters.length - 1;
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-      // Palco sem pino: a seção tem a altura de uma tela. Quando o palco está alinhado, cada gesto
-      // (roda, trackpad, teclas, toque) troca UM momento; nas pontas o gesto sai para a página, sem prender.
       momentos.classList.add('is-pinned');
       const time = document.createElement('div');
       time.className = 'mom-time';
@@ -233,7 +220,6 @@
       time.append(marks);
       stage.append(time);
       const buttons = buildButtons(marks);
-      // linha só ENTRE os números: um trecho por intervalo, que enche proporcionalmente
       const segs = buttons.slice(0, -1).map((button, k) => {
         const seg = document.createElement('i');
         seg.className = 'mom-seg-line'; seg.setAttribute('aria-hidden', 'true');
@@ -253,7 +239,6 @@
       const mark = i => buttons.forEach((b, k) => { b.setAttribute('aria-current', String(k === i)); b.classList.toggle('is-past', k < i); });
       const tones = chapters.map(c => c.dataset.tone);
       const slideW = () => stage.clientWidth;
-      // título e linha do tempo ficam parados; a cor deles é a do slide que está passando por baixo do centro de cada um
       const fixedEls = [title, time];
       let centers = [0, 0];
       const measure = () => { const base = stage.getBoundingClientRect().left; centers = fixedEls.map(el => { const r = el.getBoundingClientRect(); return r.left - base + r.width / 2; }); };
@@ -282,7 +267,6 @@
         const [outN, outH, outP] = parts(previous), [inN, inH, inP] = parts(upcoming);
         const dur = MOMENTOS.DURACAO_DESLIZE_MS / 1000;
         measure();
-        // a esteira desliza de lado; número e texto do slide que chega assentam em velocidades diferentes (parallax)
         gsap.to(list, {xPercent: trackPct(i), duration: dur, ease: 'power3.inOut', overwrite: true, onUpdate: paintTones, onComplete: paintTones});
         gsap.to(outN, {xPercent: -MOMENTOS.DESLOC_SAIDA_PCT * dir, duration: dur, ease: 'power3.inOut', overwrite: true,
           onComplete: () => { previous.classList.remove('is-leaving'); gsap.set([outN, outH, outP], {clearProps: 'all'}); }});
@@ -296,7 +280,6 @@
       const step = dir => show(clamp(index + dir, 0, LAST), dir);
       const stageTop = () => stage.getBoundingClientRect().top;
       const release = () => { engaged = false; };
-      // leva o palco até o alinhamento (logo abaixo do cabeçalho) com rolagem suave e trava os gestos nesse tempo
       const align = (entryIndex) => {
         if (hijacking) return;
         const distance = stageTop() - TOP;
@@ -317,12 +300,6 @@
         if (down && top > TOP + 2 && top < innerHeight * .65) align(0);          // entrando por baixo, rolando para baixo
         else if (up && top < TOP - 2 && bottom > TOP + (innerHeight - TOP) * .4) align(LAST); // voltando por baixo, rolando para cima
       };
-      // --- gesto de roda / trackpad ---
-      // Máquina de estados: "ocioso" (esperando um gesto) -> troca UM momento -> "cauda" (o resto do mesmo gesto, a inércia
-      // do trackpad, é ignorado). A cauda só acaba quando: (a) a inércia zerou (um evento <= LIMITE_CAUDA_INERCIA_PX) e a
-      // roda silenciou (PAUSA_FIM_GESTO_MS) ou voltou a subir (RETOMADA_MIN_PX); (b) o sentido inverteu com delta forte;
-      // (c) a pausa passou de PAUSA_MAX_CAUDA_MS; ou (d) o delta saltou claramente (SALTO_RETOMADA x) acima da cauda.
-      // Pausa de tempo sozinha NÃO encerra uma inércia ainda alta (um engasgo do navegador/mouse no meio da cauda não vira gesto novo).
       const gesture = {t: 0, tail: false, sign: 0, settled: false, recent: [], mags: [], n: 0};
       const resetGesture = () => { gesture.tail = false; gesture.settled = false; gesture.recent = []; gesture.mags = []; gesture.n = 0; };
       const note = abs => { // lembra os últimos tamanhos de delta e quantos eventos o gesto já teve
@@ -330,11 +307,9 @@
         if (abs <= MOMENTOS.LIMITE_CAUDA_INERCIA_PX) gesture.settled = true;
       };
       const consume = sign => { gesture.tail = true; gesture.sign = sign || gesture.sign; gesture.settled = false; gesture.recent = []; };
-      // roda de mouse: deltas todos iguais e grandes (100, 100, 100...), sem decaimento: a pausa encerra o gesto normalmente
       const wheelLike = () => gesture.mags.length >= 3 && gesture.mags.every(m => m === gesture.mags[0]) && gesture.mags[0] >= 20;
       const tailAlive = (pause, abs, sign) => !gesture.settled && !wheelLike() && gesture.n >= MOMENTOS.INERCIA_MIN_EVENTOS && pause <= MOMENTOS.PAUSA_MAX_CAUDA_MS &&
         sign === gesture.sign && abs <= Math.max(...gesture.mags) * MOMENTOS.SALTO_RETOMADA;
-      // devolve a direção (+1/-1) quando o gesto passou do limiar de intenção; 0 caso contrário
       const feed = (t, dy) => {
         const abs = Math.abs(dy), sign = Math.sign(dy);
         if (!abs) return 0;
@@ -355,7 +330,6 @@
         const peak = Math.max(...gesture.recent.map(r => Math.abs(r.dy)));
         return Math.abs(sum) >= MOMENTOS.LIMIAR_INTENCAO_PX && peak >= MOMENTOS.LIMITE_GESTO_FRACO_PX ? sign : 0;
       };
-      // evento descartado (animação, rolagem anterior): vira cauda, sem trocar
       const swallow = (t, dy) => {
         const pause = t - gesture.t;
         if (pause > MOMENTOS.PAUSA_FIM_GESTO_MS && !(gesture.tail && tailAlive(pause, Math.abs(dy), Math.sign(dy)))) resetGesture();
@@ -373,7 +347,6 @@
         if ((dir > 0 && index === LAST) || (dir < 0 && index === 0)) { release(); return; } // sai para a página
         e.preventDefault(); step(dir);
       };
-      // --- teclado ---
       const keyDir = e => {
         if (e.key === 'ArrowDown' || e.key === 'PageDown') return 1;
         if (e.key === 'ArrowUp' || e.key === 'PageUp') return -1;
@@ -393,7 +366,6 @@
         if ((dir > 0 && index === LAST) || (dir < 0 && index === 0)) { release(); return; }
         e.preventDefault(); step(dir);
       };
-      // --- toque (tablet) ---
       let touch = null;
       const onTouchStart = e => { touch = (engaged || hijacking) && e.touches.length === 1 ? {y: e.touches[0].clientY, dir: 0, exit: false} : null; };
       const onTouchMove = e => {
@@ -441,7 +413,6 @@
     });
 
     mm.add('(max-width: 767px)', () => {
-      // Celular: o carrossel é rolagem do próprio usuário, não animação; no movimento reduzido só some a entrada e o suave.
       const still = reduceMotion.matches;
       momentos.classList.add('is-carousel');
       list.setAttribute('role', 'group');
@@ -464,7 +435,6 @@
       list.addEventListener('scroll', onScroll, {passive: true});
       const leftOf = i => list.scrollLeft + chapters[i].getBoundingClientRect().left - list.getBoundingClientRect().left - 24;
       buttons.forEach((button, i) => button.addEventListener('click', () => list.scrollTo({left: leftOf(i), behavior: still ? 'auto' : 'smooth'})));
-      // um gesto = um cartão: o toque decide o cartão seguinte (ou anterior) e a rolagem vai só até ele
       let t0 = null;
       const onTouchStart = e => { t0 = e.touches.length === 1 ? {x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp, i: nearest()} : null; };
       const onTouchEnd = e => {

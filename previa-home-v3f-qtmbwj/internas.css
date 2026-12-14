@@ -1,15 +1,12 @@
-/* Páginas internas no mesmo sistema da nova home (Veri #70). Carrega depois de botoes.css e approved.css.
-   Fotos em cor com saturação baixa por UM token (igual à home): --photo-sat. As fotos entregues pelo Design já são coloridas. */
+
 :root{--photo-sat:.35}
-/* virtu: o hero era P&B por CSS (approved.css); agora em cor, com o mesmo brilho */
-/* MESMA cor em desktop e celular (o approved.css forçava filter:none!important só ≤900 px, e o celular saía mais colorido que o desktop): token único, com !important para vencer */
+
+
 .page-veridiana .approved-hero .hero-image{filter:saturate(var(--photo-sat))!important}
 .page-virtu .approved-hero .hero-image{filter:saturate(var(--photo-sat)) brightness(1.12)!important}
-/* palestras: capa v3 do Design já vem tratada; só a saturação do token */
+
 .page-palestras .approved-hero .hero-image{filter:saturate(var(--photo-sat))!important}
-/* palestras (índice), lote 2b: a capa v3 do Design (16:9) traz a palavra PALESTRAS inteira, sem recuo nem máscara.
-   Texto NUNCA sobre a palavra: ≥1280 título em cima e parágrafo+botão embaixo, com a palavra no meio (altura do hero = 16:9);
-   701–1279 a arte vai inteira no topo e o texto desce abaixo dela (mesmo princípio do mobile). */
+
 @media(min-width:701px){
 .page-palestras .approved-hero .hero-portrait{left:0;width:100%;mask-image:none;-webkit-mask-image:none}
 .page-palestras .approved-hero:before{display:none}
@@ -26,8 +23,7 @@
 .page-palestras .approved-hero .internal-hero-bottom{max-width:620px}
 }
 
-/* veridiana: o retrato novo é vertical 4:5 (cabeça inteira). O approved.css centrava em 22% da altura (feito para a foto horizontal antiga) e cortava testa e cabelo.
-   Desktop: retrato à direita (58% da largura), ancorado no TOPO; ≤900 px: faixa no topo, ancorada no topo. */
+
 .page-veridiana .internal-hero.approved-hero .hero-image[src*="veridiana-hero"]{object-position:50% 0!important}
 @media(min-width:901px){
 .page-veridiana .approved-hero .hero-portrait{left:42%;width:58%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
@@ -39,9 +35,9 @@
 .page-veridiana .approved-hero .internal-hero-content{width:100%;min-height:0;padding:calc(min(600px,86vw) - 24px) var(--gutter) 64px;gap:24px;justify-content:flex-start}
 }
 
-/* lote 4: empresas, trabalhe e contato — mesma cor (token) em todas as larguras (o approved.css forçava filter:none só ≤900 px). */
+
 :is(.page-empresas,.page-trabalhe,.page-contato) .approved-hero .hero-image{filter:saturate(var(--photo-sat))!important}
-/* trabalhe e contato: o Design entregou o retrato em caixa 4:5 à direita (45%/55%); com a imagem esticada na largura toda o rosto era cortado. */
+
 .page-trabalhe .internal-hero.approved-hero .hero-image,.page-contato .internal-hero.approved-hero .hero-image{object-position:50% 25%!important}
 @media(min-width:901px){
 :is(.page-trabalhe,.page-contato) .approved-hero .hero-portrait{left:45%;width:55%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
@@ -52,9 +48,9 @@
 :is(.page-trabalhe,.page-contato) .approved-hero .hero-portrait{left:0;width:100%;bottom:auto;height:min(600px,86vw);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 :is(.page-trabalhe,.page-contato) .approved-hero .internal-hero-content{width:100%;min-height:0;padding:calc(min(600px,86vw) - 24px) var(--gutter) 64px;gap:24px;justify-content:flex-start}
 }
-/* foto clara sob o logo/menu no celular e tablet: mesmo véu de topo que a página de palestras já usa */
+
 @media(max-width:900px){:is(.page-trabalhe,.page-contato) .approved-hero:before{display:block;inset:0 0 auto;height:110px;background:linear-gradient(180deg,#0b0b0be6,#0b0b0bcc 65%,transparent)}}
 
-/* empresas: os cards de jornada eram P&B por CSS (cor só no hover); agora em cor com o token e, no hover, cor original (como antes). */
+
 .page-empresas #jornadas .approved-landscape-photo .approved-art img{filter:saturate(var(--photo-sat))!important}
 .page-empresas #jornadas .approved-landscape-photo:is(:hover,:focus-within) .approved-art img{filter:none!important}

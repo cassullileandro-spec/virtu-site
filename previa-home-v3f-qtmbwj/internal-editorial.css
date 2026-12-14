@@ -1,4 +1,4 @@
-/* The home language continues through the institutional and product pages. */
+
 .internal{--section-space:96px;--reading:680px}
 .internal .site-header .brand img{filter:brightness(0) invert(.15)}
 .internal .menu-toggle:not(.scrolled){color:var(--ink);border-color:#26262666;background:#fafafa44}
@@ -40,7 +40,7 @@
 .internal .closing-section{background:#262626}
 .internal .closing-section .button{background:var(--wine);color:#fafafa;border-color:transparent}
 .internal .closing-section .section-title{max-width:1100px}
-/* A visual directory gives each company journey room for its actual proposition. */
+
 .page-empresas .solution-grid,.page-empresas .solution-grid:has(>article:last-child:nth-child(2)){grid-template-columns:1fr;gap:32px}
 .page-empresas .solution-card{display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:64px;row-gap:24px;border:0;border-top:1px solid var(--line);padding:32px 0;overflow:hidden}
 .page-empresas .solution-card figure{grid-column:1;grid-row:1/5;margin:0;min-height:360px;max-height:440px;aspect-ratio:auto;border-radius:4px;overflow:hidden}
@@ -50,7 +50,7 @@
 .page-empresas .solution-card>h3{grid-column:2;align-self:end;margin:0;max-width:650px}
 .page-empresas .solution-card>p{grid-column:2;margin:0;max-width:600px}
 .page-empresas .solution-card>a{grid-column:2;align-self:start;justify-self:start;margin:0}
-/* Talk identities belong to their presentations; neutral pages keep the home palette. */
+
 .theme-lideranca{--talk-accent:#f1c284;--talk-dark:#303235;--talk-soft:#ececec}
 .theme-influencia{--talk-accent:#d7ae6d;--talk-dark:#352717;--talk-soft:#f3eee5}
 .theme-performance{--talk-accent:#edb7c8;--talk-dark:#3e0102;--talk-soft:#f5e9ed}
@@ -148,7 +148,7 @@
  .internal .catalog-talk .talk-photo{min-height:300px;height:300px}
 }
 
-/* Photography is the whole section, with a reading layer over the image. */
+
 .page-palestras .catalog-talk{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:max(800px,56.25vw);background:var(--talk-dark);color:#fafafa}
 .page-palestras .catalog-talk .page-wrap{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:static}
 .page-palestras .catalog-talk .talk-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;margin:0;border-radius:0}
@@ -162,7 +162,7 @@
 .page-palestras .catalog-talk .button+.button{color:#fafafa;background:#20212455;border-color:#fafafa88}
 .page-palestras .catalog-talk.theme-performance .talk-copy{grid-column:7/13;justify-self:end}
 .page-palestras .catalog-talk.theme-performance:before{background:linear-gradient(90deg,#3e010200 10%,#3e0102cc 58%,#3e0102f2 100%)}
-/* Meta V and its mentoring journey share charcoal and champagne gold. */
+
 .page-gravado,.page-mentoria{--wine:#d6b477;--line:#d6b47740;background:#232427;color:#f5f3ed}
 :is(.page-gravado,.page-mentoria) .page-section{background:#232427;color:#f5f3ed}
 :is(.page-gravado,.page-mentoria) .page-section:nth-of-type(even){background:#292a2d}
@@ -174,7 +174,7 @@
 :is(.page-gravado,.page-mentoria) .process-section,:is(.page-gravado,.page-mentoria) .closing-section{background:#202124}
 :is(.page-gravado,.page-mentoria) .site-footer{background:#202124;border-color:#d6b47740}
 :is(.page-gravado,.page-mentoria) .eyebrow{color:#d6b477}
-/* All photographs on these three pages extend to the section edges. */
+
 :is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .editorial-hero{isolation:isolate;background:#202124;color:#fafafa}
 :is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .hero-portrait{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;z-index:-2}
 :is(.page-palestras,.page-gravado,.page-mentoria,.page-virtu) .hero-portrait .hero-image{object-position:center 8%}
@@ -208,7 +208,7 @@
  :is(.page-palestras,.page-mentoria,.page-virtu) .image-section .editorial-photo img{object-position:65% top}
 }
 
-/* A Virtù: full photographic sections, an editorial brand band and a centered close. */
+
 .page-virtu .editorial-hero .internal-hero-content{width:60%;min-height:900px;padding:440px 64px 64px var(--gutter);justify-content:end}
 .page-virtu .hero-portrait .hero-image{object-position:center 42%}
 .page-virtu .editorial-hero:before{background:linear-gradient(0deg,#202124f5 0%,#20212477 44%,#20212422 78%)}

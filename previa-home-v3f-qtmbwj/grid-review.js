@@ -1,4 +1,3 @@
-// Opt-in drawing layer: no layout changes, tracking or external dependencies.
 (() => {
   if (new URLSearchParams(location.search).get('grid') !== '1') return;
   const sections = [...document.querySelectorAll('main > section, .site-footer')];

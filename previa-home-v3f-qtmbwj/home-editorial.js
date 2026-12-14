@@ -5,13 +5,11 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const heroFilm = home.querySelector('.ed-hero-film');
   let heroVisible = true;
-  // Sem botão de pausa: o vídeo do hero toca sozinho; para só com prefers-reduced-motion, aba oculta ou hero fora da tela.
   const syncHero = () => {
     const paused = motion.matches || document.hidden || !heroVisible;
     if (paused) heroFilm.pause();
     else heroFilm.play().catch(() => {});
   };
-  // Native autoplay can start after the observer has already paused an off-screen film.
   heroFilm.addEventListener('play', syncHero);
   motion.addEventListener('change', syncHero);
   document.addEventListener('visibilitychange', syncHero);
@@ -32,7 +30,6 @@
   const film = home.querySelector('.ed-film-frame video');
   const play = home.querySelector('.ed-play');
   let manualFilm = false, previewPlayed = false;
-  // O botão de som existe enquanto o vídeo estiver mudo ou parado; com som ligado ele vira o estado ("Som ligado") e desliga ao clique.
   const syncFilmButton = () => {
     const listening = !film.paused && !film.muted;
     play.hidden = false;
@@ -99,7 +96,6 @@
   home.querySelectorAll('[data-format]').forEach(link => link.addEventListener('click', () => {
     home.querySelector('#formato').value = link.dataset.format;
   }));
-  // Trilhos do celular: rotulam a região, entram no teclado só quando rolam de verdade e mostram progresso e posição ("01 / 07").
   const rails = [...home.querySelectorAll('.ed-rail')].map(rail => {
     const meta = document.createElement('div');
     meta.className = 'ed-rail-meta';
@@ -228,7 +224,6 @@
       while (walker.nextNode()) texts.push(walker.currentNode);
       texts.forEach(node => {
         const fragment = document.createDocumentFragment();
-        // Keep nonbreaking phrases together when creating word entrances.
         node.textContent.split(/([ \t\r\n]+)/).forEach(word => {
           if (!word.trim()) fragment.append(document.createTextNode(word));
           else {
@@ -268,7 +263,6 @@
   const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
   Promise.all([document.fonts.ready, loaded]).then(() => {
     ScrollTrigger.refresh();
-    // Font metrics can move a deep-linked section after the browser's initial jump.
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (initialHash && !navigated && location.hash === initialHash) document.getElementById(initialHash.slice(1))?.scrollIntoView({behavior:'instant', block:'start'});
       inputs.forEach(type => window.removeEventListener(type, noteNavigation));

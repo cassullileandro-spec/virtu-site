@@ -1,4 +1,4 @@
-/* Full HD canvas; 1440 px of useful content, twelve columns and a 24 px gutter. */
+
 :root{--content:1440px;--gap:24px;--gutter:max(32px,calc((100vw - var(--content))/2));--space:clamp(80px,8vw,150px)}
 body{overflow-x:clip}.section-pad{padding-left:var(--gutter);padding-right:var(--gutter)}
 .hero{height:100vh;min-height:100vh;max-height:100vh;width:100%;overflow:hidden}
@@ -43,14 +43,14 @@ body{overflow-x:clip}.section-pad{padding-left:var(--gutter);padding-right:var(-
 .steps>div{display:grid;grid-template-columns:45px 1fr;gap:24px;border-top:1px solid var(--line);padding-top:25px}
 .steps>div>span{color:var(--wine);padding-top:5px}
 @media(max-width:700px){.editorial-section .steps{margin-top:35px}.steps>div{grid-template-columns:30px 1fr;gap:15px}}
-/* Editorial grid: shared key lines and a 4/8 px spacing scale. */
+
 :root{--space:128px;--section-gap:64px;--photo-min:640px;}
 .page-section p+p{margin-top:24px}
 .page-section .section-title{margin-bottom:0}
 .page-section .actions{margin-top:32px}
 .hero-deck{padding-top:64px;padding-bottom:64px}
 .film-top,.film-bottom{left:var(--gutter);right:var(--gutter)}
-/* Photos share the content row height, so long approved copy cannot extend past them. */
+
 @media(min-width:701px){
  .intro-lower,.about-grid{align-items:stretch}
  .intro-image,.about-photo,.image-section .editorial-photo,.talk-photo{position:relative;width:100%;aspect-ratio:auto;min-height:var(--photo-min);height:auto;align-self:stretch;margin-top:0;overflow:hidden}
@@ -88,7 +88,7 @@ body{overflow-x:clip}.section-pad{padding-left:var(--gutter);padding-right:var(-
  .internal-hero-bottom>.actions{grid-column:9/13;justify-self:end}
  .hero-grid{background:repeating-linear-gradient(90deg,transparent 0,transparent calc((100% + var(--gap))/12 - var(--gap)),#fafafa08 calc((100% + var(--gap))/12 - var(--gap)),#fafafa08 calc((100% + var(--gap))/12));border:0}
 }
-/* Shared tracks keep card headings, paragraphs and CTAs aligned when titles wrap. */
+
 @supports(grid-template-rows:subgrid){
  @media(min-width:701px){
   .solution-grid{row-gap:24px}
@@ -128,7 +128,7 @@ body{overflow-x:clip}.section-pad{padding-left:var(--gutter);padding-right:var(-
 }
 @media(max-height:450px){.internal-hero-bottom{display:block}}
 
-/* Typography follows the available column width instead of forcing single-word endings. */
+
 main :is(h1,h2,h3,h4){text-wrap:balance}
 .page-section .section-title{ text-wrap:balance }
 main :is(p,blockquote){text-wrap:pretty}
@@ -141,7 +141,7 @@ main :is(p,blockquote){text-wrap:pretty}
  .process-grid article .index{margin-bottom:24px}
 }
 
-/* Section headings, cards and actions share the same left edge. */
+
 .closing-section .section-title{margin-bottom:48px}
 .pillar-grid article,.pillar-grid[data-count="3"] article{grid-template-columns:minmax(0,1fr);padding-right:24px;row-gap:16px;min-height:0}
 .pillar-grid:not(.pillar-rows) article>.index,.pillar-grid:not(.pillar-rows) article>h3,.pillar-grid:not(.pillar-rows) article>p{grid-column:1!important;grid-row:auto!important;margin:0}
@@ -171,7 +171,7 @@ main :is(p,blockquote){text-wrap:pretty}
  .closing-section .section-title{margin-bottom:32px}
 }
 
-/* Keep navigation on its own surface instead of placing a pill over reading lines. */
+
 .site-header:has(.menu-toggle.scrolled){position:fixed;background:var(--ink);padding-top:24px;padding-bottom:24px;min-height:96px}
 .menu-toggle.scrolled{top:24px}
 .floating-contact{display:none}
@@ -181,7 +181,7 @@ main :is(p,blockquote){text-wrap:pretty}
  .editorial-section .page-wrap>.section-title+p{margin-top:24px}
 }
 
-/* Monochrome photography follows the presentation deck. */
+
 :root{--photo-tone:grayscale(1) contrast(1.04)}
 .hero-image,
 .intro-image img,
@@ -242,7 +242,7 @@ main :is(p,blockquote){text-wrap:pretty}
 
 .internal .solution-card h3{max-width:none}
 
-/* Home: shared section padding and content-led image heights. */
+
 body:not(.internal){--home-section:96px;--home-flow:64px}
 .intro,.journeys,.about,.faq-section{padding-top:var(--home-section);padding-bottom:var(--home-section)}
 .trust,.testimonial,.challenges,.contact{padding-top:var(--home-section);padding-bottom:var(--home-section)}
@@ -294,7 +294,7 @@ body:not(.internal){--home-section:96px;--home-flow:64px}
  .faq-list{margin-top:32px}
 }
 
-/* Keep the opening message in one flow so viewport height cannot separate it. */
+
 body:not(.internal) .hero{
  display:flex;flex-direction:column;justify-content:center;
  height:auto;min-height:100svh;max-height:none;
@@ -314,7 +314,7 @@ body:not(.internal) .hero h1 .line+.line{margin-top:16px}
  body:not(.internal) .hero h1 .line+.line{margin-top:8px}
 }
 
-/* Align the visible capitals with adjacent photographs, not the font's leading. */
+
 body:not(.internal) :is(.intro-copy h3,.about-copy h2){
  line-height:var(--line-title);
 }
@@ -325,12 +325,12 @@ body:not(.internal) .journey-number,
 body:not(.internal) .journey summary>.plus{align-self:center}
 body:not(.internal) .journeys-guide{padding-top:32px;text-box-trim:trim-both;text-box-edge:cap alphabetic}
 
-/* One owner for each gap avoids adding paragraph margins to button spacing. */
+
 body:not(.internal) :is(.intro-copy h3,.about-copy h2){margin:0 0 32px}
 body:not(.internal) :is(.intro-copy p,.about-copy p){margin:0 0 24px}
 body:not(.internal) :is(.intro-copy p:last-of-type,.about-copy p:last-of-type){margin-bottom:0}
 
-/* Non-interactive review overlay; its tracks follow the real content grid. */
+
 .review-grid{
  --review-columns:12;
  position:fixed;inset:0 var(--gutter);z-index:60;pointer-events:none;
@@ -345,7 +345,7 @@ body:not(.internal) :is(.intro-copy p:last-of-type,.about-copy p:last-of-type){m
 
 body:not(.internal) .about-copy p{color:var(--ink)}
 
-/* Editorial exceptions: impact statement and two full-width, equal photo/text panels. */
+
 body:not(.internal) .trust-heading{display:block}
 body:not(.internal) .trust-heading h2{font-size:var(--type-subtitle);line-height:var(--line-subtitle);max-width:none}
 body:not(.internal) .trust-heading p{margin-top:24px;max-width:65ch}
@@ -377,7 +377,7 @@ body:not(.internal) :is(.intro-image>span,.portrait-caption){left:var(--gutter);
  body:not(.internal) .statement{font-size:var(--type-title)}
 }
 
-/* Internal audit: keep actions on the same axes and let content own its height. */
+
 .closing-copy{grid-column:1/7;max-width:650px;align-self:end}
 @media(min-width:901px){
  .internal .closing-section .actions{grid-row:2;margin-top:0}
@@ -386,7 +386,7 @@ body:not(.internal) :is(.intro-image>span,.portrait-caption){left:var(--gutter);
  .internal-hero-bottom>.actions{justify-self:start}
 }
 @media(min-width:701px) and (max-width:1359px){
- /* Four tracks cannot contain the approved long labels at their existing type size. */
+ 
  .internal .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .internal .pillar-grid[data-count="4"]:not(.pillar-rows) article{grid-column:span 6}
 }
@@ -398,5 +398,5 @@ body:not(.internal) :is(.intro-image>span,.portrait-caption){left:var(--gutter);
  .internal .page-section{padding-top:var(--space);padding-bottom:var(--space)}
 }
 
-/* Keep review guides and decorative columns off the published presentation. */
+
 .hero-grid,.review-grid,.grid-toggle,#grid-review{display:none!important}

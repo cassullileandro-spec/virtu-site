@@ -1,5 +1,4 @@
 'use strict';
-// All forms hand a reviewable draft to WhatsApp; the site never sends or stores it.
 const inquiry = document.querySelector('#inquiry-form');
 if (inquiry) {
   const interest = inquiry.querySelector('#interest');

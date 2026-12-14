@@ -1,5 +1,4 @@
-/* ===== v3f · PARTE 2 · "Sete momentos da experiência" em CAIXAS de ícone (desenho do Design, prancha-momentos.png): eyebrow · headline · subtítulo · 7 caixas
-   (4+3 no desktop com a 2ª linha centralizada, 2 colunas no tablet, 1 no celular). Sem pino, sem carrossel, sem rolagem lateral, sem autoplay. Raio = --radius-ui. ===== */
+
 .ed-mom2{background:var(--ed-paper,#f3f1ec);color:var(--ed-ink,#20201f);padding:88px 48px 96px}
 .ed-mom2 .mom2-wrap{width:100%;max-width:1240px;margin-inline:auto}
 .ed-mom2 .mom2-cab{max-width:760px;margin:0 auto 56px;text-align:center}
@@ -34,6 +33,6 @@ body.home-editorial .ed-mom2 .mom2-card p{margin:0;font:400 15px/1.55 var(--font
  .ed-mom2 .mom2-top{margin-bottom:22px}
 }
 @media(prefers-reduced-motion:reduce){.ed-mom2 .mom2-card{transition:none}.ed-mom2 .mom2-card:hover{transform:none}}
-/* âncora/botão que leva a uma seção grande não a deixa sob o cabeçalho fixo (97 px; 80 no celular) */
+
 .ed-vidro .vd-secao{scroll-margin-top:97px}
 @media(max-width:767px){.ed-vidro .vd-secao{scroll-margin-top:80px}}

@@ -1,4 +1,4 @@
-/* Final cover artwork includes the portrait and backdrop; copy stays live. */
+
 .journey-cover{--journey-dark:#292b2c;--journey-light:#d6bd89;position:relative;isolation:isolate;color:#fafafa;background:var(--journey-dark);overflow:hidden}
 .journey-oficina{--journey-dark:#343b32}
 .journey-phd{--journey-dark:#303c46}
