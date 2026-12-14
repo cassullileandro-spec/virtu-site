@@ -10,7 +10,7 @@
          --sem-whatsapp  desliga o envio do formulário "Solicitar proposta" (home: 5566996982504; internas: 5541999693214): o clique em enviar só mostra
                          "Prévia: envio desativado." e nenhuma aba do WhatsApp abre (injeta previa-sem-whatsapp.js)
          --sem-gravado   remove "Meta V — Acesso gravado" de todas as páginas: link do menu, link do rodapé e a opção do campo "interesse" do formulário */
-import {cpSync, rmSync, readdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
+import {cpSync, rmSync, readdirSync, readFileSync, writeFileSync, existsSync, statSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -102,6 +102,38 @@ function removerOfertaGravado(html, f) {
   }
   return html;
 }
+
+// Comentários internos NUNCA vão para a saída pública (repositório e prévia são públicos): o dist/ de trabalho mantém os comentários,
+// só o dist-previa/ sai limpo. HTML: remove os comentários <!-- --> (condicionais <!--[if ...]> são preservados).
+// CSS: remove os comentários de bloco fora de strings (mantém os que começam com /*! de licença).
+// JS: remove só linhas inteiras de comentário // (sem mexer em strings, regex ou arquivos minificados).
+const semComentariosHtml = (html, c) => html.replace(/<!--(?!\[if)[\s\S]*?-->/g, () => { c.html++; return ''; });
+function semComentariosCss(css, c) {
+  let o = '', i = 0, q = null;
+  while (i < css.length) {
+    const ch = css[i];
+    if (q) { o += ch; if (ch === '\\') { o += css[i + 1] ?? ''; i += 2; continue; } if (ch === q) q = null; i++; continue; }
+    if (ch === '"' || ch === "'") { q = ch; o += ch; i++; continue; }
+    if (ch === '/' && css[i + 1] === '*') {
+      const fim = css.indexOf('*/', i + 2); const fimIdx = fim < 0 ? css.length : fim + 2;
+      if (css[i + 2] === '!') o += css.slice(i, fimIdx); else c.css++;
+      i = fimIdx; continue;
+    }
+    o += ch; i++;
+  }
+  return o;
+}
+const semComentariosJs = (js, c) => js.replace(/^[ \t]*\/\/[^\n]*\n?/gm, () => { c.js++; return ''; });
+function limparComentarios(dir, c) {
+  for (const e of readdirSync(dir, {withFileTypes: true})) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) { limparComentarios(p, c); continue; }
+    if (/\.min\.js$|gsap|ScrollTrigger/i.test(e.name)) continue;
+    if (e.name.endsWith('.html')) writeFileSync(p, semComentariosHtml(readFileSync(p, 'utf8'), c));
+    else if (e.name.endsWith('.css')) writeFileSync(p, semComentariosCss(readFileSync(p, 'utf8'), c));
+    else if (e.name.endsWith('.js')) writeFileSync(p, semComentariosJs(readFileSync(p, 'utf8'), c));
+  }
+}
 for (const f of pages) {
   const p = join(out, f);
   let {result, n} = transform(readFileSync(p, 'utf8'));
@@ -117,6 +149,9 @@ for (const f of pages) {
   total += n;
   console.log(f.padEnd(34), n, 'links desativados');
 }
+const cc = {html: 0, css: 0, js: 0};
+limparComentarios(out, cc);
+console.log('comentários removidos da saída pública: HTML', cc.html, '| CSS', cc.css, '| JS (linhas //)', cc.js);
 console.log('TOTAL', total, '→', out);
 if (semWhats) console.log('--sem-whatsapp: ligado (previa-sem-whatsapp.js)');
 if (semGravado) console.log('--sem-gravado: itens removidos (home + internas):', removidos);
