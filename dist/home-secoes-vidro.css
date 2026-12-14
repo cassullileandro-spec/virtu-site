@@ -245,9 +245,9 @@ body.home-editorial .ed-strip .ed-strip-group{gap:0!important;padding-right:0!im
 body.home-editorial .ed-strip .ed-strip-row+.ed-strip-row{margin-top:0!important}
 body.home-editorial .ed-strip .ed-strip-row,body.home-editorial .ed-strip .ed-strip-track{line-height:0;font-size:0}
 body.home-editorial .ed-strip .ed-strip-card{display:block;margin:0 -1px 0 0;border-radius:0}
-/* 19.2 Assinatura: o ROSTO (eixo entre os olhos/nariz, 50% da largura do retrato 1024×1536, JEF02267) fica no centro horizontal da seção, desktop e celular.
+/* 19.2 Assinatura: o ROSTO (eixo entre os olhos/nariz, 47,8% da largura do retrato 1024×1536, JEF02238 escolhida pelo Leandro) fica no centro horizontal da seção, desktop e celular.
    O retrato e a faixa do nome atrás continuam alinhados entre si (só o retrato se desloca). */
-body.home-editorial .ed-signature .ed-signature-portrait{--face-x:.50;transform:translateX(calc(var(--face-x) * -100%))!important}
+body.home-editorial .ed-signature .ed-signature-portrait{--face-x:.478;transform:translateX(calc(var(--face-x) * -100%))!important}
 /* 19.3 Sete momentos: sem contorno nos cartões (fundo, ícone e hover seguem). */
 body.home-editorial .ed-mom2 .mom2-card,body.home-editorial .ed-mom2 .mom2-card:hover{border:0!important;box-shadow:none}
 /* 19.4 Foto-cartão no celular/tablet: foto de borda a borda da tela (sem margem vermelha nas laterais); textos abaixo mantêm o respiro lateral. */
