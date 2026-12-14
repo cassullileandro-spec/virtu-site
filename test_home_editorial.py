@@ -49,7 +49,7 @@ assert len(doc.select('.ed-journeys .journey')) >= 4
 
 assert doc.select_one('.ed-viver-portrait > img'), 'Keep the transparent portrait on mobile too'
 
-assert len(doc.select('.ed-quotes blockquote')) == 5
+assert len(doc.select('.ed-quotes blockquote')) == 6
 assert len(doc.select('.ed-dep-2 video')) == 2
 assert len(doc.select('.ed-vdepo video')) == 3
 assert not doc.select('.ed-browser-bar span, .ed-card-index')
